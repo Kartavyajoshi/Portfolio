@@ -3,15 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  Shield, 
-  Terminal, 
-  Search, 
-  Menu, 
-  X, 
-  ExternalLink,
-  FolderGit2
-} from "lucide-react";
+import { Search, Terminal, Menu, X, Shield, ExternalLink } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { CommandPalette } from "@/components/search/CommandPalette";
 
@@ -21,13 +13,13 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const navLinks = [
-    { label: "Projects", href: "/projects" },
-    { label: "Experience", href: "/experience" },
-    { label: "Skills", href: "/skills" },
-    { label: "Achievements", href: "/achievements" },
-    { label: "About", href: "/about" },
-    { label: "Resume", href: "/resume" },
-    { label: "Contact", href: "/contact" },
+    { num: "0", label: "overview", href: "/" },
+    { num: "1", label: "projects", href: "/projects" },
+    { num: "2", label: "experience", href: "/experience" },
+    { num: "3", label: "achievements", href: "/achievements" },
+    { num: "4", label: "skills", href: "/skills" },
+    { num: "5", label: "resume", href: "/resume" },
+    { num: "6", label: "contact", href: "/contact" },
   ];
 
   const isActive = (href: string) => {
@@ -37,93 +29,90 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-[#1b2537] bg-[#080b12]/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Brand Identity */}
-          <Link 
-            href="/"
-            className="flex items-center gap-2.5 group"
-          >
-            <div className="w-8 h-8 rounded-lg bg-emerald-950/60 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:border-emerald-400 group-hover:scale-105 transition-all shadow-[0_0_12px_rgba(16,185,129,0.15)]">
-              <Shield className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold tracking-tight text-neutral-100 group-hover:text-emerald-400 transition-colors">
-                  KARTAVYA JOSHI
-                </span>
-                <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-950/80 text-emerald-400 border border-emerald-500/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-1"></span>
-                  CYBERSECURITY
-                </span>
-              </div>
-              <p className="text-[11px] text-neutral-400 font-mono hidden sm:block">
-                VAPT • Penetration Testing • Malware Analysis
-              </p>
-            </div>
+      <header className="sticky top-0 z-40 w-full border-b border-neutral-800 bg-black font-mono text-xs">
+        {/* Tmux Session Header Strip */}
+        <div className="border-b border-neutral-900 bg-neutral-950 px-3 py-1 flex items-center justify-between text-[11px] text-neutral-500">
+          <div className="flex items-center gap-3">
+            <span className="text-emerald-400 font-bold flex items-center gap-1">
+              <span className="w-1.5 h-1.5 bg-emerald-400 inline-block animate-pulse"></span>
+              SESSION: KJ-OFFENSIVE
+            </span>
+            <span className="hidden sm:inline text-neutral-700">|</span>
+            <span className="hidden sm:inline text-neutral-400">USER: kartavya@nfsu</span>
+            <span className="hidden md:inline text-neutral-700">|</span>
+            <span className="hidden md:inline text-neutral-400">ROLE: Cybersecurity Intern @ ABB</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-amber-400 hidden sm:inline">[ODOO: HALL_OF_FAME]</span>
+            <span className="text-cyan-400 hidden sm:inline">[THM: TOP 1%]</span>
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noreferrer"
+              className="text-neutral-400 hover:text-white transition-colors flex items-center gap-1"
+            >
+              <span>gh/kartavyajoshi</span>
+              <ExternalLink className="w-2.5 h-2.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Main Workstation Navigation & Tabs */}
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 h-12 flex items-center justify-between">
+          {/* Identity Prompt */}
+          <Link href="/" className="flex items-center gap-2 text-white font-bold tracking-tight hover:text-emerald-400 transition-colors shrink-0">
+            <span className="text-emerald-400">#</span>
+            <span>KARTAVYA_JOSHI</span>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 font-mono text-xs">
+          {/* Tmux Window Tabs (Desktop) */}
+          <nav className="hidden lg:flex items-center gap-0.5 text-xs">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-md transition-colors ${
+                  className={`px-2.5 py-1 transition-colors border-r border-neutral-900 flex items-center gap-1.5 ${
                     active
-                      ? "text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 shadow-[0_0_8px_rgba(16,185,129,0.1)]"
-                      : "text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/50"
+                      ? "bg-emerald-400 text-black font-bold"
+                      : "text-neutral-400 hover:text-white hover:bg-neutral-900"
                   }`}
                 >
-                  {link.label}
+                  <span className={active ? "text-neutral-900" : "text-neutral-600"}>{link.num}:</span>
+                  <span>{link.label}</span>
+                  {active && <span className="text-[10px]">*</span>}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Header Actions */}
-          <div className="flex items-center gap-2.5">
-            {/* Command Palette Trigger */}
+          {/* Right Action: Search / Command Palette */}
+          <div className="flex items-center gap-2">
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#0e1422] border border-[#23324d] hover:border-emerald-500/40 text-neutral-400 hover:text-neutral-200 transition-colors text-xs font-mono"
+              className="flex items-center gap-2 px-2.5 py-1 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 hover:text-white transition-colors text-xs"
               aria-label="Search"
             >
-              <Search className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-neutral-800/80 rounded border border-neutral-700 text-neutral-400">
-                Ctrl K
-              </kbd>
+              <Search className="w-3 h-3 text-emerald-400" />
+              <span className="hidden sm:inline">FIND</span>
+              <span className="text-[10px] text-neutral-500">[Ctrl+K]</span>
             </button>
 
-            {/* GitHub Profile Link */}
-            <a
-              href={siteConfig.github}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0e1422] border border-[#23324d] hover:border-neutral-600 text-neutral-300 hover:text-white transition-colors text-xs font-mono"
-            >
-              <FolderGit2 className="w-3.5 h-3.5 text-cyan-400" />
-              <span>GitHub</span>
-              <ExternalLink className="w-3 h-3 text-neutral-500" />
-            </a>
-
-            {/* Mobile menu toggle */}
+            {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg bg-[#0e1422] border border-[#23324d] text-neutral-400 hover:text-white"
-              aria-label="Toggle navigation menu"
+              className="lg:hidden p-1 bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white"
+              aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Navigation */}
+        {/* Mobile Window Tabs Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#1b2537] bg-[#0a0e18] px-4 pt-3 pb-5 space-y-1 font-mono text-sm">
+          <div className="lg:hidden border-t border-neutral-800 bg-black p-3 space-y-1">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
@@ -131,39 +120,22 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-3 py-2 rounded-md ${
+                  className={`block px-3 py-1.5 text-xs ${
                     active
-                      ? "text-emerald-400 bg-emerald-950/40 border border-emerald-500/30"
-                      : "text-neutral-300 hover:bg-neutral-800/60"
+                      ? "bg-emerald-400 text-black font-bold"
+                      : "text-neutral-400 hover:text-white hover:bg-neutral-900"
                   }`}
                 >
-                  {link.label}
+                  {link.num}:{link.label} {active && "*"}
                 </Link>
               );
             })}
-            <div className="pt-2 border-t border-neutral-800 flex items-center justify-between">
-              <a
-                href={siteConfig.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 text-xs text-neutral-400 hover:text-cyan-400"
-              >
-                <FolderGit2 className="w-4 h-4 text-cyan-400" />
-                <span>GitHub @kartavyajoshi</span>
-              </a>
-              <span className="text-[11px] text-amber-400 font-mono">
-                Odoo Hall of Fame
-              </span>
-            </div>
           </div>
         )}
       </header>
 
       {/* Global Command Palette */}
-      <CommandPalette 
-        isOpen={searchOpen} 
-        onClose={() => setSearchOpen(false)} 
-      />
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

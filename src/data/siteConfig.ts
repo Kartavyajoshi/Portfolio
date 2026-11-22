@@ -7,6 +7,7 @@ export const siteConfig = {
   summary: "M.Tech Cyber Security student at NFSU with hands-on experience in penetration testing, vulnerability assessment, and malware analysis. I build my own security tools (an exploitation framework, a malware analysis platform, and a log triage tool) and currently work on VAPT and threat modeling as an intern at ABB. Holder of ISC2 CC and the Google Cybersecurity certificate, with a paper accepted at IEEE DRAS 2026 and an acknowledgement in the Odoo Security Hall of Fame.",
   location: "Gandhinagar, Gujarat, India",
   primaryEmail: "joshi.kartavyaa@gmail.com",
+  email: "joshi.kartavyaa@gmail.com",
   github: "https://github.com/kartavyajoshi",
   linkedin: "https://linkedin.com/in/kartavyajoshi",
   tryhackme: "Top 1%",
