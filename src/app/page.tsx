@@ -13,12 +13,17 @@ import {
   Flame,
   FileText,
   Mail,
-  ChevronRight
+  ChevronRight,
+  Shield,
+  Layers,
+  Crosshair
 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { projects } from "@/data/projects";
 import { experiences } from "@/data/experience";
 import { achievements } from "@/data/achievements";
+import { CyberRadarDeck } from "@/components/space/CyberRadarDeck";
+import { FlagshipWinSecureShowcase } from "@/components/project/FlagshipWinSecureShowcase";
 
 export default function HomePage() {
   const featuredProjects = projects.filter((p) => p.featured);
@@ -44,6 +49,8 @@ export default function HomePage() {
             <span>STATION: KJ-ORBITAL-SEC</span>
             <span className="text-slate-600">/</span>
             <span className="text-cyan-300">VECTOR: OFFENSIVE SECURITY & TOOL DEV</span>
+            <span className="text-slate-600">/</span>
+            <span className="text-emerald-300">STATUS: ACTIVE DISPATCH</span>
           </div>
 
           {/* Headline & Identity */}
@@ -54,7 +61,7 @@ export default function HomePage() {
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.08] font-sans">
               Securing systems. <br />
               <span className="holo-text">Engineering tools.</span> <br />
-              Exploring frontiers.
+              Hunting vulnerabilities.
             </h1>
             <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed pt-2">
               {siteConfig.summary}
@@ -112,7 +119,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 2. ODOO HALL OF FAME BEACON ── */}
+      {/* ── 2. TACTICAL SECURITY SYSTEMS RADAR ── */}
+      <section className="space-y-4">
+        <CyberRadarDeck />
+      </section>
+
+      {/* ── 3. ODOO HALL OF FAME BEACON ── */}
       {hallOfFame && (
         <section className="relative">
           <div className="viewport hud-corners rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-amber-500/10 via-purple-500/5 to-transparent border border-amber-500/30">
@@ -148,16 +160,21 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* ── 3. FEATURED MISSIONS CONSTELLATION ── */}
+      {/* ── 4. FLAGSHIP WINSECURE SHOWCASE (5 REAL GUI SCREENSHOTS) ── */}
+      <section>
+        <FlagshipWinSecureShowcase />
+      </section>
+
+      {/* ── 5. FEATURED MISSIONS CONSTELLATION ── */}
       <section className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-purple-500/15 pb-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-purple-400 uppercase tracking-wider">
               <Compass className="w-3.5 h-3.5" />
-              <span>Flagship Security Engineering</span>
+              <span>Mission Archives & Capabilities</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-sans">
-              Featured Missions & Security Tooling
+              All Security Tooling Repositories
             </h2>
           </div>
           <Link
@@ -187,7 +204,7 @@ export default function HomePage() {
                 {/* Title & Tagline */}
                 <div>
                   <Link href={`/projects/${p.slug}`}>
-                    <h3 className="text-xl font-bold text-white group-hover:text-purple-200 transition-colors flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-white group-hover:text-purple-200 transition-colors flex items-center gap-2 font-sans">
                       <span>{p.title}</span>
                       <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-purple-400" />
                     </h3>
@@ -247,7 +264,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 4. FLIGHT TRAJECTORY (EXPERIENCE PREVIEW) ── */}
+      {/* ── 6. FLIGHT TRAJECTORY (EXPERIENCE PREVIEW) ── */}
       <section className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-purple-500/15 pb-4">
           <div>
@@ -277,7 +294,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-500/10 pb-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-bold text-white">{exp.company}</h3>
+                    <h3 className="text-lg font-bold text-white font-sans">{exp.company}</h3>
                     {exp.current && (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-mono border border-emerald-500/30">
                         ACTIVE STATION
@@ -313,7 +330,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 5. CORE PROTOCOLS (PHILOSOPHY) ── */}
+      {/* ── 7. CORE OPERATIONAL DOCTRINE (PHILOSOPHY) ── */}
       <section className="space-y-6">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-purple-400 uppercase tracking-wider">
@@ -340,7 +357,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 6. TRANSMISSION UPLINK (CTA) ── */}
+      {/* ── 8. TRANSMISSION UPLINK (CTA) ── */}
       <section className="relative">
         <div className="viewport hud-corners rounded-2xl p-8 sm:p-12 text-center space-y-6 bg-gradient-to-b from-purple-950/20 to-transparent border border-purple-500/30">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-xs font-mono text-purple-300">
