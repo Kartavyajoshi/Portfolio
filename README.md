@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kartavya Joshi — Personal Cybersecurity & Deception Systems Portfolio
 
-## Getting Started
+A bespoke, production-grade cybersecurity portfolio engineered with Next.js 16, TypeScript, and Tailwind CSS. Built to showcase deep offensive security capabilities, cyber deception systems, low-level OS configuration auditing, and reproducible vulnerability research.
 
-First, run the development server:
+---
 
+## 🚀 Key Highlights & Architectural Features
+
+- **Empirical Security Evidence**: Powered by real project repositories (`Mayastra`, `WinSecure`, `Heuresis`, `IntelCore-OSINT`, `MALWARE-ANALYZER`, `Secura-Vault`) and genuine vulnerability disclosures (`DOKPLOY-001`, `DOKPLOY-002`, `DOKPLOY-003`, `CLOUD-ACCESS-001`).
+- **Research Integration**: Includes downloadable academic working paper on the **Cross-Layer Consistency Index (CLCI)** in multi-protocol deception platforms (`/assets/papers/Mayastra_Research_Paper.pdf`).
+- **Real Visual Telemetry**: Integrated screenshot gallery with interactive Lightbox viewing 35+ real operational UI screenshots from Mayastra, WinSecure, Dokploy exploit proofs, and Heuresis.
+- **Interactive Command Palette (`Ctrl+K` / `⌘K`)**: Instant modal search across all projects, advisories, research papers, and technical skills with keyboard shortcuts.
+- **Vulnerability Advisories**: Standards-grade security writeups featuring CVSS v3.1 scoring, CWE mappings, threat models, vulnerable source code snippets, and copyable deterministic Bash/Python PoC scripts.
+- **Print & ATS-Optimized Resume**: One-click printable resume (`/resume`) with dedicated CSS print styles that formats directly into an executive PDF.
+- **Functional Contact Channel**: Validated interactive contact form generating prefilled encrypted email transmissions, complete with bot deterrence and PGP key fingerprinting.
+- **100% Type-Safe & Pre-rendered**: Built on Next.js 16 App Router with `generateStaticParams()` across all dynamic project and advisory routes.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 (Turbopack, App Router)
+- **Language**: TypeScript 5.9+ (Strict Mode)
+- **Styling**: Tailwind CSS v4 (Custom Deep Charcoal / Emerald / Cyan Security Palette)
+- **Icons**: Lucide React
+- **Package Manager**: pnpm 11+
+- **Font**: Geist Sans & Geist Mono
+
+---
+
+## 💻 Local Development & Build
+
+### Prerequisites
+- Node.js `>= 20.0.0` (Node 24 recommended)
+- `pnpm` (install via `npm install -g pnpm` or `corepack enable`)
+
+### 1. Run Development Server
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
+Navigate to `http://localhost:3000`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Run Production Build
+```bash
+pnpm build
+pnpm start
+```
+Compiles and pre-renders all 26 static pages in seconds.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Content Architecture & How to Update
 
-## Learn More
+Content is decoupled from UI components in `src/data/`:
 
-To learn more about Next.js, take a look at the following resources:
+- **Projects**: Edit `src/data/projects.ts` to add or update systems, metrics, architecture layers, and screenshots.
+- **Advisories & Writeups**: Edit `src/data/writeups.ts` to publish new vulnerability disclosures with CVSS scores, vulnerable code snippets, and reproduction PoCs.
+- **Research Papers**: Edit `src/data/research.ts` to update academic publications and mathematical invariant formulations.
+- **Skills Matrix**: Edit `src/data/skills.ts` to map competencies directly to projects (no fake percentage bars).
+- **Security Lab**: Edit `src/data/lab.ts` to document testing sandboxes and toolchains.
+- **Global Config**: Edit `src/data/siteConfig.ts` for social links, email addresses, and personal branding headlines.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚢 Deployment
 
-## Deploy on Vercel
+### Deploy to Vercel
+1. Push this repository to GitHub:
+   ```bash
+   git remote add origin https://github.com/Kartavyajoshi/<repo-name>.git
+   git push -u origin main
+   ```
+2. Import the repository into your Vercel dashboard.
+3. Vercel will automatically detect Next.js and run `pnpm build`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© 2026 Kartavya Joshi. Designed with mathematical precision for offensive security engineering.
