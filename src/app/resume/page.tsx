@@ -89,7 +89,7 @@ export default function ResumePage() {
           </h2>
           <div className="space-y-1.5 text-xs sm:text-sm text-slate-300 print:text-neutral-800 font-sans">
             <div>
-              <strong className="text-white print:text-black">• Offensive Security:</strong> VAPT, exploitation, post-exploitation, privilege escalation, threat modeling
+              <strong className="text-white print:text-black">• Offensive Security & OT Assessment:</strong> OT/ICS assessment, VAPT, exploitation, post-exploitation, privilege escalation, industrial threat modeling
             </div>
             <div>
               <strong className="text-white print:text-black">• Security Tools:</strong> Metasploit, Burp Suite, Nessus, OpenVAS, Nmap, Wireshark, Hydra, Nikto, Gobuster
@@ -118,12 +118,12 @@ export default function ResumePage() {
           {/* ABB */}
           <div className="space-y-1.5 text-xs sm:text-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between font-mono">
-              <span className="font-bold text-white print:text-black">Cybersecurity Intern, ABB</span>
+              <span className="font-bold text-white print:text-black">Cybersecurity Intern (OT & IT Assessment), ABB</span>
               <span className="text-purple-300 print:text-neutral-700">Jul 2026 – Present</span>
             </div>
             <ul className="list-disc pl-5 space-y-1 text-slate-300 print:text-neutral-800 font-sans">
-              <li>Run VAPT and threat modeling on enterprise and industrial systems, and rank the weaknesses we find by risk.</li>
-              <li>Research vulnerabilities and write Python scripts to automate repeat security tests and widen test coverage.</li>
+              <li>Conduct OT (Operational Technology) assessment, VAPT, and threat modeling across industrial automation and enterprise architectures, ranking weaknesses by risk.</li>
+              <li>Assess industrial control devices and OT gateways against unauthorized command execution and lateral movement; build automated Python testing scripts.</li>
             </ul>
           </div>
 

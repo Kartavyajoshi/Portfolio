@@ -98,7 +98,7 @@ export default function HomePage() {
             <div className="viewport rounded-xl p-3.5 space-y-1">
               <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Station Post</span>
               <span className="text-white text-xs sm:text-sm font-semibold block truncate">ABB Cybersec Intern</span>
-              <span className="text-[10px] text-purple-300 font-mono block">VAPT & Threat Modeling</span>
+              <span className="text-[10px] text-purple-300 font-mono block">OT & IT VAPT Assessment</span>
             </div>
             <div className="viewport rounded-xl p-3.5 space-y-1">
               <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Flight Academy</span>

@@ -13,6 +13,12 @@ export const skillCategories: SkillCategory[] = [
         technologiesOrTools: ["VAPT", "Exploitation", "Post-Exploitation", "Privilege Escalation", "Threat Modeling", "OWASP Top 10"]
       },
       {
+        name: "Operational Technology (OT) & ICS Assessment",
+        depth: "Applied in Production",
+        summary: "Hands-on vulnerability assessment, threat modeling, and security testing of industrial control systems (ICS/SCADA), OT gateways, and cyber-physical architectures at ABB.",
+        technologiesOrTools: ["OT Assessment", "ICS/SCADA", "Industrial Protocol Security", "Threat Modeling", "Control Network Hardening", "IEC 62443"]
+      },
+      {
         name: "Security Testing Toolchain",
         depth: "Core Expertise",
         summary: "Proficient hands-on operation of industry-standard offensive security tools for network scanning, vulnerability analysis, and web interception.",

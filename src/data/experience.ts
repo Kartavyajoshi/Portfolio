@@ -2,17 +2,17 @@ import { ExperienceItem, EducationItem } from "@/types";
 
 export const experiences: ExperienceItem[] = [
   {
-    role: "Cybersecurity Intern",
+    role: "Cybersecurity Intern (OT & IT Assessment)",
     company: "ABB",
     location: "India",
     period: "Jul 2026 – Present",
     current: true,
     highlights: [
-      "Run VAPT and threat modeling on enterprise and industrial systems, and rank the weaknesses we find by risk.",
-      "Research vulnerabilities and write Python scripts to automate repeat security tests and widen test coverage.",
-      "Collaborate with engineering teams to triage and remediate attack vectors across enterprise and operational environments."
+      "Conduct OT (Operational Technology) assessment, VAPT, and threat modeling across industrial automation and enterprise architectures, evaluating control systems and ranking vulnerabilities by risk.",
+      "Assess industrial controllers, OT gateways, and communication protocols against unauthorized command execution, segmentation bypasses, and lateral movement.",
+      "Research vulnerabilities and engineer custom Python scripts to automate repeat security assessments and broaden audit coverage."
     ],
-    skillsUsed: ["VAPT", "Threat Modeling", "Python Automation", "Industrial Systems Security", "Risk Ranking", "Vulnerability Research"]
+    skillsUsed: ["OT Assessment", "ICS/SCADA Security", "VAPT", "Threat Modeling", "Industrial Systems Security", "Python Automation", "Risk Ranking"]
   },
   {
     role: "Cyber Resilience Intern",

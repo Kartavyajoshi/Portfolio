@@ -14,9 +14,11 @@ export function Footer() {
           </span>
           <span className="text-slate-700">|</span>
           <span className="text-amber-400 flex items-center gap-1"><Award className="w-3 h-3" />ODOO HALL OF FAME</span>
+          <span className="text-slate-700">|</span>
+          <span className="text-emerald-400 font-semibold">OT ASSESSMENT ACTIVE</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-cyan-400">ABB CYBERSEC INTERN</span>
+          <span className="text-cyan-400">ABB OT/IT CYBERSEC INTERN</span>
           <span className="text-slate-700">|</span>
           <span className="text-emerald-400">THM: TOP 1%</span>
         </div>

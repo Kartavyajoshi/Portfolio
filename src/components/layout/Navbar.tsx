@@ -46,18 +46,23 @@ export function Navbar() {
       >
         {/* Telemetry Strip */}
         <div className="border-b border-white/5 px-4 py-1 flex items-center justify-between text-[10px] font-mono text-slate-500">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <span className="flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse inline-block"></span>
               <span className="text-purple-300">SYS.ONLINE</span>
             </span>
-            <span className="hidden sm:inline text-slate-600">|</span>
+            <span className="text-slate-600">|</span>
             <span className="hidden sm:inline">STATION: KJ-ORBITAL-SEC</span>
-            <span className="hidden md:inline text-slate-600">|</span>
-            <span className="hidden md:inline text-cyan-400">ABB.CYBERSEC.ACTIVE</span>
+            <span className="hidden sm:inline text-slate-600">|</span>
+            <span className="text-cyan-400 font-semibold">ABB.CYBERSEC.ACTIVE</span>
+            <span className="text-slate-600">|</span>
+            <span className="text-emerald-400 font-semibold flex items-center gap-1">
+              <span className="w-1 h-1 rounded-full bg-emerald-400 animate-ping inline-block"></span>
+              OT.ASSESSMENT.ACTIVE
+            </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-amber-400 hidden sm:inline">★ ODOO HALL OF FAME</span>
+            <span className="text-amber-400 flex items-center gap-1">★ ODOO HALL OF FAME</span>
             <span className="text-cyan-400 hidden sm:inline">THM: TOP 1%</span>
           </div>
         </div>
