@@ -24,6 +24,8 @@ import { experiences } from "@/data/experience";
 import { achievements } from "@/data/achievements";
 import { CyberRadarDeck } from "@/components/space/CyberRadarDeck";
 import { FlagshipWinSecureShowcase } from "@/components/project/FlagshipWinSecureShowcase";
+import { PurdueModelOTVisualizer } from "@/components/cyber/PurdueModelOTVisualizer";
+import { MitreAttackMatrix } from "@/components/cyber/MitreAttackMatrix";
 
 export default function HomePage() {
   const featuredProjects = projects.filter((p) => p.featured);
@@ -48,7 +50,7 @@ export default function HomePage() {
             <span className="w-2 h-2 rounded-full bg-cyan-400 twinkle"></span>
             <span>STATION: KJ-ORBITAL-SEC</span>
             <span className="text-slate-600">/</span>
-            <span className="text-cyan-300">VECTOR: OFFENSIVE SECURITY & TOOL DEV</span>
+            <span className="text-cyan-300">VECTOR: OFFENSIVE SECURITY & OT ASSESSMENT</span>
             <span className="text-slate-600">/</span>
             <span className="text-emerald-300">STATUS: ACTIVE DISPATCH</span>
           </div>
@@ -165,7 +167,12 @@ export default function HomePage() {
         <FlagshipWinSecureShowcase />
       </section>
 
-      {/* ── 5. FEATURED MISSIONS CONSTELLATION ── */}
+      {/* ── 5. PURDUE MODEL & OT ASSESSMENT NAVIGATOR ── */}
+      <section>
+        <PurdueModelOTVisualizer />
+      </section>
+
+      {/* ── 6. FEATURED MISSIONS CONSTELLATION ── */}
       <section className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-purple-500/15 pb-4">
           <div>
@@ -264,7 +271,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 6. FLIGHT TRAJECTORY (EXPERIENCE PREVIEW) ── */}
+      {/* ── 7. MITRE ATT&CK MATRIX ALIGNMENT ── */}
+      <section>
+        <MitreAttackMatrix />
+      </section>
+
+      {/* ── 8. FLIGHT TRAJECTORY (EXPERIENCE PREVIEW) ── */}
       <section className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-purple-500/15 pb-4">
           <div>
@@ -330,7 +342,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 7. CORE OPERATIONAL DOCTRINE (PHILOSOPHY) ── */}
+      {/* ── 9. CORE OPERATIONAL DOCTRINE (PHILOSOPHY) ── */}
       <section className="space-y-6">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-purple-400 uppercase tracking-wider">
@@ -357,7 +369,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 8. TRANSMISSION UPLINK (CTA) ── */}
+      {/* ── 10. TRANSMISSION UPLINK (CTA) ── */}
       <section className="relative">
         <div className="viewport hud-corners rounded-2xl p-8 sm:p-12 text-center space-y-6 bg-gradient-to-b from-purple-950/20 to-transparent border border-purple-500/30">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-xs font-mono text-purple-300">
@@ -370,7 +382,7 @@ export default function HomePage() {
               Initiate Transmission with Orbital Command
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Available for offensive security engineering, red teaming, vulnerability research, and security tooling opportunities. Direct communication channels are open.
+              Available for offensive security engineering, red teaming, OT/IT vulnerability assessment, and security tooling opportunities. Direct communication channels are open.
             </p>
           </div>
 
