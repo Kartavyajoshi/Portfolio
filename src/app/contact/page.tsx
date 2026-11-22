@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, FolderGit2, ExternalLink, Send, Check, Copy, Terminal, Shield } from "lucide-react";
+import { Mail, FolderGit2, ExternalLink, Send, Check, Copy, Radio, Shield, CheckCircle2 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 
 export default function ContactPage() {
@@ -19,7 +19,7 @@ export default function ContactPage() {
   const [error, setError] = useState("");
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(siteConfig.primaryEmail);
+    navigator.clipboard.writeText(siteConfig.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -29,108 +29,146 @@ export default function ContactPage() {
     if (formData.honeypot) return;
 
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
-      setError("Error: All fields are required.");
+      setError("Please fill out all required fields before transmission.");
       return;
     }
 
     if (!formData.email.includes("@")) {
-      setError("Error: Invalid email address format.");
+      setError("Invalid email format detected.");
       return;
     }
 
     setError("");
     setSubmitted(true);
 
-    const mailtoSubject = encodeURIComponent(`[SEC_INQUIRY: ${formData.interest}] ${formData.subject}`);
+    const mailtoSubject = encodeURIComponent(`[INQUIRY: ${formData.interest}] ${formData.subject}`);
     const mailtoBody = encodeURIComponent(
-      `SENDER: ${formData.name}\nEMAIL: ${formData.email}\nTARGET_AREA: ${formData.interest}\n\nPAYLOAD / MESSAGE:\n${formData.message}`
+      `TRANSMISSION SENDER: ${formData.name}\nREPLY-TO: ${formData.email}\nTARGET DOMAIN: ${formData.interest}\n\nPAYLOAD:\n${formData.message}`
     );
-    const mailtoUrl = `mailto:${siteConfig.primaryEmail}?subject=${mailtoSubject}&body=${mailtoBody}`;
+    const mailtoUrl = `mailto:${siteConfig.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
     
     window.location.href = mailtoUrl;
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-8 font-mono text-xs">
-      {/* Header */}
-      <div className="border border-neutral-800 bg-black p-4 space-y-2">
-        <div className="text-neutral-500 text-[11px] flex items-center justify-between border-b border-neutral-900 pb-2">
-          <span>PORT_ASSIGN: /dev/direct_comm</span>
-          <span className="text-emerald-400">DISPATCH_STATUS: READY</span>
+    <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16 space-y-10">
+      
+      {/* ── 1. HEADER ── */}
+      <div className="space-y-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-mono text-purple-300">
+          <span className="w-2 h-2 rounded-full bg-cyan-400 twinkle"></span>
+          <span>COMMUNICATIONS ARRAY // DIRECT TRANSMISSION</span>
         </div>
-        <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          SECURE DISPATCH & INQUIRY
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-sans">
+          Deep Space Comms Channel
         </h1>
-        <p className="text-neutral-400 text-xs max-w-3xl leading-relaxed">
-          Open to offensive security roles, penetration testing engagements, red team research, 
-          and vulnerability coordination.
+        <p className="text-slate-300 text-base max-w-3xl leading-relaxed">
+          Open communication channels for offensive security opportunities, industrial VAPT, threat modeling, security tool collaborations, and vulnerability disclosures.
         </p>
       </div>
 
-      {/* Privacy Notice Banner */}
-      <div className="border border-neutral-800 bg-neutral-950 p-3 flex items-center justify-between text-[11px] text-neutral-400">
-        <span>[OPSEC_POLICY: Mobile phone number omitted from public endpoints]</span>
-        <span className="text-emerald-400 font-bold">VERIFIED_EMAIL_CHANNEL_ACTIVE</span>
+      {/* ── 2. OPSEC SECURITY BANNER ── */}
+      <div className="viewport rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono border-purple-500/20 bg-purple-950/20">
+        <div className="flex items-center gap-2 text-purple-300">
+          <Shield className="w-4 h-4 text-purple-400 shrink-0" />
+          <span>OPSEC PROTOCOL: Mobile phone number omitted from public endpoints to prevent reconnaissance.</span>
+        </div>
+        <span className="text-cyan-300 font-semibold shrink-0 flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          VERIFIED EMAIL CHANNEL ONLINE
+        </span>
       </div>
 
+      {/* ── 3. TRANSMISSION ARRAY GRID ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: Verified Endpoints */}
+        
+        {/* Left Column: Endpoints & Relays */}
         <div className="space-y-4 lg:col-span-1">
-          {/* Email Channel */}
-          <div className="border border-neutral-800 bg-black p-4 space-y-3">
-            <span className="text-neutral-500 text-[10px] uppercase font-bold block border-b border-neutral-900 pb-1">
-              PRIMARY DIRECT INBOX
+          {/* Direct Email Transceiver */}
+          <div className="viewport hud-corners rounded-2xl p-5 space-y-3">
+            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">
+              Primary Direct Frequency
             </span>
-            <div className="text-white text-xs font-bold break-all">
-              {siteConfig.primaryEmail}
+            <div className="text-white text-sm font-bold font-mono break-all">
+              {siteConfig.email}
             </div>
             <button
               onClick={handleCopyEmail}
-              className="w-full px-2.5 py-1.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 hover:text-white transition-colors flex items-center justify-center gap-1.5 text-xs"
+              className="btn-glass w-full px-3 py-2 rounded-xl text-xs font-mono flex items-center justify-center gap-2"
             >
-              {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-neutral-400" />}
-              <span>{copiedEmail ? "COPIED TO BUFFER" : "COPY EMAIL ADDRESS"}</span>
+              {copiedEmail ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Copied to Clipboard</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-purple-400" />
+                  <span>Copy Address</span>
+                </>
+              )}
             </button>
           </div>
 
-          {/* Network Profiles */}
-          <div className="border border-neutral-800 bg-black p-4 space-y-3">
-            <span className="text-neutral-500 text-[10px] uppercase font-bold block border-b border-neutral-900 pb-1">
-              EXTERNAL PROFILES
+          {/* External Relays */}
+          <div className="viewport rounded-2xl p-5 space-y-3">
+            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">
+              External Orbital Relays
             </span>
-            <div className="space-y-2">
+            <div className="space-y-2 text-xs font-mono">
               <a
                 href={siteConfig.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between p-2 bg-neutral-950 border border-neutral-900 hover:border-neutral-700 text-neutral-300 hover:text-white transition-colors"
+                className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-purple-400/30 text-slate-300 hover:text-white transition-all"
               >
-                <span>GitHub (Source Repos)</span>
-                <ExternalLink className="w-3 h-3 text-neutral-500" />
+                <div className="flex items-center gap-2">
+                  <FolderGit2 className="w-3.5 h-3.5 text-purple-400" />
+                  <span>GitHub Repositories</span>
+                </div>
+                <ExternalLink className="w-3 h-3 text-slate-500" />
               </a>
 
               <a
                 href={siteConfig.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between p-2 bg-neutral-950 border border-neutral-900 hover:border-neutral-700 text-neutral-300 hover:text-white transition-colors"
+                className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-purple-400/30 text-slate-300 hover:text-white transition-all"
               >
-                <span>LinkedIn (Professional)</span>
-                <ExternalLink className="w-3 h-3 text-neutral-500" />
+                <div className="flex items-center gap-2">
+                  <Radio className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>LinkedIn Network</span>
+                </div>
+                <ExternalLink className="w-3 h-3 text-slate-500" />
               </a>
+            </div>
+          </div>
+
+          {/* Station Status Card */}
+          <div className="viewport rounded-2xl p-5 space-y-2 text-xs">
+            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">
+              Station Readiness
+            </span>
+            <p className="text-slate-300 leading-relaxed">
+              Actively monitoring inbound transmissions for offensive security roles, Red Team research, and tool engineering discussions.
+            </p>
+            <div className="pt-2 text-[11px] font-mono text-purple-300 flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Standard Response: Within 24 Hours</span>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Dispatch Form */}
-        <div className="lg:col-span-2 border border-neutral-800 bg-black p-4 sm:p-6 space-y-4">
-          <div className="border-b border-neutral-900 pb-2 text-[11px] text-neutral-500 flex items-center justify-between">
-            <span className="text-white font-bold">DISPATCH FORM BUFFER</span>
-            <span>TRANSMISSION: MAILTO_SEC</span>
+        {/* Right Column: Transmission Console */}
+        <div className="lg:col-span-2 viewport hud-corners rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="scanner-line"></div>
+          <div className="border-b border-purple-500/15 pb-4 flex items-center justify-between">
+            <h2 className="text-lg font-bold text-white font-sans">Transmission Console</h2>
+            <span className="text-[10px] font-mono text-purple-400">ENCRYPTION: STANDARD TLS</span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Honeypot anti-bot */}
+            {/* Honeypot */}
             <input
               type="text"
               name="honeypot"
@@ -142,9 +180,9 @@ export default function ContactPage() {
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1">
-                <label className="text-neutral-400 text-[11px] font-bold block">
-                  SENDER_NAME *
+              <div className="space-y-1.5">
+                <label className="text-xs font-mono text-slate-400 block">
+                  Sender Identity *
                 </label>
                 <input
                   type="text"
@@ -152,13 +190,13 @@ export default function ContactPage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Alex Vance"
-                  className="w-full bg-neutral-950 border border-neutral-800 focus:border-emerald-500 px-3 py-2 text-white text-xs focus:outline-none"
+                  className="w-full bg-white/5 border border-purple-500/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-purple-400 transition-colors font-sans"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-neutral-400 text-[11px] font-bold block">
-                  SENDER_EMAIL *
+              <div className="space-y-1.5">
+                <label className="text-xs font-mono text-slate-400 block">
+                  Sender Frequency (Email) *
                 </label>
                 <input
                   type="email"
@@ -166,20 +204,20 @@ export default function ContactPage() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="e.g. alex@security-firm.com"
-                  className="w-full bg-neutral-950 border border-neutral-800 focus:border-emerald-500 px-3 py-2 text-white text-xs focus:outline-none"
+                  className="w-full bg-white/5 border border-purple-500/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-purple-400 transition-colors font-sans"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1">
-                <label className="text-neutral-400 text-[11px] font-bold block">
-                  AREA_OF_INTEREST
+              <div className="space-y-1.5">
+                <label className="text-xs font-mono text-slate-400 block">
+                  Domain of Interest
                 </label>
                 <select
                   value={formData.interest}
                   onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                  className="w-full bg-neutral-950 border border-neutral-800 focus:border-emerald-500 px-3 py-2 text-white text-xs focus:outline-none"
+                  className="w-full bg-[#0a0520] border border-purple-500/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400 transition-colors font-sans"
                 >
                   <option value="VAPT & Penetration Testing">VAPT & Penetration Testing</option>
                   <option value="Offensive Security Engineering">Offensive Security Engineering</option>
@@ -190,9 +228,9 @@ export default function ContactPage() {
                 </select>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-neutral-400 text-[11px] font-bold block">
-                  SUBJECT *
+              <div className="space-y-1.5">
+                <label className="text-xs font-mono text-slate-400 block">
+                  Transmission Subject *
                 </label>
                 <input
                   type="text"
@@ -200,47 +238,49 @@ export default function ContactPage() {
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder="e.g. Offensive Security Role / VAPT Discussion"
-                  className="w-full bg-neutral-950 border border-neutral-800 focus:border-emerald-500 px-3 py-2 text-white text-xs focus:outline-none"
+                  className="w-full bg-white/5 border border-purple-500/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-purple-400 transition-colors font-sans"
                 />
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label className="text-neutral-400 text-[11px] font-bold block">
-                MESSAGE_PAYLOAD *
+            <div className="space-y-1.5">
+              <label className="text-xs font-mono text-slate-400 block">
+                Message Payload *
               </label>
               <textarea
                 required
                 rows={5}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Enter inquiry, scope details, or discussion topics..."
-                className="w-full bg-neutral-950 border border-neutral-800 focus:border-emerald-500 p-3 text-white text-xs focus:outline-none"
+                placeholder="Compose your transmission, scope details, or collaboration proposal..."
+                className="w-full bg-white/5 border border-purple-500/20 rounded-xl p-4 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-purple-400 transition-colors font-sans"
               />
             </div>
 
             {error && (
-              <div className="p-2.5 bg-rose-950/40 border border-rose-500/50 text-rose-400 text-xs">
+              <div className="p-3 bg-rose-950/40 border border-rose-500/40 rounded-xl text-rose-300 text-xs font-mono">
                 {error}
               </div>
             )}
 
             {submitted && (
-              <div className="p-2.5 bg-emerald-950/40 border border-emerald-500/50 text-emerald-400 text-xs">
-                [OK] Mail client invoked. If your mail client did not open, please send directly to {siteConfig.primaryEmail}.
+              <div className="p-3 bg-emerald-950/40 border border-emerald-500/40 rounded-xl text-emerald-300 text-xs font-mono">
+                [TRANSMISSION INITIATED] Your default mail client has been invoked. If it did not open automatically, please send directly to {siteConfig.email}.
               </div>
             )}
 
             <button
               type="submit"
-              className="px-4 py-2 bg-emerald-400 hover:bg-emerald-300 text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
+              className="btn-glow px-6 py-3 rounded-xl text-xs font-mono font-medium flex items-center gap-2"
             >
-              <Send className="w-3.5 h-3.5" />
-              <span>TRANSMIT DISPATCH</span>
+              <Send className="w-4 h-4" />
+              <span>Transmit Message</span>
             </button>
           </form>
         </div>
+
       </div>
+
     </div>
   );
 }

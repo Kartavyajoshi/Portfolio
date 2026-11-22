@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Award, ExternalLink, ArrowRight, Star, ShieldCheck, Check } from "lucide-react";
+import { Award, ExternalLink, ArrowRight, ShieldCheck, BookOpen, Star, CheckCircle2 } from "lucide-react";
 import { achievements } from "@/data/achievements";
 
 export default function AchievementsPage() {
@@ -8,123 +8,110 @@ export default function AchievementsPage() {
   const otherAchievements = achievements.filter((a) => a.category !== "Hall of Fame");
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-8 font-mono text-xs">
-      {/* Header */}
-      <div className="border border-neutral-800 bg-black p-4 space-y-2">
-        <div className="text-neutral-500 text-[11px] flex items-center justify-between border-b border-neutral-900 pb-2">
-          <span>DIR: /etc/security_advisories</span>
-          <span className="text-amber-400">STATUS: VERIFIED_RECOGNITION</span>
+    <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16 space-y-12">
+      
+      {/* ── 1. HEADER ── */}
+      <div className="space-y-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-mono text-purple-300">
+          <span className="w-2 h-2 rounded-full bg-amber-400 twinkle"></span>
+          <span>HONORS // {achievements.length} VERIFIED CITATIONS</span>
         </div>
-        <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          HALL OF FAME & SECURITY RECOGNITION
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-sans">
+          Honors & Recognition
         </h1>
-        <p className="text-neutral-400 text-xs max-w-3xl leading-relaxed">
-          Official industry acknowledgments for responsible vulnerability disclosure, 
-          academic peer-reviewed conference publications, international certifications, and global offensive rankings.
+        <p className="text-slate-300 text-base max-w-3xl leading-relaxed">
+          Official industry acknowledgments for responsible vulnerability disclosure, peer-reviewed academic publications, international cybersecurity credentials, and global offensive rankings.
         </p>
       </div>
 
-      {/* Featured Bulletin: Odoo Security Hall of Fame */}
+      {/* ── 2. SPOTLIGHT: ODOO SECURITY HALL OF FAME ── */}
       {hallOfFame && (
-        <div className="border border-amber-500/60 bg-black p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 pb-3 text-[11px]">
+        <div className="viewport hud-corners rounded-2xl p-6 sm:p-10 bg-gradient-to-br from-amber-500/15 via-purple-950/20 to-transparent border border-amber-500/40 space-y-6">
+          <div className="scanner-line"></div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-500/20 pb-4">
             <div className="flex items-center gap-2">
-              <span className="bg-amber-500 text-black px-1.5 py-0.2 font-bold text-[10px]">
-                OFFICIAL_BULLETIN
+              <span className="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-mono text-xs font-bold flex items-center gap-1.5">
+                <Award className="w-4 h-4 text-amber-400" />
+                OFFICIAL VULNERABILITY CITATION
               </span>
-              <span className="text-amber-400 font-bold text-sm">
-                ODOO SECURITY HALL OF FAME
-              </span>
+              <span className="text-xs font-mono text-slate-400">STATUS: {hallOfFame.date}</span>
             </div>
-            <span className="text-neutral-500">CATEGORY: [RESPONSIBLE DISCLOSURE]</span>
+            <span className="space-tag text-amber-300 border-amber-400/30 bg-amber-500/10">
+              {hallOfFame.highlightBadge}
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px] bg-neutral-950 p-3 border border-neutral-800">
-            <div>
-              <span className="text-neutral-500 block">VENDOR:</span>
-              <span className="text-white font-bold">{hallOfFame.organization}</span>
-            </div>
-            <div>
-              <span className="text-neutral-500 block">RESEARCHER:</span>
-              <span className="text-emerald-400 font-bold">Kartavya Joshi</span>
-            </div>
-            <div>
-              <span className="text-neutral-500 block">VERIFICATION:</span>
-              <span className="text-amber-400 font-bold">Publicly Listed in Hall of Fame</span>
-            </div>
+          <div className="space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-sans">
+              {hallOfFame.title}
+            </h2>
+            <p className="text-amber-300/90 font-mono text-sm">Vendor: {hallOfFame.organization}</p>
           </div>
 
-          <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+          <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-3xl">
             {hallOfFame.description}
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-900 text-[11px]">
-            <span className="text-neutral-500">
-              DISCLOSURE METHOD: Coordinated Vulnerability Disclosure (CVD)
-            </span>
-            <a
-              href="https://www.odoo.com"
-              target="_blank"
-              rel="noreferrer"
-              className="text-amber-400 hover:underline flex items-center gap-1"
-            >
-              <span>Visit Odoo Security</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
+            <div className="viewport rounded-xl p-3 bg-black/40 border border-amber-500/20">
+              <span className="text-slate-500 block uppercase text-[10px]">Vendor Category</span>
+              <span className="text-white font-semibold">Enterprise ERP Software</span>
+            </div>
+            <div className="viewport rounded-xl p-3 bg-black/40 border border-amber-500/20">
+              <span className="text-slate-500 block uppercase text-[10px]">Researcher Identity</span>
+              <span className="text-purple-300 font-semibold">Kartavya Joshi</span>
+            </div>
+            <div className="viewport rounded-xl p-3 bg-black/40 border border-amber-500/20">
+              <span className="text-slate-500 block uppercase text-[10px]">Ethics Standard</span>
+              <span className="text-emerald-400 font-semibold">100% Responsible Disclosure</span>
+            </div>
           </div>
         </div>
       )}
 
-      {/* Publications, Certifications, and Global Rankings */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-          <span className="text-white font-bold text-xs flex items-center gap-2">
-            <span className="text-emerald-400">#</span>
-            <span>PUBLICATIONS, CERTIFICATIONS & COMPETITIVE RANKINGS</span>
-          </span>
-          <span className="text-neutral-500 text-[11px]">[{otherAchievements.length} VERIFIED ENTRIES]</span>
-        </div>
+      {/* ── 3. OTHER CITATIONS & CREDENTIALS ── */}
+      <div className="space-y-6">
+        <h2 className="text-lg font-bold text-white tracking-tight font-sans uppercase flex items-center gap-2">
+          <Star className="w-4 h-4 text-purple-400" />
+          <span>Research, Credentials & Rankings</span>
+        </h2>
 
-        <div className="border border-neutral-800 bg-black divide-y divide-neutral-900">
-          {otherAchievements.map((item, idx) => (
-            <div key={item.id} className="p-4 hover:bg-neutral-950/60 transition-colors space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-900 pb-2 text-[11px]">
-                <div className="flex items-center gap-2">
-                  <span className="text-neutral-600 font-bold">0{idx + 1}</span>
-                  <span className="text-white font-bold text-sm">{item.title}</span>
-                  <span className="text-emerald-400">[{item.category}]</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {otherAchievements.map((item) => (
+            <div
+              key={item.id}
+              className="viewport hud-corners rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-4 hover:border-purple-400/40 transition-all"
+            >
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="space-tag">{item.category}</span>
+                  <span className="text-xs font-mono text-slate-400">{item.date}</span>
                 </div>
-                <div className="text-neutral-500">
-                  {item.date} • <span className="text-neutral-300">{item.organization}</span>
+
+                <div>
+                  <h3 className="text-lg font-bold text-white font-sans">{item.title}</h3>
+                  <p className="text-purple-300 font-mono text-xs mt-1">{item.organization}</p>
                 </div>
+
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                  {item.description}
+                </p>
               </div>
 
-              <p className="text-neutral-400 text-xs leading-relaxed">
-                {item.description}
-              </p>
-
-              {item.highlightBadge && (
-                <div className="pt-1 flex items-center gap-2 text-[11px]">
-                  <span className="text-neutral-600">HIGHLIGHT:</span>
-                  <span className="text-emerald-400 font-bold bg-neutral-900 px-1.5 py-0.2 border border-neutral-800">
-                    {item.highlightBadge}
-                  </span>
-                </div>
-              )}
+              <div className="pt-3 border-t border-purple-500/10 flex items-center justify-between text-xs font-mono">
+                <span className="text-cyan-300 bg-cyan-950/40 border border-cyan-800/40 px-2.5 py-0.5 rounded-full">
+                  {item.highlightBadge}
+                </span>
+                <span className="text-slate-500 flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" />
+                  Verified
+                </span>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Navigation Footer */}
-      <div className="pt-2 border-t border-neutral-800 flex items-center justify-between text-[11px] text-neutral-500">
-        <Link href="/experience" className="text-neutral-400 hover:text-white underline">
-          &lt;-- /experience (Industry Deployments)
-        </Link>
-        <Link href="/skills" className="text-emerald-400 hover:underline">
-          /skills (Capabilities Matrix) --&gt;
-        </Link>
-      </div>
     </div>
   );
 }
