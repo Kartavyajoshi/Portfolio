@@ -24,6 +24,7 @@ export interface Project {
   slug: string;
   title: string;
   tagline: string;
+  generalSummary: string;
   description: string;
   category: ProjectCategory;
   tags: string[];
@@ -31,6 +32,7 @@ export interface Project {
   status: 'Production' | 'Active Tool' | 'Under Active Development' | 'Stable Framework' | 'Stable Tool';
   version?: string;
   githubUrl?: string;
+  isPrivateRepo?: boolean;
   liveUrl?: string;
   date: string;
   metrics?: { label: string; value: string }[];

@@ -1,117 +1,134 @@
 import React from "react";
 import Link from "next/link";
-import { User, Shield, Terminal, ArrowRight, ExternalLink, Award, FileText, Mail } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
+import { projects } from "@/data/projects";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 
 export default function AboutPage() {
   return (
-    <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-16 space-y-12">
-      
-      {/* ── 1. HEADER ── */}
-      <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-mono text-purple-300">
-          <span className="w-2 h-2 rounded-full bg-purple-400 twinkle"></span>
-          <span>OPERATOR DOSSIER // CLEARANCE: VERIFIED</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-sans">
-          Commander Dossier
-        </h1>
-        <p className="text-purple-300 font-mono text-sm">
-          {siteConfig.name} — {siteConfig.role}
-        </p>
-        <p className="text-slate-400 text-xs font-mono">
-          Location: {siteConfig.location} • TryHackMe: {siteConfig.tryhackme}
-        </p>
-      </div>
+    <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-12">
+      <Reveal>
+        <header className="space-y-3 border-b border-[var(--border)] pb-8">
+          <div className="text-xs font-semibold text-[var(--accent)] uppercase tracking-wider">
+            Background &amp; Approach
+          </div>
+          <h1 className="text-3xl sm:text-5xl font-bold text-[var(--ink)] tracking-tight">
+            About {siteConfig.name}
+          </h1>
+          <p className="text-sm font-semibold text-[var(--ink-secondary)]">
+            {siteConfig.role}
+          </p>
+          <p className="text-xs text-[var(--ink-muted)]">
+            {siteConfig.location} · TryHackMe {siteConfig.tryhackme}
+          </p>
+        </header>
+      </Reveal>
 
-      {/* ── 2. BIOGRAPHICAL NARRATIVE ── */}
-      <div className="viewport hud-corners rounded-2xl p-6 sm:p-10 space-y-6 text-slate-300 leading-relaxed text-sm sm:text-base">
-        <div className="scanner-line"></div>
-        <div className="border-b border-purple-500/15 pb-4">
-          <h2 className="text-lg font-bold text-white font-sans uppercase tracking-wide">
-            Technical Background & Trajectory
+      <Reveal delay={60}>
+        <article className="clean-card rounded-2xl p-6 sm:p-10 space-y-6 text-[var(--ink-secondary)] leading-relaxed text-sm sm:text-base">
+          <h2 className="text-lg font-bold text-[var(--ink)] pb-3 border-b border-[var(--border)]">
+            Background &amp; Tooling Philosophy
           </h2>
-        </div>
 
-        <p>
-          I am an M.Tech Cyber Security engineer at the <strong className="text-white">National Forensic Sciences University (NFSU)</strong> in Gandhinagar, 
-          currently serving as a <strong className="text-white">Cybersecurity Intern at ABB</strong> in Bangalore. My day-to-day work centers on vulnerability assessment, 
-          penetration testing (VAPT), threat modeling, and security architecture evaluation across enterprise networks and industrial control infrastructures.
-        </p>
+          <p>
+            I am pursuing an M.Tech in Cyber Security at the{" "}
+            <strong className="text-[var(--ink)]">National Forensic Sciences University (NFSU)</strong> in Gandhinagar (8.95 CPI) and currently work as a{" "}
+            <strong className="text-[var(--ink)]">Cybersecurity Intern (OT &amp; IT Assessment) at ABB</strong>. My work centers on vulnerability assessment, penetration testing, industrial and enterprise threat modeling, and building practical security software.
+          </p>
 
-        <p>
-          My engineering philosophy is rooted in building original offensive security tools from the ground up. Rather than treating scanners as black boxes, 
-          I deconstruct attack surfaces and write custom tooling:
-        </p>
+          <p>
+            Rather than relying solely on automated scanners without understanding their internals, I build custom tools so I know how checks, signatures, and exploits work at the system and protocol level:
+          </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-          <div className="viewport rounded-xl p-3.5 space-y-1 bg-white/[0.02]">
-            <span className="text-white font-bold block font-sans">WinSecure</span>
-            <span className="text-slate-400 block leading-relaxed">Windows hardening, registry security, and CIS Benchmark audit engine with PowerShell remediation.</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 text-xs">
+            {projects.slice(0, 4).map((p) => (
+              <div
+                key={p.slug}
+                className="p-4 rounded-xl bg-[var(--surface-subtle)]/50 border border-[var(--border)] flex flex-col justify-between space-y-2"
+              >
+                <div className="space-y-1">
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    className="text-sm font-bold text-[var(--ink)] hover:text-[var(--accent)] transition-colors block"
+                  >
+                    {p.title}
+                  </Link>
+                  <span className="text-[var(--ink-secondary)] block leading-relaxed">
+                    {p.generalSummary}
+                  </span>
+                </div>
+                {p.githubUrl && (
+                  <a
+                    href={p.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[var(--accent)] font-semibold hover:underline inline-flex items-center gap-1 pt-1"
+                  >
+                    <span>{p.isPrivateRepo ? "GitHub Profile" : "GitHub Repo"}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+            ))}
           </div>
-          <div className="viewport rounded-xl p-3.5 space-y-1 bg-white/[0.02]">
-            <span className="text-white font-bold block font-sans">IntelCore-OSINT</span>
-            <span className="text-slate-400 block leading-relaxed">Passive reconnaissance platform aggregating threat intelligence across DNS, Whois, Shodan, and endpoints.</span>
+
+          <p>
+            Previously at <strong className="text-[var(--ink)]">Bitsware</strong>, I performed VAPT on a live ASP.NET/C# ERP platform, fixed code-level vulnerabilities, and strengthened Single Sign-On (SSO) session handling. Outside industry internships, I am listed in the{" "}
+            <strong className="text-[var(--gold)]">Odoo Security Hall of Fame</strong> for coordinated vulnerability disclosure, co-authored cyber-physical forensic research accepted at{" "}
+            <strong className="text-[var(--ink)]">IEEE DRAS 2026</strong>, and hold both <strong className="text-[var(--ink)]">ISC2 CC</strong> and the Google Cybersecurity certificate.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal delay={100}>
+        <section className="space-y-5">
+          <h2 className="text-sm font-bold text-[var(--ink-muted)] uppercase tracking-wider">
+            Core Engineering Principles
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {siteConfig.corePrinciples.map((cp, idx) => (
+              <div key={idx} className="clean-card clean-card-lift rounded-xl p-5 space-y-2">
+                <span className="text-xs font-bold text-[var(--accent)] block">
+                  0{idx + 1}
+                </span>
+                <h3 className="text-sm font-bold text-[var(--ink)]">{cp.title}</h3>
+                <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                  {cp.description}
+                </p>
+              </div>
+            ))}
           </div>
-          <div className="viewport rounded-xl p-3.5 space-y-1 bg-white/[0.02]">
-            <span className="text-white font-bold block font-sans">Agneyastra</span>
-            <span className="text-slate-400 block leading-relaxed">Automated VAPT orchestration framework for network reconnaissance and attack-surface mapping.</span>
+        </section>
+      </Reveal>
+
+      <Reveal delay={140}>
+        <div className="clean-card rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="text-base font-bold text-[var(--ink)]">Next Steps</h3>
+            <p className="text-xs text-[var(--ink-secondary)]">
+              Print the ATS-ready resume or reach out directly via email.
+            </p>
           </div>
-          <div className="viewport rounded-xl p-3.5 space-y-1 bg-white/[0.02]">
-            <span className="text-white font-bold block font-sans">MalwareScope</span>
-            <span className="text-slate-400 block leading-relaxed">PE header dissection, import address table parsing, Shannon section entropy, and static capability detection.</span>
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/resume"
+              className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </Link>
+            <Link
+              href="/contact"
+              className="btn-solid px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Contact →</span>
+            </Link>
           </div>
         </div>
-
-        <p className="pt-2">
-          I have been formally inducted into the <strong className="text-amber-300">Odoo Security Hall of Fame</strong> following coordinated vulnerability disclosure, 
-          hold the <strong className="text-cyan-300">ISC2 Certified in Cybersecurity (CC)</strong> and <strong className="text-cyan-300">Google Cybersecurity Professional Certificate</strong>, 
-          and co-authored cyber-physical forensic research accepted at <strong className="text-purple-300">IEEE DRAS 2026</strong>.
-        </p>
-      </div>
-
-      {/* ── 3. OPERATIONAL PRINCIPLES ── */}
-      <div className="space-y-6">
-        <h2 className="text-lg font-bold text-white tracking-tight font-sans uppercase flex items-center gap-2">
-          <Shield className="w-4 h-4 text-purple-400" />
-          <span>Operational Doctrine</span>
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {siteConfig.corePrinciples.map((cp, idx) => (
-            <div key={idx} className="viewport rounded-xl p-5 space-y-2">
-              <span className="text-xs font-mono text-purple-400 block">0{idx + 1} //</span>
-              <h3 className="text-sm font-bold text-white font-sans">{cp.title}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{cp.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── 4. COMMS / RESUME NAV ── */}
-      <div className="viewport rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h3 className="text-base font-bold text-white font-sans">Explore Further Documents</h3>
-          <p className="text-xs text-slate-400">View the ATS-ready personnel file or send an interstellar transmission.</p>
-        </div>
-        <div className="flex items-center gap-3 shrink-0">
-          <Link
-            href="/resume"
-            className="btn-glass px-4 py-2 rounded-xl text-xs font-mono flex items-center gap-1.5"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Personnel File</span>
-          </Link>
-          <Link
-            href="/contact"
-            className="btn-glow px-4 py-2 rounded-xl text-xs font-mono flex items-center gap-1.5"
-          >
-            <Mail className="w-3.5 h-3.5" />
-            <span>Comms Channel →</span>
-          </Link>
-        </div>
-      </div>
-
+      </Reveal>
     </div>
   );
 }

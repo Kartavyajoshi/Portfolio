@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SpaceBackground } from "@/components/space/SpaceBackground";
 import { siteConfig } from "@/data/siteConfig";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -23,6 +30,8 @@ export const metadata: Metadata = {
     "Kartavya Joshi",
     "Cybersecurity Engineer",
     "VAPT",
+    "OT Assessment",
+    "ICS Security",
     "Penetration Testing",
     "Malware Analysis",
     "Odoo Security Hall of Fame",
@@ -58,9 +67,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#030014] text-[#e2e8f0]">
+      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--ink)]">
         <SpaceBackground />
         <Navbar />
         <main className="relative z-10 flex-1 w-full">{children}</main>

@@ -1,409 +1,414 @@
 import React from "react";
 import Link from "next/link";
-import { 
-  ShieldAlert, 
-  Award, 
-  ExternalLink, 
-  ArrowRight, 
-  FolderGit2, 
-  Compass, 
-  Radio, 
-  Terminal, 
-  Cpu,
-  Flame,
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
   FileText,
+  FolderGit2,
   Mail,
-  ChevronRight,
-  Shield,
-  Layers,
-  Crosshair
+  ShieldCheck,
 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { projects } from "@/data/projects";
 import { experiences } from "@/data/experience";
 import { achievements } from "@/data/achievements";
-import { CyberRadarDeck } from "@/components/space/CyberRadarDeck";
 import { FlagshipWinSecureShowcase } from "@/components/project/FlagshipWinSecureShowcase";
-import { PurdueModelOTVisualizer } from "@/components/cyber/PurdueModelOTVisualizer";
-import { MitreAttackMatrix } from "@/components/cyber/MitreAttackMatrix";
+import { SecurityWorkbench } from "@/components/cyber/SecurityWorkbench";
+import { Reveal, AnimatedCounter } from "@/components/ui/MotionPrimitives";
 
 export default function HomePage() {
-  const featuredProjects = projects.filter((p) => p.featured);
+  const indexTools = projects.filter((p) => p.slug !== "winsecure");
   const hallOfFame = achievements.find((a) => a.category === "Hall of Fame");
 
   return (
-    <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 space-y-16 sm:space-y-24">
-      
-      {/* ── 1. ORBITAL COMMAND HERO ── */}
-      <section className="relative pt-6 sm:pt-10">
-        {/* Orbital Rings Background Element */}
-        <div className="absolute -top-10 -left-10 w-96 h-96 pointer-events-none opacity-40">
-          <div className="orbital-ring w-80 h-80 top-8 left-8"></div>
-          <div className="radar-pulse top-36 left-36"></div>
-          <div className="radar-pulse top-36 left-36"></div>
-          <div className="radar-pulse top-36 left-36"></div>
-        </div>
-
-        <div className="relative space-y-8 max-w-4xl">
-          {/* Coordinates & Telemetry Chip */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 backdrop-blur-md text-xs font-mono text-purple-300">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 twinkle"></span>
-            <span>STATION: KJ-ORBITAL-SEC</span>
-            <span className="text-slate-600">/</span>
-            <span className="text-cyan-300">VECTOR: OFFENSIVE SECURITY & OT ASSESSMENT</span>
-            <span className="text-slate-600">/</span>
-            <span className="text-emerald-300">STATUS: ACTIVE DISPATCH</span>
+    <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20 space-y-24">
+      {/* ── HERO SECTION ── */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-2">
+        <Reveal className="lg:col-span-7 space-y-7">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--success-soft)] border border-[var(--success)]/20 text-xs font-semibold text-[var(--success)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--success)] inline-block" />
+            <span>Cybersecurity Intern at ABB · OT &amp; IT Assessment</span>
           </div>
 
-          {/* Headline & Identity */}
           <div className="space-y-4">
-            <div className="text-sm font-mono text-slate-400 tracking-wider uppercase">
-              Orbital Command // Kartavya Joshi
-            </div>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.08] font-sans">
-              Securing systems. <br />
-              <span className="holo-text">Engineering tools.</span> <br />
-              Hunting vulnerabilities.
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[var(--ink)] tracking-tight leading-[1.08]">
+              Securing enterprise &amp; industrial systems from first principles.
             </h1>
-            <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed pt-2">
-              {siteConfig.summary}
+
+            <p className="text-[var(--ink-secondary)] text-base sm:text-lg max-w-2xl leading-relaxed">
+              I am <strong className="text-[var(--ink)] font-semibold">Kartavya Joshi</strong>, an M.Tech Cyber Security student at NFSU and Cybersecurity Intern at ABB. I specialize in penetration testing, OT/IT security assessment, malware analysis, and building open-source security tools.
             </p>
           </div>
 
-          {/* Action Dock */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               href="/projects"
-              className="btn-glow px-6 py-3 rounded-xl text-sm font-medium flex items-center gap-2 font-mono group"
+              className="btn-solid px-5 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2 group"
             >
-              <span>Explore Missions</span>
+              <span>View Security Projects</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
+
             <Link
               href="/resume"
-              className="btn-glass px-5 py-3 rounded-xl text-sm font-medium flex items-center gap-2 font-mono"
+              className="btn-secondary px-5 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
             >
-              <FileText className="w-4 h-4 text-purple-300" />
-              <span>Personnel File</span>
+              <FileText className="w-4 h-4 text-[var(--accent)]" />
+              <span>Resume</span>
             </Link>
-            <Link
-              href="/contact"
-              className="btn-glass px-5 py-3 rounded-xl text-sm font-medium flex items-center gap-2 font-mono"
+
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary px-4 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
             >
-              <Radio className="w-4 h-4 text-cyan-300" />
-              <span>Deep Space Comms</span>
-            </Link>
+              <FolderGit2 className="w-4 h-4 text-[var(--accent)]" />
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+            </a>
           </div>
 
-          {/* Telemetry Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-purple-500/15">
-            <div className="viewport rounded-xl p-3.5 space-y-1">
-              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Station Post</span>
-              <span className="text-white text-xs sm:text-sm font-semibold block truncate">ABB Cybersec Intern</span>
-              <span className="text-[10px] text-purple-300 font-mono block">OT & IT VAPT Assessment</span>
+          {/* Key Verified Highlights */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div className="clean-card rounded-xl p-4">
+              <div className="text-xs text-[var(--ink-muted)] font-medium">M.Tech CPI (NFSU)</div>
+              <div className="text-xl font-bold text-[var(--ink)] mt-1">
+                <AnimatedCounter target={8.95} decimals={2} suffix=" / 10" />
+              </div>
             </div>
-            <div className="viewport rounded-xl p-3.5 space-y-1">
-              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Flight Academy</span>
-              <span className="text-white text-xs sm:text-sm font-semibold block truncate">NFSU M.Tech</span>
-              <span className="text-[10px] text-cyan-300 font-mono block">CPI: 8.95 / 10.0</span>
+            <div className="clean-card rounded-xl p-4">
+              <div className="text-xs text-[var(--ink-muted)] font-medium">Public Security Tools</div>
+              <div className="text-xl font-bold text-[var(--accent)] mt-1">
+                <AnimatedCounter target={5} suffix=" Repos" />
+              </div>
             </div>
-            <div className="viewport rounded-xl p-3.5 space-y-1">
-              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Interstellar Honor</span>
-              <span className="text-amber-300 text-xs sm:text-sm font-semibold block truncate">Odoo Hall of Fame</span>
-              <span className="text-[10px] text-amber-400 font-mono block">Responsible Disclosure</span>
+            <div className="clean-card rounded-xl p-4">
+              <div className="text-xs text-[var(--ink-muted)] font-medium">Hall of Fame</div>
+              <div className="text-base font-bold text-[var(--gold)] mt-1">Odoo Security</div>
             </div>
-            <div className="viewport rounded-xl p-3.5 space-y-1">
-              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Tactical Rank</span>
-              <span className="text-emerald-300 text-xs sm:text-sm font-semibold block truncate">TryHackMe Top 1%</span>
-              <span className="text-[10px] text-emerald-400 font-mono block">Global Offensive Rank</span>
+            <div className="clean-card rounded-xl p-4">
+              <div className="text-xs text-[var(--ink-muted)] font-medium">TryHackMe Rank</div>
+              <div className="text-xl font-bold text-[var(--success)] mt-1">Top 1%</div>
             </div>
           </div>
-        </div>
+        </Reveal>
+
+        {/* Right: Clean Animated Orbital Profile Card */}
+        <Reveal delay={120} className="lg:col-span-5">
+          <div className="clean-card rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
+            {/* Calm animated celestial orbit illustration */}
+            <div className="relative h-44 flex items-center justify-center rounded-xl bg-[var(--surface-subtle)]/70 border border-[var(--border)] overflow-hidden">
+              <div className="relative w-36 h-36 flex items-center justify-center">
+                <div className="absolute inset-0 rounded-full border border-[var(--accent)]/25 animate-orbit-slow">
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[var(--accent)]" />
+                </div>
+                <div className="absolute inset-4 rounded-full border border-[var(--border-strong)] animate-orbit-reverse">
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[var(--gold)]" />
+                </div>
+                <div className="w-14 h-14 rounded-full bg-[var(--surface)] border border-[var(--border-strong)] shadow-sm flex items-center justify-center animate-float-gentle">
+                  <ShieldCheck className="w-6 h-6 text-[var(--accent)]" />
+                </div>
+              </div>
+              <div className="absolute bottom-3 right-3 text-[11px] font-medium text-[var(--ink-muted)]">
+                OT · IT · Malware · OSINT
+              </div>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
+                <span className="text-[var(--ink-muted)]">Current Role</span>
+                <span className="font-semibold text-[var(--ink)] text-right">
+                  Cybersecurity Intern, ABB
+                </span>
+              </div>
+              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
+                <span className="text-[var(--ink-muted)]">Focus Areas</span>
+                <span className="font-semibold text-[var(--ink)] text-right">
+                  OT/IT VAPT &amp; Threat Modeling
+                </span>
+              </div>
+              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
+                <span className="text-[var(--ink-muted)]">Publication</span>
+                <span className="font-semibold text-[var(--ink)] text-right">
+                  IEEE DRAS 2026 (Accepted)
+                </span>
+              </div>
+              <div className="flex items-center justify-between py-2">
+                <span className="text-[var(--ink-muted)]">Certifications</span>
+                <span className="font-semibold text-[var(--ink)] text-right">
+                  ISC2 CC · Google Cybersec
+                </span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
-      {/* ── 2. TACTICAL SECURITY SYSTEMS RADAR ── */}
-      <section className="space-y-4">
-        <CyberRadarDeck />
-      </section>
-
-      {/* ── 3. ODOO HALL OF FAME BEACON ── */}
+      {/* ── ODOO HALL OF FAME RECOGNITION ── */}
       {hallOfFame && (
-        <section className="relative">
-          <div className="viewport hud-corners rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-amber-500/10 via-purple-500/5 to-transparent border border-amber-500/30">
-            <div className="scanner-line"></div>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-3 max-w-3xl">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-mono border border-amber-400/30 flex items-center gap-1.5">
-                    <Award className="w-3.5 h-3.5 text-amber-400" />
-                    DISTINGUISHED ADVISORY // RESPONSIBLE DISCLOSURE
-                  </span>
-                  <span className="text-[11px] text-slate-400 font-mono">{hallOfFame.date}</span>
-                </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight font-sans">
-                  {hallOfFame.title} — {hallOfFame.organization}
-                </h2>
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  {hallOfFame.description}
-                </p>
+        <Reveal>
+          <section className="clean-card rounded-2xl p-6 sm:p-8 border-[var(--gold-border)] bg-[var(--gold-soft)]/50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--gold)]">
+                <Award className="w-4 h-4" />
+                <span>Responsible Vulnerability Disclosure</span>
               </div>
-              <div className="shrink-0 flex sm:flex-col items-center sm:items-end gap-3">
-                <Link
-                  href="/achievements"
-                  className="btn-glow px-4 py-2 rounded-xl text-xs font-mono flex items-center gap-1.5 text-amber-200 border-amber-500/40"
-                >
-                  <span>Inspect Citation</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <span className="text-[10px] font-mono text-amber-400/80">VERIFIED ENTRY</span>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ── 4. FLAGSHIP WINSECURE SHOWCASE (5 REAL GUI SCREENSHOTS) ── */}
-      <section>
-        <FlagshipWinSecureShowcase />
-      </section>
-
-      {/* ── 5. PURDUE MODEL & OT ASSESSMENT NAVIGATOR ── */}
-      <section>
-        <PurdueModelOTVisualizer />
-      </section>
-
-      {/* ── 6. FEATURED MISSIONS CONSTELLATION ── */}
-      <section className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-purple-500/15 pb-4">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-purple-400 uppercase tracking-wider">
-              <Compass className="w-3.5 h-3.5" />
-              <span>Mission Archives & Capabilities</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-sans">
-              All Security Tooling Repositories
-            </h2>
-          </div>
-          <Link
-            href="/projects"
-            className="text-xs font-mono text-purple-300 hover:text-white flex items-center gap-1 group"
-          >
-            <span>View All 6 Missions</span>
-            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {featuredProjects.map((p) => (
-            <div
-              key={p.slug}
-              className="viewport hud-corners rounded-2xl p-6 flex flex-col justify-between group hover:border-purple-400/50 transition-all duration-300"
-            >
-              <div className="space-y-4">
-                {/* Meta tags */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="space-tag">{p.category}</span>
-                  <span className="text-[11px] font-mono text-cyan-300 bg-cyan-950/40 border border-cyan-800/40 px-2 py-0.5 rounded-full">
-                    {p.status}
-                  </span>
-                </div>
-
-                {/* Title & Tagline */}
-                <div>
-                  <Link href={`/projects/${p.slug}`}>
-                    <h3 className="text-xl font-bold text-white group-hover:text-purple-200 transition-colors flex items-center gap-2 font-sans">
-                      <span>{p.title}</span>
-                      <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-purple-400" />
-                    </h3>
-                  </Link>
-                  <p className="text-xs text-purple-300 font-mono mt-1">{p.tagline}</p>
-                </div>
-
-                <p className="text-slate-300 text-sm leading-relaxed line-clamp-3">
-                  {p.description}
-                </p>
-
-                {/* Screenshot snippet indicator if exists */}
-                {p.screenshots && p.screenshots.length > 0 && (
-                  <div className="text-[11px] font-mono text-cyan-400/80 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                    <span>Includes {p.screenshots.length} GUI Intelligence Captures</span>
-                  </div>
-                )}
-
-                {/* Core Stack */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {p.technologies.core.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-[11px] font-mono text-slate-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded-md"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bottom links */}
-              <div className="flex items-center justify-between pt-6 mt-4 border-t border-purple-500/10">
-                <Link
-                  href={`/projects/${p.slug}`}
-                  className="text-xs font-mono text-white hover:text-purple-300 font-semibold flex items-center gap-1.5"
-                >
-                  <span>Mission Specs</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                {p.githubUrl && (
-                  <a
-                    href={p.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs font-mono text-slate-400 hover:text-white flex items-center gap-1.5"
-                  >
-                    <FolderGit2 className="w-3.5 h-3.5 text-purple-400" />
-                    <span>Repository</span>
-                    <ExternalLink className="w-3 h-3 text-slate-600" />
-                  </a>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── 7. MITRE ATT&CK MATRIX ALIGNMENT ── */}
-      <section>
-        <MitreAttackMatrix />
-      </section>
-
-      {/* ── 8. FLIGHT TRAJECTORY (EXPERIENCE PREVIEW) ── */}
-      <section className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-purple-500/15 pb-4">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-purple-400 uppercase tracking-wider">
-              <Cpu className="w-3.5 h-3.5" />
-              <span>Flight Log & Deployments</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-sans">
-              Operational Trajectory
-            </h2>
-          </div>
-          <Link
-            href="/experience"
-            className="text-xs font-mono text-purple-300 hover:text-white flex items-center gap-1 group"
-          >
-            <span>Full Flight Log & Education</span>
-            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-
-        <div className="space-y-4">
-          {experiences.map((exp) => (
-            <div
-              key={exp.company}
-              className="viewport rounded-2xl p-6 sm:p-7 space-y-4 hover:border-purple-500/30 transition-all"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-500/10 pb-3">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-bold text-white font-sans">{exp.company}</h3>
-                    {exp.current && (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-mono border border-emerald-500/30">
-                        ACTIVE STATION
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-purple-300 text-xs font-mono">{exp.role}</p>
-                </div>
-                <div className="text-left sm:text-right">
-                  <span className="text-xs font-mono text-slate-400 block">{exp.period}</span>
-                  <span className="text-[11px] text-slate-500 block">{exp.location}</span>
-                </div>
-              </div>
-
-              <ul className="space-y-2">
-                {exp.highlights.slice(0, 2).map((h, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 shrink-0"></span>
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {exp.skillsUsed.map((s) => (
-                  <span key={s} className="text-[10px] font-mono text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── 9. CORE OPERATIONAL DOCTRINE (PHILOSOPHY) ── */}
-      <section className="space-y-6">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-purple-400 uppercase tracking-wider">
-            <Radio className="w-3.5 h-3.5" />
-            <span>Operational Doctrine</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-sans">
-            Core Security Principles
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {siteConfig.corePrinciples.map((cp, idx) => (
-            <div key={idx} className="viewport rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-purple-400">0{idx + 1} //</span>
-                <h3 className="text-sm font-bold text-white font-sans">{cp.title}</h3>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                {cp.description}
+              <h2 className="text-xl sm:text-2xl font-bold text-[var(--ink)]">
+                {hallOfFame.title} — {hallOfFame.organization}
+              </h2>
+              <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                {hallOfFame.description}
               </p>
             </div>
-          ))}
-        </div>
-      </section>
+            <Link
+              href="/achievements"
+              className="btn-secondary px-4 py-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-2 shrink-0"
+            >
+              <span>View All Recognition</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </section>
+        </Reveal>
+      )}
 
-      {/* ── 10. TRANSMISSION UPLINK (CTA) ── */}
-      <section className="relative">
-        <div className="viewport hud-corners rounded-2xl p-8 sm:p-12 text-center space-y-6 bg-gradient-to-b from-purple-950/20 to-transparent border border-purple-500/30">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-xs font-mono text-purple-300">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span>OPEN COMMS CHANNEL</span>
+      {/* ── FLAGSHIP PROJECT: WINSECURE ── */}
+      <Reveal>
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-semibold text-[var(--accent)]">
+                Featured Security Platform
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mt-1">
+                WinSecure — Windows Auditing &amp; Hardening
+              </h2>
+            </div>
+            <Link
+              href="/projects/winsecure"
+              className="text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Read Full Case Study</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="max-w-2xl mx-auto space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-sans">
-              Initiate Transmission with Orbital Command
+          <FlagshipWinSecureShowcase />
+        </section>
+      </Reveal>
+
+      {/* ── ALL SECURITY PROJECTS GRID (PLAIN SUMMARY + GITHUB LINKS) ── */}
+      <Reveal>
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-semibold text-[var(--accent)]">
+                Open-Source Repositories &amp; Lab Tooling
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mt-1">
+                Additional Security Projects
+              </h2>
+              <p className="text-sm text-[var(--ink-secondary)] mt-1 max-w-2xl">
+                Each project includes a clear plain-language overview, architecture breakdown, and direct GitHub link.
+              </p>
+            </div>
+            <Link
+              href="/projects"
+              className="text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Browse All {projects.length} Projects</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {indexTools.map((p, idx) => (
+              <Reveal key={p.slug} delay={idx * 70}>
+                <article className="clean-card clean-card-lift rounded-2xl p-6 h-full flex flex-col justify-between space-y-5 group">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="badge-accent">{p.category}</span>
+                      <span className="text-xs font-medium text-[var(--ink-muted)]">
+                        {p.status}
+                      </span>
+                    </div>
+
+                    <div>
+                      <Link href={`/projects/${p.slug}`}>
+                        <h3 className="text-lg font-bold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1.5">
+                          <span>{p.title}</span>
+                          <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                        </h3>
+                      </Link>
+                      {/* General plain-English description */}
+                      <p className="text-sm font-medium text-[var(--ink)] mt-2 leading-relaxed">
+                        {p.generalSummary}
+                      </p>
+                      <p className="text-xs text-[var(--ink-secondary)] mt-2 leading-relaxed line-clamp-3">
+                        {p.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {p.technologies.core.map((tech) => (
+                        <span key={tech} className="badge-neutral text-[11px]">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t border-[var(--border)] text-xs font-semibold">
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Project Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+
+                    {p.githubUrl && (
+                      <a
+                        href={p.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1.5"
+                      >
+                        <FolderGit2 className="w-3.5 h-3.5 text-[var(--accent)]" />
+                        <span>{p.isPrivateRepo ? "GitHub Profile" : "GitHub Repo"}</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* ── INTERACTIVE OT ASSESSMENT & MITRE WORKBENCH ── */}
+      <Reveal>
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-semibold text-[var(--accent)]">
+                Interactive Methodology Explorer
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mt-1">
+                Industrial OT Assessment &amp; ATT&amp;CK Mapping
+              </h2>
+            </div>
+            <Link
+              href="/skills"
+              className="text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Full Skills Matrix</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <SecurityWorkbench />
+        </section>
+      </Reveal>
+
+      {/* ── EXPERIENCE SNAPSHOT ── */}
+      <Reveal>
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-semibold text-[var(--accent)]">
+                Work &amp; Research Experience
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mt-1">
+                Professional Trajectory
+              </h2>
+            </div>
+            <Link
+              href="/experience"
+              className="text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Full Timeline &amp; Education</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {experiences.map((exp, idx) => (
+              <Reveal key={exp.company} delay={idx * 80}>
+                <div className="clean-card clean-card-lift rounded-2xl p-6 h-full flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-[var(--ink-muted)]">
+                        {exp.period}
+                      </span>
+                      {exp.current && (
+                        <span className="px-2 py-0.5 rounded-full bg-[var(--success-soft)] text-[var(--success)] text-[11px] font-semibold">
+                          Current
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-[var(--ink)]">{exp.company}</h3>
+                      <p className="text-xs font-semibold text-[var(--accent)] mt-0.5">
+                        {exp.role}
+                      </p>
+                      <p className="text-xs text-[var(--ink-muted)] mt-0.5">{exp.location}</p>
+                    </div>
+                    <ul className="space-y-2 text-xs sm:text-sm text-[var(--ink-secondary)]">
+                      {exp.highlights.slice(0, 2).map((h, i) => (
+                        <li key={i} className="leading-relaxed">
+                          • {h}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+                    {exp.skillsUsed.slice(0, 4).map((s) => (
+                      <span key={s} className="badge-neutral text-[11px]">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* ── CONTACT CTA ── */}
+      <Reveal>
+        <section className="clean-card rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight">
+              Open to Offensive Security, OT/IT VAPT &amp; Engineering Roles
             </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Available for offensive security engineering, red teaming, OT/IT vulnerability assessment, and security tooling opportunities. Direct communication channels are open.
+            <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+              Reach out directly via email for security assessments, research collaboration, or technical roles.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="btn-glow px-6 py-3 rounded-xl text-sm font-medium flex items-center gap-2 font-mono"
+              className="btn-solid px-5 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
             >
               <Mail className="w-4 h-4" />
               <span>{siteConfig.email}</span>
             </a>
             <Link
               href="/contact"
-              className="btn-glass px-6 py-3 rounded-xl text-sm font-medium flex items-center gap-2 font-mono"
+              className="btn-secondary px-5 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
             >
-              <span>Transmission Console →</span>
+              <span>Contact Form</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        </div>
-      </section>
-
+        </section>
+      </Reveal>
     </div>
   );
 }

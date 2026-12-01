@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, Menu, X, ExternalLink } from "lucide-react";
+import { Search, Menu, X, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { CommandPalette } from "@/components/search/CommandPalette";
 
@@ -12,22 +12,55 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    const saved = window.localStorage.getItem("kj-theme");
+    if (saved === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      const raf = requestAnimationFrame(() => setIsDark(true));
+      return () => cancelAnimationFrame(raf);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    if (next) {
+      document.documentElement.setAttribute("data-theme", "dark");
+      window.localStorage.setItem("kj-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      window.localStorage.setItem("kj-theme", "light");
+    }
+  };
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   const navLinks = [
-    { label: "Mission Base", href: "/" },
-    { label: "Missions", href: "/projects" },
-    { label: "Flight Log", href: "/experience" },
-    { label: "Honors", href: "/achievements" },
-    { label: "Systems", href: "/skills" },
-    { label: "Dossier", href: "/about" },
-    { label: "Personnel", href: "/resume" },
-    { label: "Comms", href: "/contact" },
+    { label: "Overview", href: "/" },
+    { label: "Projects", href: "/projects" },
+    { label: "Experience", href: "/experience" },
+    { label: "Recognition", href: "/achievements" },
+    { label: "Skills", href: "/skills" },
+    { label: "About", href: "/about" },
+    { label: "Resume", href: "/resume" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const isActive = (href: string) => {
@@ -38,91 +71,122 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-500 ${
+        className={`no-print sticky top-0 z-40 w-full border-b border-[var(--border)] transition-all duration-300 ${
           scrolled
-            ? "bg-[#030014]/80 backdrop-blur-xl border-b border-purple-500/10 shadow-[0_4px_30px_rgba(139,92,246,0.05)]"
-            : "bg-transparent border-b border-transparent"
+            ? "bg-[var(--surface)]/92 backdrop-blur-md shadow-sm"
+            : "bg-[var(--bg)]/85 backdrop-blur-sm"
         }`}
       >
-        {/* Telemetry Strip */}
-        <div className="border-b border-white/5 px-4 py-1 flex items-center justify-between text-[10px] font-mono text-slate-500">
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse inline-block"></span>
-              <span className="text-purple-300">SYS.ONLINE</span>
-            </span>
-            <span className="text-slate-600">|</span>
-            <span className="hidden sm:inline">STATION: KJ-ORBITAL-SEC</span>
-            <span className="hidden sm:inline text-slate-600">|</span>
-            <span className="text-cyan-400 font-semibold">ABB.CYBERSEC.ACTIVE</span>
-            <span className="text-slate-600">|</span>
-            <span className="text-emerald-400 font-semibold flex items-center gap-1">
-              <span className="w-1 h-1 rounded-full bg-emerald-400 animate-ping inline-block"></span>
-              OT.ASSESSMENT.ACTIVE
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-amber-400 flex items-center gap-1">★ ODOO HALL OF FAME</span>
-            <span className="text-cyan-400 hidden sm:inline">THM: TOP 1%</span>
+        {/* Clean Factual Status Strip */}
+        <div className="border-b border-[var(--border)] px-4 sm:px-6 bg-[var(--surface-subtle)]/60">
+          <div className="max-w-7xl mx-auto h-8 flex items-center justify-between text-[11px] font-medium text-[var(--ink-secondary)]">
+            <div className="flex items-center gap-3 overflow-x-auto whitespace-nowrap">
+              <span className="flex items-center gap-1.5 text-[var(--ink)] font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[var(--success)] inline-block" />
+                <span>ABB Cybersecurity Intern · OT &amp; IT Assessment</span>
+              </span>
+              <span className="hidden md:inline text-[var(--border-strong)]">|</span>
+              <span className="hidden md:inline">M.Tech Cyber Security · NFSU (8.95 CPI)</span>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="text-[var(--gold)] font-semibold">Odoo Security Hall of Fame</span>
+              <span className="hidden sm:inline text-[var(--border-strong)]">|</span>
+              <span className="hidden sm:inline text-[var(--accent)] font-medium">TryHackMe Top 1%</span>
+            </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-9 h-9 rounded-full border border-purple-500/30 flex items-center justify-center bg-purple-500/10 group-hover:border-purple-400/60 transition-all group-hover:shadow-[0_0_15px_rgba(139,92,246,0.2)]">
-              <span className="text-purple-300 font-bold text-sm font-mono">KJ</span>
-              <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#030014]"></div>
+        {/* Main Navigation Bar */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[var(--accent)] text-white flex items-center justify-center font-semibold text-sm shadow-sm group-hover:scale-105 transition-transform">
+              KJ
             </div>
-            <div className="hidden sm:block">
-              <div className="text-sm font-bold text-white group-hover:text-purple-200 transition-colors tracking-tight">KARTAVYA JOSHI</div>
-              <div className="text-[10px] font-mono text-slate-500">Cybersecurity Engineer</div>
+            <div className="leading-tight">
+              <div className="text-sm sm:text-base font-bold text-[var(--ink)] tracking-tight">
+                Kartavya Joshi
+              </div>
+              <div className="text-xs text-[var(--ink-muted)] hidden sm:block">
+                Offensive Security &amp; OT Assessment
+              </div>
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1 font-mono text-[11px]">
+          <nav className="hidden lg:flex items-center gap-1 text-sm font-medium">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
-                <Link key={link.href} href={link.href}
-                  className={`px-3 py-1.5 rounded-full transition-all duration-300 ${
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`px-3 py-2 rounded-lg transition-colors relative ${
                     active
-                      ? "bg-purple-500/20 text-purple-200 border border-purple-500/30 shadow-[0_0_10px_rgba(139,92,246,0.15)]"
-                      : "text-slate-400 hover:text-white hover:bg-white/5"
-                  }`}>
+                      ? "text-[var(--accent)] bg-[var(--accent-soft)] font-semibold"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+                  }`}
+                >
                   {link.label}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <button onClick={() => setSearchOpen(true)}
-              className="btn-glass flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono">
-              <Search className="w-3.5 h-3.5 text-purple-300" />
-              <span className="hidden sm:inline text-slate-300">Search</span>
-              <kbd className="hidden sm:inline text-[9px] text-slate-500 bg-white/5 px-1.5 py-0.5 rounded">⌘K</kbd>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search portfolio"
+              className="btn-secondary flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium"
+            >
+              <Search className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+              <span className="hidden sm:inline">Search</span>
             </button>
-            <a href={siteConfig.github} target="_blank" rel="noreferrer"
-              className="btn-glass px-2.5 py-1.5 rounded-full text-xs font-mono text-slate-300 hover:text-purple-200 hidden sm:flex items-center gap-1.5">
-              <span>GitHub</span><ExternalLink className="w-3 h-3" />
+
+            <button
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to night space mode"}
+              title={isDark ? "Switch to Clean Light Mode" : "Switch to Night Observatory Mode"}
+              className="btn-secondary p-2 rounded-lg text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-solid hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden btn-glass p-2 rounded-full">
+
+            <button
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle menu"
+              className="lg:hidden btn-secondary p-2 rounded-lg"
+            >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
+        {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-purple-500/10 bg-[#030014]/95 backdrop-blur-xl">
-            <div className="p-4 space-y-1">
+          <div className="lg:hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 animate-tab-enter">
+            <div className="grid grid-cols-2 gap-1.5 text-sm font-medium">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 return (
-                  <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)}
-                    className={`block px-4 py-2.5 rounded-xl text-sm font-mono transition-all ${
-                      active ? "bg-purple-500/15 text-purple-200 border border-purple-500/20" : "text-slate-400 hover:text-white hover:bg-white/5"
-                    }`}>
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`px-3 py-2.5 rounded-lg border transition-colors ${
+                      active
+                        ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)] font-semibold"
+                        : "text-[var(--ink-secondary)] border-transparent hover:bg-[var(--surface-subtle)]"
+                    }`}
+                  >
                     {link.label}
                   </Link>
                 );
