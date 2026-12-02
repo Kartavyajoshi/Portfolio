@@ -249,10 +249,16 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        url: "/assets/projects/intelcore/cover.jpg",
-        caption: "IntelCore OSINT — Passive Intelligence Graph Overview",
-        description: "Visual architecture showing 11 passive intelligence telemetry rings correlating DNS, WHOIS, Shodan, and Certificate Transparency data.",
-        category: "Architecture"
+        url: "/assets/projects/intelcore/03_osint_graph.png",
+        caption: "IntelCore OSINT — Entity & Infrastructure Relationship Graph",
+        description: "Interactive entity graph mapping target subdomains, cloud storage exposures, IP addresses, and ASN networks (example.com, 26 entities).",
+        category: "Entity Graph"
+      },
+      {
+        url: "/assets/projects/intelcore/01_osint_console.png",
+        caption: "IntelCore OSINT v5.0 — Reconnaissance Audit Client",
+        description: "Front-end interface overview highlighting multi-threaded passive subdomain, certificate transparency, WHOIS, and breach modules.",
+        category: "Interface"
       }
     ]
   },
@@ -303,10 +309,28 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        url: "/assets/projects/malware/cover.jpg",
-        caption: "MalwareScope — Static Binary & Entropy Telemetry",
-        description: "Visual model of control-flow branch dissection and section-by-section Shannon entropy waveforms for packed executable detection.",
-        category: "Static Analysis"
+        url: "/assets/projects/malware/overview.png",
+        caption: "MalwareScope — Static Triage & Risk Score Overview",
+        description: "Sample analysis for dropper.ps1 displaying risk score (81/100 CRITICAL), signal rationale, and MITRE ATT&CK technique detections (T1027, T1059).",
+        category: "Triage Overview"
+      },
+      {
+        url: "/assets/projects/malware/report.png",
+        caption: "MalwareScope — Multi-Format Findings & STIX 2.1 Report",
+        description: "Exportable findings summary in HTML, JSON, STIX 2.1, and CSV with indicator counts and MITRE technique mappings.",
+        category: "Reporting"
+      },
+      {
+        url: "/assets/projects/malware/batch.png",
+        caption: "MalwareScope — Batch Sample Scanning Queue",
+        description: "Desktop interface for triaging multiple binaries and scripts concurrently without sample execution.",
+        category: "Batch Scan"
+      },
+      {
+        url: "/assets/projects/malware/welcome.png",
+        caption: "MalwareScope — Analyst Workspace Entry",
+        description: "Desktop workstation start screen for opening executables, documents, or scripts into isolated static analysis.",
+        category: "Workspace"
       }
     ]
   },
@@ -354,10 +378,34 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        url: "/assets/projects/log-analyser/cover.png",
-        caption: "Log Analyser — Anomaly Spike & Timeline Correlation",
-        description: "Visualization of multi-stream log timeline bars and automated statistical anomaly spike detection.",
-        category: "Log Telemetry"
+        url: "/assets/projects/log-analyser/report-charts-dark.png",
+        caption: "Log Analyser — Activity Charts & Anomaly Distribution",
+        description: "Web server access log analysis showing 100% parser coverage, alert severity mix, HTTP response breakdown, and log source metrics.",
+        category: "Analytics"
+      },
+      {
+        url: "/assets/projects/log-analyser/report-findings.png",
+        caption: "Log Analyser — Prioritized Threat Findings & Alerts",
+        description: "Correlated rule matches highlighting probe activity, anomalous patterns, and source IP indicators.",
+        category: "Findings"
+      },
+      {
+        url: "/assets/projects/log-analyser/report-forensics.png",
+        caption: "Log Analyser — Forensics & Network Indicator Breakdown",
+        description: "Detailed network entity extraction across IPs, user agents, and authentication timelines.",
+        category: "Forensics"
+      },
+      {
+        url: "/assets/projects/log-analyser/report-overview.png",
+        caption: "Log Analyser — Executive Triage Overview",
+        description: "Plain-language diagnostic breakdown of scanned time window, HTTP errors, and concentrated threat sources.",
+        category: "Overview"
+      },
+      {
+        url: "/assets/projects/log-analyser/workspace-home.png",
+        caption: "Log Analyser — Workspace Home",
+        description: "Main ingestion and analysis launch console supporting web, authentication, and system log formats.",
+        category: "Workspace"
       }
     ]
   },
@@ -408,10 +456,16 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        url: "/assets/projects/secura/cover.jpg",
-        caption: "Secura-Vault — Hardware-Bound Cryptographic Fortress",
-        description: "Architectural emblem representing Rust-powered AES-256-GCM encryption locked to local hardware identity.",
-        category: "Cryptography"
+        url: "/assets/projects/secura/01_vault_login.png",
+        caption: "SecuraVault 2.0 — Hardware-Locked Rust Vault Unlock UI",
+        description: "Master password unlock interface enforcing local Hardware Guard and Argon2id key derivation before decrypting secrets.",
+        category: "Vault UI"
+      },
+      {
+        url: "/assets/projects/secura/02_vault_portal.png",
+        caption: "SecuraVault 2.0 — Portal & Live TOTP Security Sandbox",
+        description: "Overview portal showcasing Rust core architecture, live RFC 6238 TOTP generator, and theme controls.",
+        category: "Portal"
       }
     ]
   }
