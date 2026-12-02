@@ -1,43 +1,57 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText, FolderGit2, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  BookOpen,
+  FileText,
+  FolderGit2,
+  Mail,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { projects } from "@/data/projects";
-import { experiences } from "@/data/experience";
+import { experiences, education } from "@/data/experience";
 import { achievements } from "@/data/achievements";
 import { HeroScreenshotCarousel } from "@/components/project/HeroScreenshotCarousel";
 import { InteractiveProjectCard } from "@/components/project/InteractiveProjectCard";
 import { SecurityWorkbench } from "@/components/cyber/SecurityWorkbench";
-import { Reveal } from "@/components/ui/MotionPrimitives";
+import { Reveal, SpotlightCard } from "@/components/ui/MotionPrimitives";
 
 export default function HomePage() {
-  const hallOfFame = achievements.find((a) => a.category === "Hall of Fame");
+  const abbRole = experiences.find((e) => e.company === "ABB");
+  const hallOfFame = achievements.find((a) => a.id === "odoo-hall-of-fame");
   const ieeePaper = achievements.find((a) => a.id === "ieee-dras-2026");
+  const isc2Cert = achievements.find((a) => a.id === "isc2-cc");
+  const thmRanking = achievements.find((a) => a.id === "tryhackme-top-1-percent");
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 lg:pt-14 pb-24 space-y-24">
       {/* ═══════════════════════════════════════════════════
-          1. SPLIT EDITORIAL HERO + LIVE APPLICATION STAGE
-          Fully framed above the fold at opacity: 1
+          1. CENTERED PRECISION HERO + APPLICATION DOCK
+          Above the fold at opacity: 1 (zero Reveal wrapper)
          ═══════════════════════════════════════════════════ */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div className="lg:col-span-5 space-y-6">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">
-            Kartavya Joshi · Security Portfolio
+      <section className="space-y-10">
+        <div className="max-w-3xl mx-auto text-center space-y-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/[0.1] bg-white/[0.04] backdrop-blur-md text-[11px] font-mono tracking-wide text-slate-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span>ABB Cybersecurity Intern · M.Tech Cyber Security, NFSU</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl xl:text-[2.75rem] font-semibold tracking-tight text-white leading-[1.1]">
-            Security Software, VAPT &amp; OT Systems Assessment.
+          <h1 className="linear-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight leading-[1.06]">
+            Security Engineering &amp; Offensive Assessment.
           </h1>
 
-          <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-            Cybersecurity Intern at <strong className="text-white font-medium">ABB</strong>{" "}
-            focused on OT and IT vulnerability assessment and threat modeling, alongside M.Tech
-            Cyber Security studies at NFSU. I build open-source offensive and defensive security
-            tools tested against real workflows.
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            Conducting OT and IT vulnerability assessment and threat modeling at{" "}
+            <strong className="text-white font-medium">ABB</strong> while completing an M.Tech in
+            Cyber Security at NFSU. I built six original security tools spanning Windows auditing,
+            authorized VAPT harnesses, OSINT, malware triage, log analysis, and encrypted vaults.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <Link
               href="/projects"
               className="btn-solid px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
@@ -56,71 +70,166 @@ export default function HomePage() {
               href={siteConfig.github}
               target="_blank"
               rel="noreferrer"
-              className="px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white inline-flex items-center gap-1 transition-colors"
+              className="btn-secondary px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
             >
-              <FolderGit2 className="w-4 h-4 text-slate-400" />
+              <FolderGit2 className="w-4 h-4 text-slate-300" />
               <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
             </a>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-6 gap-y-4 pt-5 border-t border-white/10">
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                Current Role
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-white mt-0.5">
-                ABB · OT &amp; IT Assessment
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                Vendor Disclosure
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-amber-300 mt-0.5">
-                {hallOfFame?.title || "Odoo Security Hall of Fame"}
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                Published Research
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-white mt-0.5">
-                {ieeePaper?.organization || "IEEE DRAS 2026"} · SAFER
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                Credentials &amp; Labs
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-white mt-0.5">
-                ISC2 CC · TryHackMe Top 1%
-              </div>
-            </div>
+            <a
+              href={`mailto:${siteConfig.primaryEmail}`}
+              className="px-3 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+            >
+              <Mail className="w-4 h-4 text-slate-400" />
+              <span>{siteConfig.primaryEmail}</span>
+            </a>
           </div>
         </div>
 
-        <div className="lg:col-span-7">
-          <HeroScreenshotCarousel />
+        <HeroScreenshotCarousel />
+      </section>
+
+      {/* ═══════════════════════════════════════════════════
+          SECTION 01: EXECUTIVE BENTO BAR
+         ═══════════════════════════════════════════════════ */}
+      <section className="space-y-6">
+        <Reveal>
+          <div className="flex items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+            <div className="space-y-1">
+              <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                01 / Verified Credentials &amp; Practice
+              </div>
+              <h2 className="linear-heading text-xl sm:text-2xl font-semibold tracking-tight">
+                Executive Snapshot
+              </h2>
+            </div>
+            <Link
+              href="/achievements"
+              className="text-xs font-medium text-slate-300 hover:text-white inline-flex items-center gap-1 shrink-0 transition-colors"
+            >
+              <span>All Credentials</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Reveal delay={0} className="h-full">
+            <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Current Role
+                  </span>
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                </div>
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  ABB OT &amp; IT Assessment
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  {abbRole?.role || "Cybersecurity Intern (OT & IT Assessment)"} — ICS threat
+                  modeling, VAPT &amp; Python audit automation.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
+                <span className="text-emerald-300">{abbRole?.period || "Jul 2026 – Present"}</span>
+                <span className="text-slate-500">Industrial OT/IT</span>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+
+          <Reveal delay={50} className="h-full">
+            <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Vendor Disclosure
+                  </span>
+                  <Award className="w-4 h-4 text-amber-300 shrink-0" />
+                </div>
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  {hallOfFame?.title || "Odoo Security Hall of Fame"}
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Acknowledged by the {hallOfFame?.organization || "Odoo Security Team"} for
+                  responsible vulnerability discovery and triage.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
+                <span className="text-amber-300">
+                  {hallOfFame?.highlightBadge || "Responsible Disclosure"}
+                </span>
+                <span className="text-slate-500">ERP Security</span>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+
+          <Reveal delay={100} className="h-full">
+            <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Published Research
+                  </span>
+                  <BookOpen className="w-4 h-4 text-sky-300 shrink-0" />
+                </div>
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  {ieeePaper?.organization || "IEEE DRAS 2026"} · SAFER
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Evidence-based forensic framework for cyber-physical and industrial control
+                  systems.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
+                <span className="text-sky-300">{ieeePaper?.date || "Accepted (2026)"}</span>
+                <span className="text-slate-500">CPS Forensics</span>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+
+          <Reveal delay={150} className="h-full">
+            <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Labs &amp; Credentials
+                  </span>
+                  <Terminal className="w-4 h-4 text-slate-200 shrink-0" />
+                </div>
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  TryHackMe Top 1% &amp; ISC2 CC
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  {thmRanking?.highlightBadge || "Top 1% Worldwide"} offensive labs alongside{" "}
+                  {isc2Cert?.title || "ISC2 CC"} and Google Cybersecurity Certificate.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
+                <span className="text-slate-200">{isc2Cert?.date || "Aug 2024 – Aug 2027"}</span>
+                <span className="text-slate-500">Verified</span>
+              </div>
+            </SpotlightCard>
+          </Reveal>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          2. INTERACTIVE MULTI-SCREEN PROJECT GRID
+          SECTION 02: SIX ORIGINAL SECURITY APPLICATIONS
          ═══════════════════════════════════════════════════ */}
       <section className="space-y-8">
         <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div className="space-y-1.5">
               <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
-                01 / Original Security Engineering
+                02 / Original Security Engineering
               </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-                Six Built Tools with Interactive Screen Previews
+              <h2 className="linear-heading text-2xl sm:text-3xl font-semibold tracking-tight">
+                Six Original Security Applications
               </h2>
               <p className="text-sm text-slate-400 max-w-2xl">
-                Flip through real captures inside any card, inspect plain-English summaries, or
-                jump directly to the architecture and GitHub source repository.
+                Flip through real captures inside each card, inspect plain-English summaries, or
+                open the full architecture breakdown and GitHub repository.
               </p>
             </div>
             <Link
@@ -143,15 +252,15 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          3. INTERACTIVE OT ASSESSMENT & THREAT WORKBENCH
+          SECTION 03: OT PURDUE MODEL & MITRE ATT&CK WORKBENCH
          ═══════════════════════════════════════════════════ */}
       <section className="space-y-6">
         <Reveal>
-          <div className="border-b border-white/10 pb-5 space-y-1.5">
+          <div className="border-b border-white/[0.08] pb-5 space-y-1.5">
             <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
-              02 / Assessment Methodology
+              03 / Assessment Methodology
             </div>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            <h2 className="linear-heading text-2xl sm:text-3xl font-semibold tracking-tight">
               OT Purdue Model &amp; MITRE ATT&amp;CK Mapping
             </h2>
           </div>
@@ -162,16 +271,16 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          4. EXPERIENCE & RECOGNITION DOSSIER
+          SECTION 04: EXPERIENCE & DISCLOSURES BENTO + CTA FOOTER
          ═══════════════════════════════════════════════════ */}
       <section className="space-y-8">
         <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div className="space-y-1.5">
               <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
-                03 / Practice &amp; Recognition
+                04 / Practice &amp; Recognition
               </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              <h2 className="linear-heading text-2xl sm:text-3xl font-semibold tracking-tight">
                 Experience, Disclosures &amp; Research
               </h2>
             </div>
@@ -185,117 +294,161 @@ export default function HomePage() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Hairline Experience Ledger */}
-          <Reveal delay={50} className="lg:col-span-7">
-            <div className="clean-card rounded-xl divide-y divide-white/[0.08] overflow-hidden">
-              {experiences.map((exp) => (
-                <div
-                  key={`${exp.company}-${exp.period}`}
-                  className="p-6 space-y-2.5 hover:bg-white/[0.02] transition-colors"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-semibold text-white">{exp.company}</h3>
-                      <div className="text-xs sm:text-sm text-sky-300 font-medium">
-                        {exp.role}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <Reveal delay={50} className="lg:col-span-7 h-full">
+            <SpotlightCard className="rounded-xl overflow-hidden h-full">
+              <div className="divide-y divide-white/[0.08]">
+                <div className="px-6 py-4 bg-white/[0.015] flex items-center justify-between">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    Experience Ledger
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-500">
+                    {experiences.length} Roles
+                  </span>
+                </div>
+                {experiences.map((exp) => (
+                  <div
+                    key={`${exp.company}-${exp.period}`}
+                    className="p-6 space-y-2.5 hover:bg-white/[0.02] transition-colors"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-base font-semibold text-white">{exp.company}</h3>
+                        <div className="text-xs sm:text-sm text-sky-300 font-medium">
+                          {exp.role}
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <span className="font-mono text-xs text-slate-400 block">
+                          {exp.period}
+                        </span>
+                        {exp.current && (
+                          <span className="inline-block mt-1 px-2 py-0.5 rounded border border-emerald-400/30 bg-emerald-500/10 text-[10px] font-mono uppercase text-emerald-300">
+                            Current
+                          </span>
+                        )}
                       </div>
                     </div>
-                    <div className="text-right">
-                      <span className="font-mono text-xs text-slate-400 block">{exp.period}</span>
-                      {exp.current && (
-                        <span className="inline-block mt-1 px-2 py-0.5 rounded border border-emerald-400/30 bg-emerald-500/10 text-[10px] font-mono uppercase text-emerald-300">
-                          Current
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      {exp.highlights[0]}
+                    </p>
+                    <div className="font-mono text-[11px] text-slate-400 pt-1">
+                      {exp.skillsUsed.slice(0, 5).join(" · ")}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="px-6 py-4 border-t border-white/[0.08] bg-white/[0.015] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-400 font-mono text-[11px]">
+                  {education.map((edu) => (
+                    <span key={edu.degree}>
+                      {edu.degree.includes("M.Tech") ? "NFSU M.Tech" : "GTU B.E."} ·{" "}
+                      <span className="text-slate-200">{edu.score}</span>
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  href="/experience"
+                  className="text-white hover:text-sky-300 font-medium inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>Full Timeline</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+
+          <Reveal delay={100} className="lg:col-span-5 h-full">
+            <SpotlightCard className="rounded-xl overflow-hidden h-full">
+              <div className="divide-y divide-white/[0.08]">
+                <div className="px-5 py-4 bg-white/[0.015] flex items-center justify-between">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    Disclosures, Publications &amp; Certs
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-500">
+                    {achievements.length} Verified
+                  </span>
+                </div>
+                {achievements.map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-5 space-y-1.5 hover:bg-white/[0.02] transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                        {item.organization}
+                      </span>
+                      {item.highlightBadge && (
+                        <span
+                          className={`font-mono text-[10px] px-2 py-0.5 rounded border ${
+                            item.category === "Hall of Fame"
+                              ? "border-amber-400/30 bg-amber-500/10 text-amber-300"
+                              : "border-white/10 bg-white/[0.03] text-slate-300"
+                          }`}
+                        >
+                          {item.highlightBadge}
                         </span>
                       )}
                     </div>
+                    <h3 className="text-sm font-semibold text-white">{item.title}</h3>
+                    <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                      {item.description}
+                    </p>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    {exp.highlights[0]}
-                  </p>
-                  <div className="font-mono text-[11px] text-slate-400 pt-1">
-                    {exp.skillsUsed.slice(0, 5).join(" · ")}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+                ))}
+              </div>
 
-          {/* Compact Honors & Publications Ledger */}
-          <Reveal delay={100} className="lg:col-span-5">
-            <div className="clean-card rounded-xl divide-y divide-white/[0.08] overflow-hidden">
-              {achievements.map((item) => (
-                <div key={item.id} className="p-5 space-y-1.5 hover:bg-white/[0.02] transition-colors">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                      {item.organization}
-                    </span>
-                    <span
-                      className={`font-mono text-[10px] px-2 py-0.5 rounded border ${
-                        item.category === "Hall of Fame"
-                          ? "border-amber-400/30 bg-amber-500/10 text-amber-300"
-                          : "border-white/10 bg-white/[0.03] text-slate-300"
-                      }`}
-                    >
-                      {item.highlightBadge}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-semibold text-white">{item.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-              <div className="px-5 py-3.5 bg-white/[0.015] flex items-center justify-between text-xs">
+              <div className="px-5 py-3.5 border-t border-white/[0.08] bg-white/[0.015] flex items-center justify-between text-xs">
                 <span className="text-slate-400 font-mono">Verified Credentials</span>
                 <Link
                   href="/achievements"
-                  className="text-white hover:text-sky-300 font-medium inline-flex items-center gap-1"
+                  className="text-white hover:text-sky-300 font-medium inline-flex items-center gap-1 transition-colors"
                 >
                   <span>View All Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </div>
+            </SpotlightCard>
           </Reveal>
         </div>
-      </section>
 
-      {/* ═══════════════════════════════════════════════════
-          5. QUIET CONTACT STRIP
-         ═══════════════════════════════════════════════════ */}
-      <Reveal>
-        <section className="clean-card rounded-xl p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-xl">
-            <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
-              04 / Direct Contact
+        {/* Compact CTA Footer */}
+        <Reveal delay={120}>
+          <SpotlightCard className="rounded-xl p-6 sm:p-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-1.5 max-w-xl">
+                <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                  Direct Contact
+                </div>
+                <h2 className="linear-heading text-xl sm:text-2xl font-semibold tracking-tight">
+                  Available for Offensive Security, OT Assessment &amp; Tooling Roles
+                </h2>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Reach out directly for security engineering roles, VAPT discussions, or
+                  vulnerability research collaboration.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href={`mailto:${siteConfig.primaryEmail}`}
+                  className="btn-solid px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>{siteConfig.primaryEmail}</span>
+                </a>
+                <Link
+                  href="/contact"
+                  className="btn-secondary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
+                >
+                  <span>Contact Page</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-white">
-              Available for Offensive Security, OT Assessment &amp; Tooling Roles
-            </h2>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Reach out by email for security engineering opportunities, VAPT discussions, or
-              vulnerability research collaboration.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href={`mailto:${siteConfig.primaryEmail}`}
-              className="btn-solid px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
-            >
-              <Mail className="w-4 h-4" />
-              <span>{siteConfig.primaryEmail}</span>
-            </a>
-            <Link
-              href="/contact"
-              className="btn-secondary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
-            >
-              <span>Contact Page</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </section>
-      </Reveal>
+          </SpotlightCard>
+        </Reveal>
+      </section>
     </div>
   );
 }

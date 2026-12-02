@@ -4,7 +4,7 @@ import React, { useState, useMemo } from "react";
 import { Search } from "lucide-react";
 import { projects } from "@/data/projects";
 import { ProjectCategory } from "@/types";
-import { Reveal } from "@/components/ui/MotionPrimitives";
+import { Reveal, SpotlightCard } from "@/components/ui/MotionPrimitives";
 import { InteractiveProjectCard } from "@/components/project/InteractiveProjectCard";
 
 const CATEGORIES: ("All" | ProjectCategory)[] = [
@@ -43,11 +43,11 @@ export default function ProjectsPage() {
   return (
     <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-10">
       <Reveal>
-        <header className="space-y-3 border-b border-white/10 pb-8">
-          <div className="text-xs font-semibold text-sky-400 uppercase tracking-wider">
-            Projects Archive · {projects.length} Tools
+        <header className="space-y-4 border-b border-white/[0.08] pb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-slate-300">
+            <span>Projects Archive · {projects.length} Tools</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+          <h1 className="linear-heading text-3xl sm:text-5xl font-bold tracking-tight">
             Security Projects &amp; GitHub Repositories
           </h1>
           <p className="text-slate-300 text-base max-w-3xl leading-relaxed">
@@ -58,37 +58,44 @@ export default function ProjectsPage() {
 
       {/* Filter & Search Bar */}
       <Reveal delay={60}>
-        <div className="clean-card rounded-2xl p-5 space-y-4">
-          <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search projects by name, what they do, or technology..."
-              className="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400 transition-colors"
-            />
-          </div>
+        <SpotlightCard className="rounded-2xl p-5">
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search projects by name, what they do, or technology..."
+                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-white/30 transition-colors"
+                />
+              </div>
+              <span className="font-mono text-xs text-slate-400 shrink-0 tabular-nums">
+                {filteredProjects.length} / {projects.length} tools
+              </span>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200 ${
-                    active
-                      ? "bg-white border-white text-[#030612] font-semibold shadow-sm"
-                      : "bg-white/[0.03] border-white/10 text-slate-300 hover:text-white hover:border-white/25"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
+            <div className="flex flex-wrap items-center gap-2">
+              {CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200 ${
+                      active
+                        ? "bg-white border-white text-[#030612] font-semibold shadow-sm"
+                        : "bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:border-white/20"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </SpotlightCard>
       </Reveal>
 
       {/* Consistent Multi-Screen Image Cards Grid */}
@@ -101,21 +108,23 @@ export default function ProjectsPage() {
       </div>
 
       {filteredProjects.length === 0 && (
-        <div className="clean-card rounded-2xl p-12 text-center space-y-3">
-          <p className="text-white text-base font-semibold">No projects match these filters</p>
-          <p className="text-xs text-slate-400">
-            Try clearing your search input or selecting &ldquo;All&rdquo;.
-          </p>
-          <button
-            onClick={() => {
-              setSelectedCategory("All");
-              setSearchQuery("");
-            }}
-            className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold mt-2"
-          >
-            Reset Filters
-          </button>
-        </div>
+        <SpotlightCard className="rounded-2xl p-12 text-center">
+          <div className="space-y-3">
+            <p className="text-white text-base font-semibold">No projects match these filters</p>
+            <p className="text-xs text-slate-400">
+              Try clearing your search input or selecting &ldquo;All&rdquo;.
+            </p>
+            <button
+              onClick={() => {
+                setSelectedCategory("All");
+                setSearchQuery("");
+              }}
+              className="btn-solid px-4 py-2 rounded-lg text-xs font-semibold mt-2"
+            >
+              Reset Filters
+            </button>
+          </div>
+        </SpotlightCard>
       )}
     </div>
   );

@@ -87,12 +87,26 @@ export function SpotlightCard({ children, className = "" }: SpotlightCardProps) 
       onMouseLeave={handleMouseLeave}
       className={`clean-card relative overflow-hidden ${className}`}
     >
+      {/* Animated cursor-tracking border trace (Raycast / Linear style) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] p-[1px] transition-opacity duration-300"
+        style={{
+          opacity: coords.active ? 1 : 0,
+          background: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, rgba(255, 255, 255, 0.42), rgba(56, 189, 248, 0.25), transparent 62%)`,
+          WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          WebkitMaskComposite: "xor",
+          mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          maskComposite: "exclude",
+        }}
+      />
+      {/* Subtle surface sheen */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity: coords.active ? 1 : 0,
-          background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, rgba(56, 189, 248, 0.12), transparent 55%)`,
+          background: `radial-gradient(380px circle at ${coords.x}px ${coords.y}px, rgba(255, 255, 255, 0.045), transparent 55%)`,
         }}
       />
       <div className="relative z-10 h-full flex flex-col justify-between">
