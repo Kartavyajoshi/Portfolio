@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Search, ArrowRight, ArrowUpRight, FolderGit2, Image as ImageIcon } from "lucide-react";
 import { projects } from "@/data/projects";
 import { ProjectCategory } from "@/types";
-import { Reveal } from "@/components/ui/MotionPrimitives";
+import { Reveal, SpotlightCard } from "@/components/ui/MotionPrimitives";
 
 const CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
@@ -93,70 +93,70 @@ export default function ProjectsPage() {
       </Reveal>
 
       {/* Consistent Image Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredProjects.map((p, idx) => {
           const cover = p.screenshots[0];
           return (
-            <Reveal key={p.slug} delay={idx * 60}>
-              <article className="clean-card clean-card-lift rounded-2xl overflow-hidden h-full flex flex-col justify-between group">
+            <Reveal key={p.slug} delay={(idx % 2) * 70}>
+              <SpotlightCard className="rounded-2xl clean-card-lift h-full group">
                 <div>
                   <Link
                     href={`/projects/${p.slug}`}
-                    className="block relative aspect-video overflow-hidden bg-[#050814] border-b border-white/10"
+                    className="block relative aspect-[16/9] overflow-hidden bg-[#040712] border-b border-white/10"
                   >
                     {cover && (
                       <Image
                         src={cover.url}
                         alt={cover.caption}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#030612]/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#030612]/85 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
                       <span className="badge-accent text-[11px]">{p.category}</span>
                       {p.screenshots.length > 1 && (
-                        <span className="px-2 py-0.5 rounded-full bg-black/60 border border-white/15 text-[10px] font-medium text-slate-200 inline-flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/15 text-[11px] font-medium text-slate-200 inline-flex items-center gap-1">
                           <ImageIcon className="w-3 h-3 text-sky-400" />
-                          <span>{p.screenshots.length}</span>
+                          <span>{p.screenshots.length} screens</span>
                         </span>
                       )}
                     </div>
                   </Link>
 
                   <div className="p-6 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-baseline justify-between gap-3">
                       <Link href={`/projects/${p.slug}`}>
-                        <h2 className="text-lg font-bold text-white group-hover:text-sky-300 transition-colors inline-flex items-center gap-1.5">
+                        <h2 className="text-xl font-bold text-white group-hover:text-sky-300 transition-colors inline-flex items-center gap-1.5">
                           <span>{p.title}</span>
-                          <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                          <ArrowRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                         </h2>
                       </Link>
-                      <span className="text-[11px] font-medium text-slate-400 shrink-0">
-                        {p.status}
+                      <span className="font-mono text-xs text-slate-400 shrink-0">
+                        {p.status} · {p.date}
                       </span>
                     </div>
 
-                    <p className="text-sm font-medium text-slate-100 leading-relaxed line-clamp-3">
+                    <p className="text-sm font-medium text-slate-100 leading-relaxed">
                       {p.generalSummary}
                     </p>
                     <p className="text-xs text-slate-400 leading-relaxed line-clamp-3">
                       {p.description}
                     </p>
 
-                    <div className="pt-1 font-mono text-[11px] text-slate-400">
+                    <div className="pt-1 font-mono text-xs text-slate-400">
                       {p.technologies.core.slice(0, 3).join(" · ")}
                     </div>
                   </div>
                 </div>
 
-                <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between gap-2 bg-white/[0.02] text-xs font-semibold">
+                <div className="px-6 py-4 border-t border-white/[0.08] flex items-center justify-between gap-2 bg-white/[0.015] text-xs font-semibold">
                   <Link
                     href={`/projects/${p.slug}`}
-                    className="text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
+                    className="text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
                   >
-                    <span>Case Study</span>
+                    <span>Case Study &amp; Gallery</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   {p.githubUrl && (
@@ -172,7 +172,7 @@ export default function ProjectsPage() {
                     </a>
                   )}
                 </div>
-              </article>
+              </SpotlightCard>
             </Reveal>
           );
         })}

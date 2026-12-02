@@ -35,7 +35,7 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(el);
@@ -53,6 +53,51 @@ export function Reveal({
       }}
     >
       {children}
+    </div>
+  );
+}
+
+interface SpotlightCardProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function SpotlightCard({ children, className = "" }: SpotlightCardProps) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [coords, setCoords] = useState({ x: 0, y: 0, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setCoords({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setCoords((prev) => ({ ...prev, active: false }));
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`clean-card relative overflow-hidden ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
+        style={{
+          opacity: coords.active ? 1 : 0,
+          background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, rgba(56, 189, 248, 0.12), transparent 55%)`,
+        }}
+      />
+      <div className="relative z-10 h-full flex flex-col justify-between">
+        {children}
+      </div>
     </div>
   );
 }
