@@ -23,7 +23,7 @@ export default function HomePage() {
     <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20 space-y-20">
       {/* ── HERO SECTION: PLAIN CREDIBILITY + REAL SOFTWARE CAROUSEL ── */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-2">
-        <Reveal className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 space-y-6">
           <div className="text-xs font-medium text-sky-400 tracking-wide">
             Kartavya Joshi · Cybersecurity Intern at ABB · NFSU M.Tech
           </div>
@@ -80,12 +80,12 @@ export default function HomePage() {
               <strong className="text-white font-semibold">ISC2 CC</strong> · TryHackMe Top 1%
             </span>
           </div>
-        </Reveal>
+        </div>
 
         {/* Right: Real Tool UI Screenshot Carousel */}
-        <Reveal delay={100} className="lg:col-span-6">
+        <div className="lg:col-span-6">
           <HeroScreenshotCarousel />
-        </Reveal>
+        </div>
       </section>
 
       {/* ── RECOGNITION CALLOUT (UNDERSTATED EDITORIAL) ── */}
