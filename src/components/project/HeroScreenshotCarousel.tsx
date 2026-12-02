@@ -11,7 +11,7 @@ import { ProjectScreenshot } from "@/types";
 const SHORT_NAMES: Record<string, string> = {
   winsecure: "WinSecure",
   heuresis: "Heuresis",
-  "intelcore-osint": "IntelCore OSINT",
+  "intelcore-osint": "IntelCore",
   malwarescope: "MalwareScope",
   "log-analyser": "Log Analyser",
   "secura-vault": "Secura-Vault",
@@ -46,55 +46,49 @@ export function HeroScreenshotCarousel() {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="clean-card rounded-2xl overflow-hidden shadow-2xl border border-white/[0.11] bg-[#060b18]/80 backdrop-blur-xl"
+      className="clean-card rounded-xl overflow-hidden shadow-2xl border border-white/[0.11] bg-[#060a16]/85 backdrop-blur-xl"
     >
-      {/* Top Window Chrome */}
-      <div className="px-4 sm:px-6 py-3 border-b border-white/[0.08] bg-white/[0.025] flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="hidden sm:flex items-center gap-1.5 shrink-0" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+      {/* Minimal Window Bar */}
+      <div className="px-4 py-2.5 border-b border-white/[0.08] bg-white/[0.02] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+            <span className="w-2 h-2 rounded-full bg-white/15" />
+            <span className="w-2 h-2 rounded-full bg-white/15" />
+            <span className="w-2 h-2 rounded-full bg-white/15" />
           </div>
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="font-semibold text-sm text-white truncate">
-              {currentProject.title}
-            </span>
-            <span className="badge-accent text-[11px] hidden sm:inline-flex">
-              {currentProject.category}
-            </span>
-          </div>
+          <span className="font-mono text-xs text-white truncate">
+            {currentProject.title}
+          </span>
+          <span className="text-[11px] font-mono text-slate-400 hidden sm:inline truncate">
+            / {currentScreenshot?.category || currentProject.category}
+          </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[11px] font-mono text-slate-400 hidden md:inline">
-            {currentScreenshot?.category || "Application UI"}
-          </span>
-          <div className="h-3.5 w-px bg-white/10 hidden md:block" />
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={prevSlide}
             aria-label="Previous project"
-            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-3.5 h-3.5" />
           </button>
-          <span className="font-mono text-xs text-slate-300 tabular-nums px-1">
-            0{activeIndex + 1} / 0{projects.length}
+          <span className="font-mono text-[11px] text-slate-300 tabular-nums px-1">
+            0{activeIndex + 1}/0{projects.length}
           </span>
           <button
             type="button"
             onClick={nextSlide}
             aria-label="Next project"
-            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Interactive Tool Selector Strip */}
-      <div className="px-4 sm:px-6 border-b border-white/[0.06] bg-black/20 flex items-center gap-1 overflow-x-auto no-scrollbar">
+      {/* Interactive Tab Selector Strip */}
+      <div className="px-4 border-b border-white/[0.06] bg-black/25 flex items-center gap-1 overflow-x-auto no-scrollbar">
         {projects.map((p, idx) => {
           const isActive = activeIndex === idx;
           return (
@@ -102,20 +96,20 @@ export function HeroScreenshotCarousel() {
               type="button"
               key={p.slug}
               onClick={() => setActiveIndex(idx)}
-              className={`relative px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                isActive ? "text-sky-300" : "text-slate-400 hover:text-slate-200"
+              className={`relative px-2.5 py-2 text-[11px] font-medium whitespace-nowrap transition-colors ${
+                isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
               <span>{SHORT_NAMES[p.slug] || p.title}</span>
               {isActive && (
-                <span className="absolute bottom-0 inset-x-2 h-[2px] rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.65)]" />
+                <span className="absolute bottom-0 inset-x-1.5 h-[1.5px] bg-white rounded-full" />
               )}
             </button>
           );
         })}
       </div>
 
-      {/* Wide Real Screenshot Stage */}
+      {/* Crisp App Capture Frame (Crossfade Stack) */}
       {currentScreenshot && (
         <div
           onClick={() => setLightboxShot(currentScreenshot)}
@@ -128,42 +122,51 @@ export function HeroScreenshotCarousel() {
             }
           }}
           aria-label={`Expand screenshot: ${currentScreenshot.caption}`}
-          className="relative aspect-[16/9] bg-[#040712] cursor-pointer group overflow-hidden"
+          className="relative aspect-[16/10] bg-[#040712] cursor-pointer group overflow-hidden"
         >
-          <Image
-            key={currentScreenshot.url}
-            src={currentScreenshot.url}
-            alt={currentScreenshot.caption}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.015] animate-tab-enter"
-          />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050916]/90 via-[#050916]/30 to-transparent" />
-          <div className="absolute bottom-3.5 left-4 sm:left-6 right-4 flex items-center justify-between gap-3">
-            <span className="text-xs text-slate-200/95 font-medium truncate bg-[#050916]/75 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-lg">
+          {projects.map((proj, idx) => {
+            const shot = proj.screenshots[0];
+            if (!shot) return null;
+            const isActive = idx === activeIndex;
+            return (
+              <Image
+                key={shot.url}
+                src={shot.url}
+                alt={shot.caption}
+                fill
+                priority={idx === 0}
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className={`object-cover transition-all duration-500 group-hover:scale-[1.015] ${
+                  isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                }`}
+              />
+            );
+          })}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 z-20 bg-gradient-to-t from-[#040712]/90 via-[#040712]/25 to-transparent" />
+          <div className="absolute bottom-3 left-3.5 right-3.5 z-30 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-slate-200 font-medium truncate bg-[#040712]/80 backdrop-blur-md border border-white/10 px-2.5 py-1 rounded-md">
               {currentScreenshot.caption}
             </span>
-            <span className="shrink-0 px-3 py-1.5 rounded-lg bg-[#050916]/80 backdrop-blur-md border border-white/15 text-xs font-medium text-white inline-flex items-center gap-1.5 opacity-85 group-hover:opacity-100 group-hover:border-sky-400/50 transition-all">
-              <ZoomIn className="w-3.5 h-3.5 text-sky-400" />
+            <span className="shrink-0 px-2.5 py-1 rounded-md bg-[#040712]/85 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white inline-flex items-center gap-1 opacity-85 group-hover:opacity-100 transition-opacity">
+              <ZoomIn className="w-3 h-3 text-slate-300" />
               <span className="hidden sm:inline">Expand</span>
             </span>
           </div>
         </div>
       )}
 
-      {/* Stage Footer: Plain-English Description + Direct Actions */}
-      <div className="px-4 sm:px-6 py-4 bg-white/[0.02] border-t border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+      {/* Stage Footer */}
+      <div className="px-4 py-3 bg-white/[0.015] border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
           {currentProject.generalSummary}
         </p>
 
-        <div className="flex flex-wrap items-center gap-4 shrink-0 text-xs font-semibold">
+        <div className="flex items-center gap-3 shrink-0 text-xs font-medium">
           <Link
             href={`/projects/${currentProject.slug}`}
-            className="text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5 transition-colors"
+            className="text-white hover:text-sky-300 inline-flex items-center gap-1 whitespace-nowrap transition-colors"
           >
-            <span>Case Study ({currentProject.screenshots.length} Screens)</span>
+            <span>Case Study</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           {currentProject.githubUrl && (
@@ -171,9 +174,9 @@ export function HeroScreenshotCarousel() {
               href={currentProject.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-secondary px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5"
+              className="btn-secondary px-2.5 py-1 rounded-md inline-flex items-center gap-1 whitespace-nowrap"
             >
-              <FolderGit2 className="w-3.5 h-3.5 text-sky-400" />
+              <FolderGit2 className="w-3.5 h-3.5 text-slate-300" />
               <span>GitHub</span>
               <ArrowUpRight className="w-3 h-3 text-slate-400" />
             </a>

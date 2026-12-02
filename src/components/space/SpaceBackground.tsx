@@ -40,9 +40,11 @@ export function SpaceBackground() {
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const mouse = { tx: 0, ty: 0, cx: 0, cy: 0 };
+    let scrollTarget = window.scrollY || 0;
+    let scrollCurrent = scrollTarget;
     const stars: DeepStar[] = [];
     let meteor: ShootingStar | null = null;
-    let nextMeteorAt = performance.now() + 4000;
+    let nextMeteorAt = performance.now() + 3600;
 
     // Offscreen pre-rendered volumetric Milky Way / Spiral Galaxy backdrop
     const nebulaCanvas = document.createElement("canvas");
@@ -187,26 +189,39 @@ export function SpaceBackground() {
       mouse.ty = (e.clientY / height - 0.5) * 14;
     };
 
+    const onScroll = () => {
+      if (prefersReduced) return;
+      scrollTarget = window.scrollY || 0;
+    };
+
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     let rafId = 0;
     const render = (now: number) => {
       ctx.clearRect(0, 0, width, height);
 
       if (!prefersReduced) {
-        mouse.cx += (mouse.tx - mouse.cx) * 0.03;
-        mouse.cy += (mouse.ty - mouse.cy) * 0.03;
+        mouse.cx += (mouse.tx - mouse.cx) * 0.035;
+        mouse.cy += (mouse.ty - mouse.cy) * 0.035;
+        scrollCurrent += (scrollTarget - scrollCurrent) * 0.06;
       }
 
       // Draw cached volumetric Galaxy backdrop with subtle depth shift
-      ctx.drawImage(nebulaCanvas, -mouse.cx * 0.25, -mouse.cy * 0.25, width + 10, height + 10);
+      ctx.drawImage(
+        nebulaCanvas,
+        -mouse.cx * 0.25,
+        -mouse.cy * 0.25 - (scrollCurrent * 0.012),
+        width + 10,
+        height + 60
+      );
 
-      // Foreground twinkling stars + crisp astronomical 4-point flares
+      // Foreground twinkling stars + crisp astronomical 4-point flares + scroll parallax
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
-        const sx = (s.x - mouse.cx * s.z + width) % width;
-        const sy = (s.y - mouse.cy * s.z + height) % height;
+        const sx = ((s.x - mouse.cx * s.z) % width + width) % width;
+        const sy = ((s.y - mouse.cy * s.z - scrollCurrent * s.z * 0.065) % height + height) % height;
         const twinkle = prefersReduced
           ? 1
           : 0.68 + 0.32 * Math.sin(now * s.twinkleSpeed + s.phase);
@@ -285,6 +300,7 @@ export function SpaceBackground() {
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("scroll", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);

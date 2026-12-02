@@ -31,7 +31,6 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "Overview", href: "/" },
     { label: "Projects", href: "/projects" },
     { label: "Experience", href: "/experience" },
     { label: "Recognition", href: "/achievements" },
@@ -49,54 +48,58 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`no-print sticky top-0 z-40 w-full border-b border-white/[0.08] transition-all duration-300 ${
+        className={`no-print sticky top-0 z-40 w-full border-b border-white/[0.07] transition-all duration-300 ${
           scrolled
-            ? "bg-[#040815]/90 backdrop-blur-xl shadow-lg"
-            : "bg-[#030612]/65 backdrop-blur-md"
+            ? "bg-[#040815]/92 backdrop-blur-xl shadow-lg"
+            : "bg-[#030612]/60 backdrop-blur-md"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-sky-400 text-[#030612] flex items-center justify-center font-bold text-xs shadow-sm group-hover:scale-105 transition-transform">
+            <div className="w-7 h-7 rounded-md border border-white/20 bg-white/[0.05] text-white flex items-center justify-center font-mono font-semibold text-xs group-hover:border-white/40 transition-colors">
               KJ
             </div>
-            <div className="leading-tight">
-              <div className="text-sm font-bold text-white tracking-tight">
+            <div className="leading-tight flex items-baseline gap-2.5">
+              <span className="text-sm font-semibold text-white tracking-tight">
                 Kartavya Joshi
-              </div>
-              <div className="text-[11px] text-slate-400 hidden sm:block">
-                Offensive Security · ABB Intern
-              </div>
+              </span>
+              <span className="text-[11px] font-mono text-slate-400 hidden xl:inline">
+                / OT &amp; VAPT
+              </span>
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-6 text-[13px] font-medium">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-lg transition-colors ${
-                    active
-                      ? "text-sky-300 bg-sky-400/15 font-semibold"
-                      : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
+                  className={`relative py-4 transition-colors ${
+                    active ? "text-white font-semibold" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   {link.label}
+                  {active && (
+                    <span className="absolute bottom-0 inset-x-0 h-[1.5px] bg-white" />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search portfolio"
-              className="btn-secondary flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium"
+              className="btn-secondary flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium"
             >
               <Search className="w-3.5 h-3.5 text-slate-400" />
-              <span className="hidden sm:inline">Search</span>
+              <span className="hidden sm:inline text-slate-300">Search</span>
+              <kbd className="hidden md:inline-block font-mono text-[10px] text-slate-400 border border-white/10 px-1 rounded">
+                ⌘K
+              </kbd>
             </button>
 
             <a

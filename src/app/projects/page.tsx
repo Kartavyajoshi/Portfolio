@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { Search, ArrowRight, ArrowUpRight, FolderGit2, Image as ImageIcon } from "lucide-react";
+import { Search } from "lucide-react";
 import { projects } from "@/data/projects";
 import { ProjectCategory } from "@/types";
-import { Reveal, SpotlightCard } from "@/components/ui/MotionPrimitives";
+import { Reveal } from "@/components/ui/MotionPrimitives";
+import { InteractiveProjectCard } from "@/components/project/InteractiveProjectCard";
 
 const CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
@@ -78,10 +77,10 @@ export default function ProjectsPage() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200 ${
                     active
-                      ? "bg-sky-400 border-sky-400 text-[#030612] shadow-sm"
-                      : "bg-white/[0.04] border-white/10 text-slate-300 hover:text-white"
+                      ? "bg-white border-white text-[#030612] font-semibold shadow-sm"
+                      : "bg-white/[0.03] border-white/10 text-slate-300 hover:text-white hover:border-white/25"
                   }`}
                 >
                   {cat}
@@ -92,90 +91,13 @@ export default function ProjectsPage() {
         </div>
       </Reveal>
 
-      {/* Consistent Image Cards Grid */}
+      {/* Consistent Multi-Screen Image Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filteredProjects.map((p, idx) => {
-          const cover = p.screenshots[0];
-          return (
-            <Reveal key={p.slug} delay={(idx % 2) * 70}>
-              <SpotlightCard className="rounded-2xl clean-card-lift h-full group">
-                <div>
-                  <Link
-                    href={`/projects/${p.slug}`}
-                    className="block relative aspect-[16/9] overflow-hidden bg-[#040712] border-b border-white/10"
-                  >
-                    {cover && (
-                      <Image
-                        src={cover.url}
-                        alt={cover.caption}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#030612]/85 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                      <span className="badge-accent text-[11px]">{p.category}</span>
-                      {p.screenshots.length > 1 && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/15 text-[11px] font-medium text-slate-200 inline-flex items-center gap-1">
-                          <ImageIcon className="w-3 h-3 text-sky-400" />
-                          <span>{p.screenshots.length} screens</span>
-                        </span>
-                      )}
-                    </div>
-                  </Link>
-
-                  <div className="p-6 space-y-3">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <Link href={`/projects/${p.slug}`}>
-                        <h2 className="text-xl font-bold text-white group-hover:text-sky-300 transition-colors inline-flex items-center gap-1.5">
-                          <span>{p.title}</span>
-                          <ArrowRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                        </h2>
-                      </Link>
-                      <span className="font-mono text-xs text-slate-400 shrink-0">
-                        {p.status} · {p.date}
-                      </span>
-                    </div>
-
-                    <p className="text-sm font-medium text-slate-100 leading-relaxed">
-                      {p.generalSummary}
-                    </p>
-                    <p className="text-xs text-slate-400 leading-relaxed line-clamp-3">
-                      {p.description}
-                    </p>
-
-                    <div className="pt-1 font-mono text-xs text-slate-400">
-                      {p.technologies.core.slice(0, 3).join(" · ")}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-6 py-4 border-t border-white/[0.08] flex items-center justify-between gap-2 bg-white/[0.015] text-xs font-semibold">
-                  <Link
-                    href={`/projects/${p.slug}`}
-                    className="text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
-                  >
-                    <span>Case Study &amp; Gallery</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  {p.githubUrl && (
-                    <a
-                      href={p.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-slate-300 hover:text-white inline-flex items-center gap-1.5"
-                    >
-                      <FolderGit2 className="w-3.5 h-3.5 text-sky-400" />
-                      <span>GitHub Repo</span>
-                      <ArrowUpRight className="w-3 h-3 text-slate-400" />
-                    </a>
-                  )}
-                </div>
-              </SpotlightCard>
-            </Reveal>
-          );
-        })}
+        {filteredProjects.map((p, idx) => (
+          <Reveal key={p.slug} delay={(idx % 2) * 70}>
+            <InteractiveProjectCard project={p} index={idx} />
+          </Reveal>
+        ))}
       </div>
 
       {filteredProjects.length === 0 && (

@@ -267,8 +267,8 @@ export function SecurityWorkbench() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 py-2 rounded-lg border transition-all duration-200 ${
                 activeTab === tab.id
-                  ? "bg-[var(--accent)] text-white border-[var(--accent)] shadow-sm"
-                  : "bg-[var(--surface)] text-[var(--ink-secondary)] border-[var(--border)] hover:text-[var(--ink)]"
+                  ? "bg-white text-[#030612] border-white shadow-sm"
+                  : "bg-white/[0.03] text-slate-300 border-white/10 hover:text-white hover:border-white/25"
               }`}
             >
               {tab.label}
