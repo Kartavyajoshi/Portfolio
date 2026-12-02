@@ -4,7 +4,7 @@ export const siteConfig = {
   title: "Kartavya Joshi — Cybersecurity, VAPT & OT Assessment",
   tagline: "Offensive Security Engineer, OT Assessment Specialist & Security Tool Builder",
   positioning: "M.Tech Cyber Security student at NFSU and Cybersecurity Intern at ABB. Specializing in VAPT, OT / Industrial System Assessment, threat modeling, malware analysis, and building original security tooling.",
-  summary: "M.Tech Cyber Security student at NFSU with hands-on experience in penetration testing, vulnerability assessment, OT (Operational Technology) assessment, and malware analysis. I build my own security tools and currently work on OT/IT VAPT and threat modeling as an intern at ABB. Holder of ISC2 CC and the Google Cybersecurity certificate, with a paper on cyber-physical forensics accepted at IEEE DRAS 2026 and an acknowledgement in the Odoo Security Hall of Fame.",
+  summary: "M.Tech Cyber Security student at NFSU with hands-on experience in penetration testing, vulnerability assessment, OT (Operational Technology) assessment, and malware analysis. I build original security tools (including WinSecure, Heuresis, MalwareScope, and IntelCore OSINT) and currently work on OT/IT VAPT and threat modeling as an intern at ABB. Holder of ISC2 CC and the Google Cybersecurity certificate, with a paper on cyber-physical forensics accepted at IEEE DRAS 2026 and an acknowledgement in the Odoo Security Hall of Fame.",
   location: "Gandhinagar, Gujarat, India",
   primaryEmail: "joshi.kartavyaa@gmail.com",
   email: "joshi.kartavyaa@gmail.com",

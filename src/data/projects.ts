@@ -21,10 +21,10 @@ export const projects: Project[] = [
       { label: "Offline Execution", value: "100% Air-gapped" },
       { label: "Automated Tests", value: "108 Passing" }
     ],
-    problemStatement: "Windows endpoint misconfigurations—such as disabled LSA protection, exposed legacy protocols (SMBv1, LLMNR), lax PowerShell execution policies, and disabled VBS/HVCI—create catastrophic lateral movement vectors. Existing tools either run destructive modifications or produce unstructured dumps without Bayesian risk prioritization or actionable remediation.",
-    motivation: "To build a deterministic, non-destructive auditor that runs completely offline without sending telemetry to cloud vendors, produces mathematically grounded risk metrics, and generates syntax-validated PowerShell rollback/fix scripts.",
+    problemStatement: "Windows endpoint misconfigurations—such as disabled LSA protection, exposed legacy protocols (SMBv1, LLMNR), lax PowerShell execution policies, and disabled VBS/HVCI—create lateral movement vectors. Existing tools either run destructive modifications or produce unstructured dumps without risk prioritization or safe remediation.",
+    motivation: "To build a deterministic, non-destructive auditor that runs completely offline without sending telemetry to cloud vendors, produces mathematically grounded risk metrics, and generates syntax-validated PowerShell rollback and fix scripts.",
     architectureSummary: "WinSecure operates an offline collector engine that interfaces with Windows Registry hives, WMI/CIM, SecEdit security databases, and PowerShell diagnostic providers. Low-level findings feed a Multi-Attribute Risk Engine, a Bayesian Attack Graph synthesizer, and compliance baseline mappers.",
-    threatModel: "Local and network-adjacent adversaries seeking credential dumping (Mimikatz/LSASS), lateral movement via SMB/RPC, privilege escalation, or ransomware staging. WinSecure assesses the defensive barriers that stop these attack chains.",
+    threatModel: "Local and network-adjacent adversaries seeking credential dumping (LSASS), lateral movement via SMB/RPC, privilege escalation, or ransomware staging. WinSecure assesses the defensive barriers that stop these attack chains.",
     architectureLayers: [
       {
         name: "Telemetry & Diagnostic Collector",
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     ],
     securityConsiderations: [
       "Audit engine is 100% read-only; no registry keys or system settings are modified during a scan",
-      "Zero telemetry callbacks to third-party endpoints, ensuring complete confidentiality in classified or air-gapped networks",
+      "Zero telemetry callbacks to third-party endpoints, ensuring confidentiality in air-gapped networks",
       "Generated remediation scripts require explicit administrator confirmation before execution"
     ],
     testingMethodology: "Validated through 108 automated unit and integration tests, synthetic enterprise fixture simulations, and live endpoint audits on enterprise-configured Windows machines.",
@@ -104,6 +104,92 @@ export const projects: Project[] = [
     ]
   },
   {
+    slug: "heuresis",
+    title: "Heuresis",
+    tagline: "Open-source security assessment workbench separating vulnerability detection from evidence-backed validation.",
+    generalSummary: "An authorized penetration testing and security review workbench that strictly checks engagement scope before running tools, separates raw detections from verified proof, and exports evidence-backed security reports.",
+    description: "Heuresis is a modular, plugin-driven security testing harness powered by Cordis for authorized penetration testing, vulnerability assessment, secure code review, and defensive hardening. It enforces immutable scope and blocklist guards before every tool execution, isolates detection from deterministic PoC validation, and maintains complete audit logs across web consoles and headless workflows.",
+    category: "Offensive Security",
+    tags: ["Penetration Testing", "Security Assessment", "Scope Guard", "Validation Harness", "TypeScript", "Cordis"],
+    featured: true,
+    status: "Active Tool",
+    version: "Web & CLI Harness",
+    githubUrl: "https://github.com/Kartavyajoshi/Heuresis-AI-pentest",
+    date: "2026",
+    metrics: [
+      { label: "Architecture", value: "Plugin-Based (Cordis)" },
+      { label: "Scope Enforcement", value: "Hard Scope Guard" },
+      { label: "Validation Model", value: "Detection ≠ Confirmed" },
+      { label: "Export Formats", value: "PDF, DOCX, SARIF, MD" }
+    ],
+    problemStatement: "Automated scanners frequently mix unverified heuristic guesses with real vulnerabilities and lack hard technical controls preventing out-of-scope network traffic during engagements.",
+    motivation: "To engineer a transparent, deterministic security assessment workbench where every tool call passes through an immutable scope guard, every finding tracks its validation gate state, and operators retain full step-by-step control.",
+    architectureSummary: "Built on a modular Cordis plugin architecture separating the Web Command Center, scope guard enforcement layer, adaptive deterministic assessment engine, recording HTTP traffic proxy, and multi-format reporting pipeline.",
+    threatModel: "Authorized web applications, APIs, source codebases, and isolated vulnerability labs where strict boundary compliance and repeatable proof-of-concept verification are mandatory.",
+    architectureLayers: [
+      {
+        name: "Scope Guard & Audit Barrier",
+        description: "Intercepts every tool call across URLs, IPv4 addresses, CIDRs, and hostnames against `.heuresis/scope.json` and `.heuresis/blocklist.json`, denying out-of-scope actions with `SCOPE_DENIED`.",
+        technologies: ["TypeScript", "Policy Guards", "Audit Logging"],
+        keyComponents: ["Domain/IP/CIDR scope validator", "Pre-execution blocklist", "Full decision audit trail"]
+      },
+      {
+        name: "Deterministic Assessment & Validation Engine",
+        description: "Separates raw candidate detection from deterministic verification, tracking baselines, bounded probes, hypotheses, and reproduction evidence.",
+        technologies: ["Cordis Plugins", "Recording Proxy", "Baseline Differential Analysis"],
+        keyComponents: ["Command cockpit", "Traffic & replay proxy", "Validation gate pipeline"]
+      },
+      {
+        name: "Operator Console & Reporting",
+        description: "Interactive web interface displaying live severity breakdowns, validation gate distributions, asset graphs, and multi-format report exports.",
+        technologies: ["React", "Vite", "Tailwind CSS", "SARIF / PDF / DOCX"],
+        keyComponents: ["Findings & Evidence Vault", "Exploration asset graph", "Report exporter"]
+      }
+    ],
+    keyFeatures: [
+      "Immutable Scope Guard: Enforces authorized domains, CIDRs, URLs, and blocklists before every network tool invocation",
+      "Strict Detection vs. Validation Separation: Only marks findings Confirmed when independent reproduction evidence passes validation gates without contradictions",
+      "Adaptive Command Cockpit: Tracks assessment phase, next planned action with rationale, hypothesis states, and real execution decision trails",
+      "14 Integrated Security Surfaces: Command, Findings, Assets, Traffic, Assessments, Exploration, Labs, Benchmarks, Reports, Tools, Scope, Audit Log, Review, and Local APK/Proxy tools",
+      "Multi-Format Evidence Bundles: Exports verified findings cleanly to PDF, DOCX, HTML, Markdown, JSON, and SARIF"
+    ],
+    verifiedCapabilities: [
+      "Verified: Active security command interface with live findings analytics and validation gate charts",
+      "Verified: Scope enforcement blocking unauthorized external targets before execution",
+      "Verified: Deterministic loopback lab assessments verifying XSS signals, exposed `.git/HEAD` metadata, and missing security headers"
+    ],
+    securityConsiderations: [
+      "Engineered strictly for authorized testing against owned or contracted targets with explicit scope windows",
+      "Local credentials are write-only and unconfigured by default so no data is transmitted externally without explicit configuration"
+    ],
+    testingMethodology: "Verified against deliberately vulnerable loopback lab targets and plugin suite checks (`pnpm lint`, `pnpm test:public`, and `pnpm build`).",
+    technologies: {
+      core: ["TypeScript", "Node.js 24+", "React", "Cordis"],
+      security: ["Scope Guards", "Evidence Validation", "Traffic Replay Proxy", "SARIF Reporting"],
+      infrastructure: ["pnpm Monorepo", "Web Console", "Local Lab Environments"]
+    },
+    screenshots: [
+      {
+        url: "/assets/projects/heuresis/01_findings_analytics.png",
+        caption: "Heuresis Findings & Validation Gate Distribution",
+        description: "Displays active findings split by severity alongside validation gate distribution (Confirmed, Inconclusive/Unverified, False Positive).",
+        category: "Findings"
+      },
+      {
+        url: "/assets/projects/heuresis/02_assessment_command.png",
+        caption: "Live Assessment Command & Decision Trail",
+        description: "Shows the discovery phase, baseline establishment action rationale, target picture, and live decision trail log.",
+        category: "Command"
+      },
+      {
+        url: "/assets/projects/heuresis/03_validation_evidence.png",
+        caption: "Completed Assessment & Coverage Ledger",
+        description: "Presents completed bounded probe coverage, supported hypotheses, evidence artifacts, and validated findings.",
+        category: "Evidence"
+      }
+    ]
+  },
+  {
     slug: "intelcore-osint",
     title: "IntelCore OSINT",
     tagline: "Professional-grade passive reconnaissance and threat intelligence automation platform.",
@@ -122,87 +208,60 @@ export const projects: Project[] = [
       { label: "Threat Scoring", value: "Automated Matrix" },
       { label: "Execution", value: "Asynchronous Python" }
     ],
-    problemStatement: "Active scanning during preliminary reconnaissance alerts blue teams, triggers defensive countermeasures, and can violate scope boundaries. Security analysts require deep attack surface intelligence without touching target firewalls.",
+    problemStatement: "Active scanning during preliminary reconnaissance alerts defenders, triggers intrusion defenses, and risks violating scope boundaries. Security analysts need external attack surface intelligence without touching target firewalls.",
     motivation: "To architect an asynchronous reconnaissance engine that pulls telemetry from global intelligence databases, cross-references DNS history and SSL transparency logs, and generates normalized risk assessments.",
     architectureSummary: "Modular Python platform utilizing AsyncIO to dispatch non-blocking API queries across 11 OSINT providers. Responses are parsed, normalized into a unified entity schema, and rendered in terminal tables and structured JSON.",
-    threatModel: "Adversary external reconnaissance: identifying vulnerable legacy services, unpatched exposed CVEs, DNS misconfigurations, and certificate anomalies.",
+    threatModel: "External attack surface discovery: identifying exposed legacy services, known vulnerable service banners, DNS misconfigurations, and certificate anomalies.",
+    architectureLayers: [
+      {
+        name: "Asynchronous Collector Layer",
+        description: "Non-blocking AsyncIO clients querying Shodan, VirusTotal, Censys, CRT.sh, and WHOIS records concurrently.",
+        technologies: ["Python AsyncIO", "HTTPX / Requests"],
+        keyComponents: ["11 independent OSINT modules", "Rate-limit and backoff controller"]
+      },
+      {
+        name: "Normalization & Risk Engine",
+        description: "Correlates ports, DNS records, and reputation signals into a unified risk summary.",
+        technologies: ["Rich CLI", "JSON / Markdown exporters"],
+        keyComponents: ["Unified target schema", "Weighted exposure scorer"]
+      }
+    ],
     keyFeatures: [
       "11 Intelligence Modules: Shodan, VirusTotal, Censys, SecurityTrails, DNS Dumpster, WHOIS history, CRT.sh Certificate Transparency, and Reverse IP lookup",
-      "Zero-Contact Architecture: 100% passive collection ensuring complete operator invisibility",
+      "Zero-Contact Architecture: 100% passive collection with zero direct probe packets",
       "Automated Risk Score: Normalizes open port risks, exposed service banners, and domain reputation into an overall risk index",
       "Multi-Format Export: Outputs clean Rich terminal matrices, JSON feeds, and Markdown risk summaries"
     ],
     verifiedCapabilities: [
       "Verified: Published and active on GitHub (Kartavyajoshi/IntelCore-OSINT)",
-      "Verified: Fully asynchronous execution handling API rate limits and backoffs",
+      "Verified: Asynchronous execution handling API rate limits and backoffs",
       "Verified: Correlates domain infrastructure across historical DNS and certificate databases"
     ],
     securityConsiderations: [
       "API credentials handled strictly via environment variables, never hardcoded or cached in output",
-      "Strictly observes provider rate limits and ethical passive reconnaissance boundaries"
+      "Observes provider rate limits and passive reconnaissance boundaries"
     ],
-    testingMethodology: "Tested against test domains and authorized scopes, validating passive discovery accuracy against active scanner baselines.",
+    testingMethodology: "Tested against authorized test domains, validating passive discovery accuracy against external baseline records.",
     technologies: {
       core: ["Python 3.10+", "AsyncIO", "Requests", "Rich"],
       security: ["Shodan API", "VirusTotal API", "DNS Forensics", "Certificate Transparency (CRT.sh)"],
       infrastructure: ["Linux", "Windows", "Git"]
     },
-    screenshots: []
-  },
-  {
-    slug: "agneyastra",
-    title: "Agneyastra",
-    tagline: "Cross-platform post-exploitation and offensive security automation framework.",
-    generalSummary: "Automates ethical penetration testing steps—such as privilege escalation checks and persistence verification—across Linux, Windows, and Android test environments.",
-    description: "Built an end-to-end framework automating post-exploitation mechanics across Linux, Windows, and Android. Tested end-to-end against Metasploitable2 and Android 7, featuring modular components for privilege escalation, persistence, lateral movement, credential harvesting, and anti-forensic safeguards.",
-    category: "Offensive Security",
-    tags: ["Exploitation Framework", "Post-Exploitation", "Privilege Escalation", "Anti-Forensics", "Python", "Bash"],
-    featured: true,
-    status: "Active Tool",
-    version: "v1.0",
-    githubUrl: "https://github.com/Kartavyajoshi",
-    isPrivateRepo: true,
-    date: "2025 – Present",
-    metrics: [
-      { label: "Target Platforms", value: "Linux, Windows, Android" },
-      { label: "Validation Labs", value: "Metasploitable2 & Android 7" },
-      { label: "Post-Exploitation", value: "Modular Architecture" },
-      { label: "Evasion", value: "Anti-Forensic Cleaning" }
-    ],
-    problemStatement: "Red team operators and penetration testers often face fragmented post-exploitation tooling requiring manual execution of enumeration, privilege escalation, and log cleanup, increasing operational friction and detection risk.",
-    motivation: "To build a cohesive, cross-platform framework that automates payload delivery, execution, and modular post-exploitation workflows across diverse operating systems in authorized lab environments.",
-    architectureSummary: "Engineered in Python and Bash with a modular payload and listener architecture. Payloads execute staged or stageless enumeration, harvest credentials, establish persistence through registry or systemd hooks, and execute automated artifact sanitization upon completion.",
-    threatModel: "Enterprise network lateral movement: transitioning from initial unprivileged foothold to local administrator or root, extracting session credentials, and evading standard endpoint detection.",
-    keyFeatures: [
-      "Cross-Platform Automation: Supports automated exploitation and session management across Linux, Windows, and Android",
-      "Privilege Escalation Modules: Automated enumeration of SUID binaries, unquoted service paths, misconfigured sudoers, and kernel vulnerabilities",
-      "Credential Harvesting: Dumps stored browser passwords, session tokens, and cached credentials in target memory",
-      "Anti-Forensic Cleaning: In-memory execution capabilities, log wiping scripts, and automated artifact cleanup to leave no traces on disk",
-      "Persistence Mechanisms: Scheduled task creation, registry run-keys, and systemd service installation"
-    ],
-    verifiedCapabilities: [
-      "Verified: Tested end-to-end (payload delivery and execution) against Metasploitable2 and Android 7",
-      "Verified: Modular post-exploitation features executing privilege escalation and credential harvesting",
-      "Verified: Automated anti-forensic cleanup routines removing temporary files and logs"
-    ],
-    securityConsiderations: [
-      "Built exclusively for authorized penetration testing engagements and controlled research environments",
-      "Failsafe mechanisms built into scripts to prevent execution on out-of-scope production hosts"
-    ],
-    testingMethodology: "Extensively verified in isolated hypervisor labs against intentionally vulnerable targets including Metasploitable2 and Android emulators.",
-    technologies: {
-      core: ["Python", "Bash", "PowerShell", "Linux Internals"],
-      security: ["Privilege Escalation", "Credential Harvesting", "Persistence", "Anti-Forensics"],
-      infrastructure: ["VirtualBox", "VMware", "Android SDK / ADB"]
-    },
-    screenshots: []
+    screenshots: [
+      {
+        url: "/assets/projects/intelcore/cover.jpg",
+        caption: "IntelCore OSINT — Passive Intelligence Graph Overview",
+        description: "Visual architecture showing 11 passive intelligence telemetry rings correlating DNS, WHOIS, Shodan, and Certificate Transparency data.",
+        category: "Architecture"
+      }
+    ]
   },
   {
     slug: "malwarescope",
     title: "MalwareScope / MALWARE-ANALYZER",
     tagline: "Desktop static malware analysis framework, PE inspector, and IOC extraction platform.",
     generalSummary: "Inspects suspicious files and executables safely without running them, helping analysts detect hidden payloads, extract indicators, and inspect binary structure.",
-    description: "A comprehensive multi-format static analysis framework and desktop tool designed for security researchers and reverse engineers. Dissects PE and ELF binaries, computes section-by-section Shannon entropy to detect packed or encrypted code, extracts IOCs, visualizes control-flow graphs, disassembles instructions, and generates threat summaries without executing untrusted files.",
+    description: "A multi-format static analysis framework and desktop tool designed for security researchers and reverse engineers. Dissects PE and ELF binaries, computes section-by-section Shannon entropy to detect packed or encrypted code, extracts IOCs, visualizes control-flow graphs, disassembles instructions, and generates threat summaries without executing untrusted files.",
     category: "Malware Analysis",
     tags: ["Malware Analysis", "Static Analysis", "PE Inspector", "Reverse Engineering", "Shannon Entropy", "YARA Heuristics", "Python"],
     featured: true,
@@ -216,33 +275,40 @@ export const projects: Project[] = [
       { label: "Triage Engine", value: "Entropy + YARA Rules" },
       { label: "Tooling", value: "PE Explorer & Disassembler" }
     ],
-    problemStatement: "Dynamic malware sandboxing can be circumvented by evasion techniques such as sleep delays, sandbox detection, and environmental checks. Analysts require immediate, safe static disassembly to identify capabilities, packing algorithms, and command-and-control indicators.",
-    motivation: "To build a robust static analysis platform that runs on analyst workstations, providing deep inspection into PE headers, section entropy, string decoding, and disassembly without needing cloud upload.",
-    architectureSummary: "Parser pipeline written in Python. Analyzers parse binary headers (DOS, PE, COFF, Optional Header, Data Directories), calculate Shannon entropy per section to detect UPX/Themida packing, disassemble binary routines, and match against custom YARA heuristic rules.",
-    threatModel: "Malicious executables, packed Trojans, ransomware staging payloads, and weaponized documents containing obfuscated macros.",
+    problemStatement: "Dynamic malware sandboxes can be evaded by sleep timers and VM checks. Analysts need immediate static binary inspection to identify capabilities, packing, and command-and-control indicators safely.",
+    motivation: "To build a static analysis platform that runs locally on analyst workstations, inspecting PE headers, section entropy, strings, and disassembly without uploading samples to external services.",
+    architectureSummary: "Parser pipeline written in Python. Analyzers inspect binary headers (DOS, PE, COFF, Optional Header), calculate Shannon entropy per section to flag UPX/Themida packing, disassemble routines with Capstone, and match custom YARA rules.",
+    threatModel: "Suspicious executables, packed Trojans, ransomware staging payloads, and macro-bearing office documents.",
     keyFeatures: [
       "PE Explorer & Header Dissection: Inspects imports, exports, compiler timestamps, section characteristics, and subsystem flags",
       "Shannon Section Entropy: Section-by-section entropy calculation to pinpoint packed, obfuscated, or encrypted payloads",
       "IOC & String Extractor: Extracts IP addresses, domains, URLs, registry paths, and suspicious API call patterns",
-      "Control-Flow & Disassembly: Disassembles x86/x64 instruction streams and renders basic block control flow graphs",
-      "YARA Rule Integration: Matches sample features against rule libraries to classify malware families and capabilities"
+      "Control-Flow & Disassembly: Disassembles x86/x64 instruction streams and inspects basic block control flow",
+      "YARA Rule Integration: Matches sample traits against rule libraries to classify capabilities"
     ],
     verifiedCapabilities: [
       "Verified: Published and active on GitHub (Kartavyajoshi/MALWARE-ANALYZER)",
-      "Verified: Accurate Shannon entropy calculation matching industry standard reverse engineering suites",
-      "Verified: Safe extraction of IOCs and VBA macros from weaponized office documents"
+      "Verified: Accurate Shannon entropy calculation across PE/ELF sections",
+      "Verified: Safe extraction of IOCs and macros without sample execution"
     ],
     securityConsiderations: [
-      "File parsing logic is hardened to prevent buffer overflow attacks from malformed binary headers",
-      "Analyzed files are never invoked, loaded into execution memory, or executed"
+      "File parsing logic avoids loading untrusted binaries into executable memory",
+      "Analyzed files are strictly read as data bytes"
     ],
-    testingMethodology: "Validated against benign test binaries, packed executables, and historical malware sample corpuses in disconnected analyst virtual machines.",
+    testingMethodology: "Validated against benign test binaries, packed executables, and sample corpuses inside isolated analyst virtual machines.",
     technologies: {
       core: ["Python 3.9+", "pefile", "pyelftools", "YARA-Python", "Capstone Disassembler"],
       security: ["PE / ELF Formats", "Shannon Entropy", "IOC Extraction", "YARA Heuristics"],
       infrastructure: ["Windows", "Linux", "Git"]
     },
-    screenshots: []
+    screenshots: [
+      {
+        url: "/assets/projects/malware/cover.jpg",
+        caption: "MalwareScope — Static Binary & Entropy Telemetry",
+        description: "Visual model of control-flow branch dissection and section-by-section Shannon entropy waveforms for packed executable detection.",
+        category: "Static Analysis"
+      }
+    ]
   },
   {
     slug: "log-analyser",
@@ -262,77 +328,91 @@ export const projects: Project[] = [
       { label: "Detection Engine", value: "Pattern Correlation" },
       { label: "Output", value: "Triage Alert Feed" }
     ],
-    problemStatement: "During security incidents, analysts are inundated with gigabytes of raw logs across multiple formats. Identifying bruteforce attacks, unauthorized privilege use, or web scan probes requires hours of manual regex searching.",
-    motivation: "To write an automated log triage tool that ingests disparate log streams, extracts key security artifacts (IPs, user agents, failure frequencies), and surfaces high-confidence anomalies.",
-    architectureSummary: "Streaming log parser in Python that chunks incoming log files, normalizes timestamp and identity fields into standard events, and applies statistical frequency analysis and heuristic rules to identify attack activity.",
-    threatModel: "Credential bruteforce, web application enumeration, lateral movement authentication anomalies, and privilege escalation attempts.",
+    problemStatement: "During security incidents, analysts sift through gigabytes of raw logs across multiple formats. Spotting brute-force bursts, scanner probes, or unauthorized logins manually takes critical response time.",
+    motivation: "To build an automated log triage tool that ingests disparate log streams, extracts IP and user artifacts, and surfaces high-signal anomalies.",
+    architectureSummary: "Streaming Python parser that normalizes timestamps and identity fields across log sources and applies statistical frequency thresholds and heuristic rules to surface attack timelines.",
+    threatModel: "Credential brute-force, automated web enumeration, and anomalous authentication activity.",
     keyFeatures: [
-      "Multi-Format Parsing: Supports Apache/Nginx access logs, Linux auth.log, Windows Security Event logs, and syslog",
-      "Anomaly Detection: Identifies abnormal connection frequencies, unusual HTTP status spikes, and after-hours login attempts",
-      "Threat Correlation: Clusters related events by IP and user identity to reconstruct attacker timeline",
-      "Rapid Triage Summary: Emits prioritized incident summaries with actionable forensic IOCs"
+      "Multi-Format Parsing: Supports Apache/Nginx access logs, Linux auth.log, Windows Event logs, and syslog",
+      "Anomaly Detection: Flags abnormal request frequencies, HTTP error bursts, and off-hours login spikes",
+      "Threat Correlation: Groups related events by IP and user identity to build clear timelines",
+      "Rapid Triage Summary: Emits prioritized summaries with actionable IP and user-agent indicators"
     ],
     verifiedCapabilities: [
       "Verified: Published and active on GitHub (Kartavyajoshi/Log-Analyser)",
-      "Verified: Real-time parsing of high-volume server access and authentication logs",
-      "Verified: Heuristic detection of bruteforce and automated web vulnerability scanner signatures"
+      "Verified: Real-time parsing of server access and authentication logs",
+      "Verified: Heuristic detection of brute-force and web scanner signatures"
     ],
     securityConsiderations: [
-      "Processes logs locally without sending sensitive internal IPs or usernames to external cloud services"
+      "Processes all logs locally without transmitting internal IPs or usernames to external endpoints"
     ],
-    testingMethodology: "Benchmarked against real and synthetic attack logs containing hydra SSH bruteforce, nikto scans, and credential stuffing activity.",
+    testingMethodology: "Tested against access and authentication logs containing SSH brute-force and web enumeration traffic.",
     technologies: {
       core: ["Python 3.10+", "Regex", "Statistical Analysis"],
       security: ["Log Forensics", "SIEM Event Parsing", "Anomaly Correlation"],
       infrastructure: ["Linux", "Windows"]
     },
-    screenshots: []
+    screenshots: [
+      {
+        url: "/assets/projects/log-analyser/cover.png",
+        caption: "Log Analyser — Anomaly Spike & Timeline Correlation",
+        description: "Visualization of multi-stream log timeline bars and automated statistical anomaly spike detection.",
+        category: "Log Telemetry"
+      }
+    ]
   },
   {
     slug: "secura-vault",
     title: "Secura-Vault",
-    tagline: "Hardware-bound, anti-forensic password manager engineered for high-security environments.",
-    generalSummary: "An offline password vault that ties encrypted secrets to the specific computer's hardware identity so copied vault files cannot be unlocked on another machine.",
-    description: "An industrial-grade password management application engineered for high-security environments. Implements advanced anti-forensic protocols, machine GUID hardware binding, Argon2id key derivation, and AES-256-GCM authenticated encryption to guarantee zero-knowledge local secret storage.",
+    tagline: "Hardware-bound, zero-knowledge offline password and digital asset vault built in Rust.",
+    generalSummary: "An offline password vault in Rust that locks encrypted secrets to your specific computer's hardware identity and prevents screen capture leaks.",
+    description: "SecuraVault 2.0 (Fortress Edition) is a zero-knowledge, 100% offline password and digital asset vault engineered in memory-safe Rust. Uses Argon2id key derivation, AES-256-GCM authenticated encryption, hardware Machine GUID salting, Windows Display Affinity (`WDA_EXCLUDEFROMCAPTURE`) against screen capture, and anti-forensic RAM scrubbing.",
     category: "Cryptography",
-    tags: ["Applied Cryptography", "Anti-Forensics", "Argon2id", "AES-256-GCM", "Hardware-Bound Security", "Python"],
+    tags: ["Applied Cryptography", "Rust", "Anti-Forensics", "Argon2id", "AES-256-GCM", "Hardware-Bound Security"],
     featured: false,
     status: "Stable Tool",
-    version: "v1.1",
+    version: "v2.0 Fortress (Rust)",
     githubUrl: "https://github.com/Kartavyajoshi/Secura-Vault",
-    date: "2025",
+    date: "2025 – 2026",
     metrics: [
       { label: "Encryption", value: "AES-256-GCM" },
       { label: "KDF", value: "Argon2id Memory-Hard" },
-      { label: "Hardware Binding", value: "Machine GUID Entropy" },
-      { label: "Storage Model", value: "Zero-Knowledge Local" }
+      { label: "Runtime Footprint", value: "~15 MB RAM (<100ms)" },
+      { label: "Hardware Binding", value: "Machine GUID Entropy" }
     ],
-    problemStatement: "Standard password vaults can be exfiltrated and cracked on high-powered GPU clusters, or extracted from plaintext memory dumps using forensic tools.",
-    motivation: "To engineer a vault where encryption keys are physically bound to local machine hardware signatures and memory buffers are aggressively wiped immediately after use.",
-    architectureSummary: "Derives master keys by combining the user passphrase with hardware identifiers (machine GUID, motherboard UUID). Secrets are encrypted using AES-256-GCM with distinct IVs and memory buffers are overwritten with zeros upon operation exit.",
-    threatModel: "Physical device theft, forensic memory dumps (ProcDump), and offline dictionary attacks on exfiltrated vault files.",
+    problemStatement: "Standard cloud password managers expose centralized vaults, while naive local vaults can be copied to another machine for GPU brute-forcing or leaked from RAM and screen scrapers.",
+    motivation: "To engineer a memory-safe Rust vault physically bound to local hardware identifiers, protected against screen recording (`WDA_EXCLUDEFROMCAPTURE`), and wiping plaintext buffers from memory after access.",
+    architectureSummary: "Combines master passphrase with local motherboard Machine GUID salt via Argon2id (`t=4, m=64MB, p=4`) to derive a 256-bit key encrypting credentials with AES-256-GCM and HMAC-SHA256 verification inside ~15 MB Rust runtime.",
+    threatModel: "Device theft, unauthorized vault file copying, screen-capture spyware, and offline brute-force cracking.",
     keyFeatures: [
-      "Hardware-Bound Key Derivation: Binds the vault to the physical machine hardware, rendering stolen files inert on any other host",
-      "Argon2id KDF: Memory-hard key derivation to resist GPU and ASIC-accelerated brute force",
-      "AES-256-GCM: Authenticated encryption ensuring confidentiality and integrity verification",
-      "Anti-Forensic Memory Scrubbing: Wipes decrypted credentials from process RAM immediately after access",
-      "Zero-Cloud Architecture: 100% offline local operation with zero external telemetry"
+      "Memory-Safe Rust Core: Sub-100ms cold startup in a ~15 MB runtime footprint",
+      "Hardware-Bound Key Derivation: Combines Argon2id KDF with Machine GUID hardware salt so stolen vault files fail to decrypt elsewhere",
+      "AES-256-GCM Authenticated Encryption: 96-bit nonces and 128-bit authentication tags preventing tampering",
+      "Anti-Screenshot & Memory Scrubbing: Uses Windows Display Affinity (`WDA_EXCLUDEFROMCAPTURE`) and zeroes mutable RAM key buffers after use",
+      "Live Per-Asset TOTP & Security Audit: Built-in 2FA authenticator and scanner for weak, reused, or stale secrets"
     ],
     verifiedCapabilities: [
       "Verified: Published and active on GitHub (Kartavyajoshi/Secura-Vault)",
-      "Verified: Cryptographic hardware-binding preventing decryption on mismatched machine GUIDs",
-      "Verified: AES-GCM tag verification preventing ciphertext tampering"
+      "Verified: Hardware-bound decryption preventing unauthorized cross-machine vault access",
+      "Verified: Built-in TOTP generator and NIST 800-88 style emergency shredder"
     ],
     securityConsiderations: [
-      "Mitigates memory scraping attacks by scrubbing key variables from memory",
-      "Zero network listeners or outbound sockets"
+      "100% offline local operation with zero outbound sockets or cloud sync",
+      "Zeroes plaintext credential variables in memory immediately after exit"
     ],
-    testingMethodology: "Cryptographic validation using NIST CAVP vectors; memory dumps analyzed with Volatility to verify zero plaintext credential remnants in RAM.",
+    testingMethodology: "Verified authenticated ciphertext integrity and hardware-mismatch key rejection across Windows environments.",
     technologies: {
-      core: ["Python 3.10+", "Cryptography (pyca)", "Argon2-cffi"],
-      security: ["AES-256-GCM", "Argon2id", "Hardware UUID Entropy", "Anti-Forensics"],
-      infrastructure: ["Windows", "Linux", "Git"]
+      core: ["Rust 2021", "Python", "Tauri / Web UI"],
+      security: ["AES-256-GCM", "Argon2id", "Hardware GUID Entropy", "WDA_EXCLUDEFROMCAPTURE"],
+      infrastructure: ["Windows", "Cross-Platform Desktop"]
     },
-    screenshots: []
+    screenshots: [
+      {
+        url: "/assets/projects/secura/cover.jpg",
+        caption: "Secura-Vault — Hardware-Bound Cryptographic Fortress",
+        description: "Architectural emblem representing Rust-powered AES-256-GCM encryption locked to local hardware identity.",
+        category: "Cryptography"
+      }
+    ]
   }
 ];

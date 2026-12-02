@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, CheckCircle2, FolderGit2 } from "lucide-react";
 import { projects } from "@/data/projects";
 
@@ -131,10 +132,10 @@ const MITRE_TACTICS: MitreTactic[] = [
     id: "execution",
     tacticId: "TA0002",
     name: "Execution",
-    toolName: "Agneyastra & WinSecure",
-    toolSlug: "agneyastra",
+    toolName: "Heuresis & WinSecure",
+    toolSlug: "heuresis",
     summary:
-      "Checks scripting security policies on endpoints and validates controlled exploitation workflows in lab environments.",
+      "Enforces strict scope gating before tool execution and audits OS script execution policies on enterprise hosts.",
     techniques: [
       {
         id: "T1059.001",
@@ -143,8 +144,8 @@ const MITRE_TACTICS: MitreTactic[] = [
       },
       {
         id: "T1203",
-        name: "Exploitation Validation",
-        coverage: "Agneyastra runs controlled payload delivery tests against Metasploitable2 and Android 7 lab targets.",
+        name: "Scoped Validation Execution",
+        coverage: "Heuresis runs bounded detection and PoC validation probes inside isolated targets under immutable scope guards.",
       },
     ],
   },
@@ -155,7 +156,7 @@ const MITRE_TACTICS: MitreTactic[] = [
     toolName: "WinSecure",
     toolSlug: "winsecure",
     summary:
-      "Identifies weak elevation paths using attack-graph modeling and local OS configuration checks.",
+      "Identifies weak elevation paths using Bayesian attack-graph modeling and local OS configuration checks.",
     techniques: [
       {
         id: "T1548",
@@ -173,10 +174,10 @@ const MITRE_TACTICS: MitreTactic[] = [
     id: "evasion",
     tacticId: "TA0005",
     name: "Defense Evasion",
-    toolName: "MalwareScope",
+    toolName: "MalwareScope & Heuresis",
     toolSlug: "malwarescope",
     summary:
-      "Analyzes suspicious binaries statically to detect packing, encryption, and evasion APIs without executing malware.",
+      "Analyzes suspicious binaries statically for packing and validates findings against negative controls to eliminate false positives.",
     techniques: [
       {
         id: "T1027",
@@ -185,8 +186,8 @@ const MITRE_TACTICS: MitreTactic[] = [
       },
       {
         id: "T1070",
-        name: "Log & Artifact Tampering",
-        coverage: "Agneyastra simulates artifact cleanup while Log Analyser helps spot anomalous event gaps.",
+        name: "Verification Audit Trail",
+        coverage: "Heuresis logs every tool decision and PoC artifact while Log Analyser spots anomalous event gaps.",
       },
     ],
   },
@@ -453,20 +454,33 @@ export function SecurityWorkbench() {
             {projects.map((p) => (
               <div
                 key={p.slug}
-                className="p-5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between space-y-4 hover:border-[var(--accent-border)] transition-all"
+                className="rounded-xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden flex flex-col justify-between hover:border-[var(--accent-border)] transition-all group"
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="badge-neutral">{p.category}</span>
-                    <span className="text-[11px] font-medium text-[var(--ink-muted)]">{p.status}</span>
+                <div>
+                  {p.screenshots[0] && (
+                    <div className="relative aspect-video bg-[#050814] border-b border-white/10 overflow-hidden">
+                      <Image
+                        src={p.screenshots[0].url}
+                        alt={p.screenshots[0].caption}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  )}
+                  <div className="p-4 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="badge-neutral">{p.category}</span>
+                      <span className="text-[11px] font-medium text-[var(--ink-muted)]">{p.status}</span>
+                    </div>
+                    <h4 className="text-base font-bold text-[var(--ink)]">{p.title}</h4>
+                    <p className="text-xs text-[var(--ink-secondary)] leading-relaxed line-clamp-2">
+                      {p.generalSummary}
+                    </p>
                   </div>
-                  <h4 className="text-base font-bold text-[var(--ink)]">{p.title}</h4>
-                  <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
-                    {p.generalSummary}
-                  </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-[var(--border)] text-xs font-semibold">
+                <div className="flex items-center justify-between px-4 py-3 border-t border-[var(--border)] text-xs font-semibold">
                   <Link
                     href={`/projects/${p.slug}`}
                     className="text-[var(--accent)] hover:underline inline-flex items-center gap-1"
@@ -482,7 +496,7 @@ export function SecurityWorkbench() {
                       className="text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1"
                     >
                       <FolderGit2 className="w-3.5 h-3.5" />
-                      <span>{p.isPrivateRepo ? "GitHub Profile" : "GitHub Repo"}</span>
+                      <span>GitHub Repo</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   )}

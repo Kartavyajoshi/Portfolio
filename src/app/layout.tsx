@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     "ABB Cybersecurity",
     "NFSU Cyber Security",
     "WinSecure",
+    "Heuresis",
     "IntelCore OSINT",
-    "Agneyastra",
     "MalwareScope",
     "ISC2 CC"
   ],

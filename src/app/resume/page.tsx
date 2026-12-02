@@ -164,12 +164,12 @@ export default function ResumePage() {
 
           <div className="space-y-1 text-xs sm:text-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-              <span className="font-bold text-[var(--ink)] print:text-black">Agneyastra – Cross-Platform Exploitation Framework</span>
-              <span className="text-[var(--ink-muted)] print:text-neutral-700 font-medium">2025 – Present</span>
+              <span className="font-bold text-[var(--ink)] print:text-black">Heuresis – Authorized Security Assessment Workbench</span>
+              <span className="text-[var(--ink-muted)] print:text-neutral-700 font-medium">2026</span>
             </div>
             <ul className="list-disc pl-5 space-y-1 text-[var(--ink-secondary)] print:text-neutral-800">
-              <li>Built a framework that automates exploitation on Linux, Windows, and Android; tested end to end (payload delivery and execution) against Metasploitable2 and Android 7.</li>
-              <li>Wrote modular post-exploitation features: privilege escalation, persistence, lateral movement, credential harvesting, and anti-forensics.</li>
+              <li>Built a plugin-based penetration testing harness in TypeScript and Cordis enforcing strict `.heuresis/scope.json` boundaries and audit logging before every tool invocation (github.com/Kartavyajoshi/Heuresis-AI-pentest).</li>
+              <li>Separated candidate detection from deterministic evidence validation, integrating a recording HTTP proxy, exploration asset graph, and PDF/DOCX/SARIF report export.</li>
             </ul>
           </div>
 

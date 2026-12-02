@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { projects } from "@/data/projects";
@@ -41,33 +42,51 @@ export default function AboutPage() {
             Rather than relying solely on automated scanners without understanding their internals, I build custom tools so I know how checks, signatures, and exploits work at the system and protocol level:
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 text-xs">
             {projects.slice(0, 4).map((p) => (
               <div
                 key={p.slug}
-                className="p-4 rounded-xl bg-[var(--surface-subtle)]/50 border border-[var(--border)] flex flex-col justify-between space-y-2"
+                className="rounded-xl overflow-hidden bg-[var(--surface-subtle)]/50 border border-[var(--border)] flex flex-col justify-between group"
               >
-                <div className="space-y-1">
-                  <Link
-                    href={`/projects/${p.slug}`}
-                    className="text-sm font-bold text-[var(--ink)] hover:text-[var(--accent)] transition-colors block"
-                  >
-                    {p.title}
-                  </Link>
-                  <span className="text-[var(--ink-secondary)] block leading-relaxed">
-                    {p.generalSummary}
-                  </span>
+                <div>
+                  {p.screenshots[0] && (
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="block relative aspect-video overflow-hidden bg-[#050814] border-b border-white/10"
+                    >
+                      <Image
+                        src={p.screenshots[0].url}
+                        alt={p.screenshots[0].caption}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </Link>
+                  )}
+                  <div className="p-4 space-y-1.5">
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="text-sm font-bold text-[var(--ink)] hover:text-[var(--accent)] transition-colors block"
+                    >
+                      {p.title}
+                    </Link>
+                    <span className="text-[var(--ink-secondary)] block leading-relaxed">
+                      {p.generalSummary}
+                    </span>
+                  </div>
                 </div>
                 {p.githubUrl && (
-                  <a
-                    href={p.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[var(--accent)] font-semibold hover:underline inline-flex items-center gap-1 pt-1"
-                  >
-                    <span>{p.isPrivateRepo ? "GitHub Profile" : "GitHub Repo"}</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </a>
+                  <div className="px-4 pb-4">
+                    <a
+                      href={p.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[var(--accent)] font-semibold hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>GitHub Repo</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  </div>
                 )}
               </div>
             ))}

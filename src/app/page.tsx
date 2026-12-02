@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,6 +9,7 @@ import {
   FolderGit2,
   Mail,
   ShieldCheck,
+  Image as ImageIcon,
 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { projects } from "@/data/projects";
@@ -18,7 +20,6 @@ import { SecurityWorkbench } from "@/components/cyber/SecurityWorkbench";
 import { Reveal, AnimatedCounter } from "@/components/ui/MotionPrimitives";
 
 export default function HomePage() {
-  const indexTools = projects.filter((p) => p.slug !== "winsecure");
   const hallOfFame = achievements.find((a) => a.category === "Hall of Fame");
 
   return (
@@ -26,18 +27,18 @@ export default function HomePage() {
       {/* ── HERO SECTION ── */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-2">
         <Reveal className="lg:col-span-7 space-y-7">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--success-soft)] border border-[var(--success)]/20 text-xs font-semibold text-[var(--success)]">
-            <span className="w-2 h-2 rounded-full bg-[var(--success)] inline-block" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs font-semibold text-emerald-300">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
             <span>Cybersecurity Intern at ABB · OT &amp; IT Assessment</span>
           </div>
 
           <div className="space-y-4">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[var(--ink)] tracking-tight leading-[1.08]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
               Securing enterprise &amp; industrial systems from first principles.
             </h1>
 
-            <p className="text-[var(--ink-secondary)] text-base sm:text-lg max-w-2xl leading-relaxed">
-              I am <strong className="text-[var(--ink)] font-semibold">Kartavya Joshi</strong>, an M.Tech Cyber Security student at NFSU and Cybersecurity Intern at ABB. I specialize in penetration testing, OT/IT security assessment, malware analysis, and building open-source security tools.
+            <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+              I am <strong className="text-white font-semibold">Kartavya Joshi</strong>, an M.Tech Cyber Security student at NFSU and Cybersecurity Intern at ABB. I specialize in penetration testing, OT/IT security assessment, malware analysis, and building open-source security tools.
             </p>
           </div>
 
@@ -46,7 +47,7 @@ export default function HomePage() {
               href="/projects"
               className="btn-solid px-5 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2 group"
             >
-              <span>View Security Projects</span>
+              <span>View All Projects</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
 
@@ -54,7 +55,7 @@ export default function HomePage() {
               href="/resume"
               className="btn-secondary px-5 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
             >
-              <FileText className="w-4 h-4 text-[var(--accent)]" />
+              <FileText className="w-4 h-4 text-sky-400" />
               <span>Resume</span>
             </Link>
 
@@ -64,80 +65,79 @@ export default function HomePage() {
               rel="noreferrer"
               className="btn-secondary px-4 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
             >
-              <FolderGit2 className="w-4 h-4 text-[var(--accent)]" />
+              <FolderGit2 className="w-4 h-4 text-sky-400" />
               <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
             </a>
           </div>
 
-          {/* Key Verified Highlights */}
+          {/* Key Verified Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
             <div className="clean-card rounded-xl p-4">
-              <div className="text-xs text-[var(--ink-muted)] font-medium">M.Tech CPI (NFSU)</div>
-              <div className="text-xl font-bold text-[var(--ink)] mt-1">
+              <div className="text-xs text-slate-400 font-medium">M.Tech CPI (NFSU)</div>
+              <div className="text-xl font-bold text-white mt-1">
                 <AnimatedCounter target={8.95} decimals={2} suffix=" / 10" />
               </div>
             </div>
             <div className="clean-card rounded-xl p-4">
-              <div className="text-xs text-[var(--ink-muted)] font-medium">Public Security Tools</div>
-              <div className="text-xl font-bold text-[var(--accent)] mt-1">
-                <AnimatedCounter target={5} suffix=" Repos" />
+              <div className="text-xs text-slate-400 font-medium">Security Projects</div>
+              <div className="text-xl font-bold text-sky-400 mt-1">
+                <AnimatedCounter target={6} suffix=" Tools" />
               </div>
             </div>
             <div className="clean-card rounded-xl p-4">
-              <div className="text-xs text-[var(--ink-muted)] font-medium">Hall of Fame</div>
-              <div className="text-base font-bold text-[var(--gold)] mt-1">Odoo Security</div>
+              <div className="text-xs text-slate-400 font-medium">Hall of Fame</div>
+              <div className="text-base font-bold text-amber-400 mt-1">Odoo Security</div>
             </div>
             <div className="clean-card rounded-xl p-4">
-              <div className="text-xs text-[var(--ink-muted)] font-medium">TryHackMe Rank</div>
-              <div className="text-xl font-bold text-[var(--success)] mt-1">Top 1%</div>
+              <div className="text-xs text-slate-400 font-medium">TryHackMe Rank</div>
+              <div className="text-xl font-bold text-emerald-400 mt-1">Top 1%</div>
             </div>
           </div>
         </Reveal>
 
-        {/* Right: Clean Animated Orbital Profile Card */}
+        {/* Right: Cosmic Profile Card */}
         <Reveal delay={120} className="lg:col-span-5">
           <div className="clean-card rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
-            {/* Calm animated celestial orbit illustration */}
-            <div className="relative h-44 flex items-center justify-center rounded-xl bg-[var(--surface-subtle)]/70 border border-[var(--border)] overflow-hidden">
+            <div className="relative h-44 flex items-center justify-center rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
               <div className="relative w-36 h-36 flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full border border-[var(--accent)]/25 animate-orbit-slow">
-                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[var(--accent)]" />
+                <div className="absolute inset-0 rounded-full border border-sky-400/35 animate-orbit-slow">
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
                 </div>
-                <div className="absolute inset-4 rounded-full border border-[var(--border-strong)] animate-orbit-reverse">
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[var(--gold)]" />
+                <div className="absolute inset-4 rounded-full border border-white/20 animate-orbit-reverse">
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]" />
                 </div>
-                <div className="w-14 h-14 rounded-full bg-[var(--surface)] border border-[var(--border-strong)] shadow-sm flex items-center justify-center animate-float-gentle">
-                  <ShieldCheck className="w-6 h-6 text-[var(--accent)]" />
+                <div className="w-14 h-14 rounded-full bg-[#0d1322] border border-white/20 shadow-lg flex items-center justify-center animate-float-gentle">
+                  <ShieldCheck className="w-6 h-6 text-sky-400" />
                 </div>
               </div>
-              <div className="absolute bottom-3 right-3 text-[11px] font-medium text-[var(--ink-muted)]">
+              <div className="absolute bottom-3 right-3 text-[11px] font-medium text-slate-400">
                 OT · IT · Malware · OSINT
               </div>
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
-                <span className="text-[var(--ink-muted)]">Current Role</span>
-                <span className="font-semibold text-[var(--ink)] text-right">
+              <div className="flex items-center justify-between py-2 border-b border-white/10">
+                <span className="text-slate-400">Current Role</span>
+                <span className="font-semibold text-white text-right">
                   Cybersecurity Intern, ABB
                 </span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
-                <span className="text-[var(--ink-muted)]">Focus Areas</span>
-                <span className="font-semibold text-[var(--ink)] text-right">
+              <div className="flex items-center justify-between py-2 border-b border-white/10">
+                <span className="text-slate-400">Focus Areas</span>
+                <span className="font-semibold text-white text-right">
                   OT/IT VAPT &amp; Threat Modeling
                 </span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
-                <span className="text-[var(--ink-muted)]">Publication</span>
-                <span className="font-semibold text-[var(--ink)] text-right">
+              <div className="flex items-center justify-between py-2 border-b border-white/10">
+                <span className="text-slate-400">Publication</span>
+                <span className="font-semibold text-white text-right">
                   IEEE DRAS 2026 (Accepted)
                 </span>
               </div>
               <div className="flex items-center justify-between py-2">
-                <span className="text-[var(--ink-muted)]">Certifications</span>
-                <span className="font-semibold text-[var(--ink)] text-right">
+                <span className="text-slate-400">Certifications</span>
+                <span className="font-semibold text-white text-right">
                   ISC2 CC · Google Cybersec
                 </span>
               </div>
@@ -149,16 +149,16 @@ export default function HomePage() {
       {/* ── ODOO HALL OF FAME RECOGNITION ── */}
       {hallOfFame && (
         <Reveal>
-          <section className="clean-card rounded-2xl p-6 sm:p-8 border-[var(--gold-border)] bg-[var(--gold-soft)]/50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <section className="clean-card rounded-2xl p-6 sm:p-8 border-amber-400/30 bg-amber-500/[0.06] flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--gold)]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-400">
                 <Award className="w-4 h-4" />
                 <span>Responsible Vulnerability Disclosure</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[var(--ink)]">
+              <h2 className="text-xl sm:text-2xl font-bold text-white">
                 {hallOfFame.title} — {hallOfFame.organization}
               </h2>
-              <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+              <p className="text-sm text-slate-300 leading-relaxed">
                 {hallOfFame.description}
               </p>
             </div>
@@ -173,118 +173,141 @@ export default function HomePage() {
         </Reveal>
       )}
 
-      {/* ── FLAGSHIP PROJECT: WINSECURE ── */}
+      {/* ── CONSISTENT 6-PROJECT VISUAL GALLERY ── */}
       <Reveal>
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <span className="text-xs font-semibold text-[var(--accent)]">
-                Featured Security Platform
+              <span className="text-xs font-semibold text-sky-400">
+                Verified Portfolio &amp; GitHub Repositories
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mt-1">
-                WinSecure — Windows Auditing &amp; Hardening
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
+                All Security Projects
               </h2>
-            </div>
-            <Link
-              href="/projects/winsecure"
-              className="text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
-            >
-              <span>Read Full Case Study</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <FlagshipWinSecureShowcase />
-        </section>
-      </Reveal>
-
-      {/* ── ALL SECURITY PROJECTS GRID (PLAIN SUMMARY + GITHUB LINKS) ── */}
-      <Reveal>
-        <section className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span className="text-xs font-semibold text-[var(--accent)]">
-                Open-Source Repositories &amp; Lab Tooling
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mt-1">
-                Additional Security Projects
-              </h2>
-              <p className="text-sm text-[var(--ink-secondary)] mt-1 max-w-2xl">
-                Each project includes a clear plain-language overview, architecture breakdown, and direct GitHub link.
+              <p className="text-sm text-slate-300 mt-1 max-w-2xl">
+                Every project includes a plain-English explanation, consistent UI/visual preview, technical specs, and direct GitHub link.
               </p>
             </div>
             <Link
               href="/projects"
-              className="text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+              className="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
             >
-              <span>Browse All {projects.length} Projects</span>
+              <span>Filter All {projects.length} Projects</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {indexTools.map((p, idx) => (
-              <Reveal key={p.slug} delay={idx * 70}>
-                <article className="clean-card clean-card-lift rounded-2xl p-6 h-full flex flex-col justify-between space-y-5 group">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="badge-accent">{p.category}</span>
-                      <span className="text-xs font-medium text-[var(--ink-muted)]">
-                        {p.status}
-                      </span>
-                    </div>
-
+            {projects.map((p, idx) => {
+              const cover = p.screenshots[0];
+              return (
+                <Reveal key={p.slug} delay={idx * 60}>
+                  <article className="clean-card clean-card-lift rounded-2xl overflow-hidden h-full flex flex-col justify-between group">
                     <div>
-                      <Link href={`/projects/${p.slug}`}>
-                        <h3 className="text-lg font-bold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1.5">
-                          <span>{p.title}</span>
-                          <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-                        </h3>
-                      </Link>
-                      {/* General plain-English description */}
-                      <p className="text-sm font-medium text-[var(--ink)] mt-2 leading-relaxed">
-                        {p.generalSummary}
-                      </p>
-                      <p className="text-xs text-[var(--ink-secondary)] mt-2 leading-relaxed line-clamp-3">
-                        {p.description}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {p.technologies.core.map((tech) => (
-                        <span key={tech} className="badge-neutral text-[11px]">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-4 border-t border-[var(--border)] text-xs font-semibold">
-                    <Link
-                      href={`/projects/${p.slug}`}
-                      className="text-[var(--accent)] hover:underline inline-flex items-center gap-1"
-                    >
-                      <span>Project Details</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-
-                    {p.githubUrl && (
-                      <a
-                        href={p.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1.5"
+                      {/* Consistent 16:9 Visual Header on Every Card */}
+                      <Link
+                        href={`/projects/${p.slug}`}
+                        className="block relative aspect-video overflow-hidden bg-[#050814] border-b border-white/10"
                       >
-                        <FolderGit2 className="w-3.5 h-3.5 text-[var(--accent)]" />
-                        <span>{p.isPrivateRepo ? "GitHub Profile" : "GitHub Repo"}</span>
-                        <ArrowUpRight className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                        {cover && (
+                          <Image
+                            src={cover.url}
+                            alt={cover.caption}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#030612]/80 via-transparent to-transparent" />
+                        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                          <span className="badge-accent text-[11px]">{p.category}</span>
+                          {p.screenshots.length > 1 && (
+                            <span className="px-2 py-0.5 rounded-full bg-black/60 border border-white/15 text-[10px] font-medium text-slate-200 inline-flex items-center gap-1">
+                              <ImageIcon className="w-3 h-3 text-sky-400" />
+                              <span>{p.screenshots.length}</span>
+                            </span>
+                          )}
+                        </div>
+                      </Link>
+
+                      {/* Card Body */}
+                      <div className="p-6 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <Link href={`/projects/${p.slug}`}>
+                            <h3 className="text-lg font-bold text-white group-hover:text-sky-300 transition-colors inline-flex items-center gap-1.5">
+                              <span>{p.title}</span>
+                              <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                            </h3>
+                          </Link>
+                          <span className="text-[11px] font-medium text-slate-400 shrink-0">
+                            {p.status}
+                          </span>
+                        </div>
+
+                        <p className="text-sm font-medium text-slate-100 leading-relaxed line-clamp-3">
+                          {p.generalSummary}
+                        </p>
+
+                        <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                          {p.description}
+                        </p>
+
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {p.technologies.core.slice(0, 3).map((tech) => (
+                            <span key={tech} className="badge-neutral text-[11px]">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Consistent Action Bar */}
+                    <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold bg-white/[0.02]">
+                      <Link
+                        href={`/projects/${p.slug}`}
+                        className="text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
+                      >
+                        <span>Project Details</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+
+                      {p.githubUrl && (
+                        <a
+                          href={p.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-slate-300 hover:text-white inline-flex items-center gap-1.5"
+                        >
+                          <FolderGit2 className="w-3.5 h-3.5 text-sky-400" />
+                          <span>GitHub Repo</span>
+                          <ArrowUpRight className="w-3 h-3 text-slate-400" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
+        </section>
+      </Reveal>
+
+      {/* ── INTERACTIVE MULTI-CAPTURE SHOWCASE (WINSECURE & HEURESIS) ── */}
+      <Reveal>
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-semibold text-sky-400">
+                Live Interface Captures
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
+                WinSecure &amp; Heuresis — UI Walkthrough
+              </h2>
+            </div>
+          </div>
+
+          <FlagshipWinSecureShowcase />
         </section>
       </Reveal>
 
@@ -293,16 +316,16 @@ export default function HomePage() {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <span className="text-xs font-semibold text-[var(--accent)]">
+              <span className="text-xs font-semibold text-sky-400">
                 Interactive Methodology Explorer
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mt-1">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
                 Industrial OT Assessment &amp; ATT&amp;CK Mapping
               </h2>
             </div>
             <Link
               href="/skills"
-              className="text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+              className="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
             >
               <span>Full Skills Matrix</span>
               <ArrowRight className="w-4 h-4" />
@@ -318,16 +341,16 @@ export default function HomePage() {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <span className="text-xs font-semibold text-[var(--accent)]">
+              <span className="text-xs font-semibold text-sky-400">
                 Work &amp; Research Experience
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mt-1">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
                 Professional Trajectory
               </h2>
             </div>
             <Link
               href="/experience"
-              className="text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+              className="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
             >
               <span>Full Timeline &amp; Education</span>
               <ArrowRight className="w-4 h-4" />
@@ -340,23 +363,23 @@ export default function HomePage() {
                 <div className="clean-card clean-card-lift rounded-2xl p-6 h-full flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-[var(--ink-muted)]">
+                      <span className="text-xs font-medium text-slate-400">
                         {exp.period}
                       </span>
                       {exp.current && (
-                        <span className="px-2 py-0.5 rounded-full bg-[var(--success-soft)] text-[var(--success)] text-[11px] font-semibold">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold">
                           Current
                         </span>
                       )}
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-[var(--ink)]">{exp.company}</h3>
-                      <p className="text-xs font-semibold text-[var(--accent)] mt-0.5">
+                      <h3 className="text-lg font-bold text-white">{exp.company}</h3>
+                      <p className="text-xs font-semibold text-sky-400 mt-0.5">
                         {exp.role}
                       </p>
-                      <p className="text-xs text-[var(--ink-muted)] mt-0.5">{exp.location}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{exp.location}</p>
                     </div>
-                    <ul className="space-y-2 text-xs sm:text-sm text-[var(--ink-secondary)]">
+                    <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
                       {exp.highlights.slice(0, 2).map((h, i) => (
                         <li key={i} className="leading-relaxed">
                           • {h}
@@ -365,7 +388,7 @@ export default function HomePage() {
                     </ul>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
                     {exp.skillsUsed.slice(0, 4).map((s) => (
                       <span key={s} className="badge-neutral text-[11px]">
                         {s}
@@ -383,10 +406,10 @@ export default function HomePage() {
       <Reveal>
         <section className="clean-card rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
               Open to Offensive Security, OT/IT VAPT &amp; Engineering Roles
             </h2>
-            <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
               Reach out directly via email for security assessments, research collaboration, or technical roles.
             </p>
           </div>

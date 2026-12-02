@@ -36,6 +36,12 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <a href="https://github.com/Kartavyajoshi/Heuresis-AI-pentest" target="_blank" rel="noreferrer" className="hover:text-[var(--accent)] inline-flex items-center gap-1 transition-colors">
+                <span>Heuresis</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            </li>
+            <li>
               <a href="https://github.com/Kartavyajoshi/IntelCore-OSINT" target="_blank" rel="noreferrer" className="hover:text-[var(--accent)] inline-flex items-center gap-1 transition-colors">
                 <span>IntelCore OSINT</span>
                 <ArrowUpRight className="w-3 h-3" />
