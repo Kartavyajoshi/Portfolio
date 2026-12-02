@@ -44,9 +44,9 @@ export function SpaceBackground() {
     let scrollCurrent = scrollTarget;
     const stars: DeepStar[] = [];
     let meteor: ShootingStar | null = null;
-    let nextMeteorAt = performance.now() + 3600;
+    let nextMeteorAt = performance.now() + 3400;
 
-    // Offscreen pre-rendered volumetric Milky Way / Spiral Galaxy backdrop
+    // Offscreen cached Andromeda-style Spiral Galaxy + Cosmic Nebula canvas
     const nebulaCanvas = document.createElement("canvas");
     const nctx = nebulaCanvas.getContext("2d");
 
@@ -54,7 +54,7 @@ export function SpaceBackground() {
       "248, 250, 252",
       "226, 232, 240",
       "186, 230, 253",
-      "199, 210, 254",
+      "216, 180, 254",
       "253, 230, 138",
     ];
 
@@ -64,104 +64,129 @@ export function SpaceBackground() {
       nebulaCanvas.height = Math.max(1, Math.floor(height));
       nctx.clearRect(0, 0, width, height);
 
-      // Deep space gradient base
-      const base = nctx.createLinearGradient(0, 0, 0, height);
-      base.addColorStop(0, "#020510");
-      base.addColorStop(0.55, "#040817");
-      base.addColorStop(1, "#02040c");
+      // Deep cosmic void base
+      const base = nctx.createLinearGradient(0, 0, width, height);
+      base.addColorStop(0, "#020309");
+      base.addColorStop(0.55, "#030612");
+      base.addColorStop(1, "#020308");
       nctx.fillStyle = base;
       nctx.fillRect(0, 0, width, height);
 
-      // Volumetric tilted Milky Way cosmic band running diagonally
-      nctx.save();
-      nctx.translate(width * 0.56, height * 0.34);
-      nctx.rotate(-0.42);
+      // Anchor Spiral Galaxy asymmetrically to the right/upper quadrant so left typography reads effortlessly
+      const gx = width * 0.72;
+      const gy = height * 0.36;
+      const maxDim = Math.max(width, height);
 
-      // Outer sapphire/indigo galactic halo
       nctx.save();
-      nctx.scale(1.9, 0.58);
-      const halo = nctx.createRadialGradient(0, 0, 20, 0, 0, Math.max(width, height) * 0.45);
-      halo.addColorStop(0, "rgba(56, 189, 248, 0.16)");
-      halo.addColorStop(0.35, "rgba(79, 70, 229, 0.11)");
-      halo.addColorStop(0.7, "rgba(30, 58, 138, 0.06)");
-      halo.addColorStop(1, "rgba(2, 5, 16, 0)");
-      nctx.fillStyle = halo;
+      nctx.translate(gx, gy);
+      nctx.rotate(-0.46);
+      nctx.scale(1.45, 0.62); // Inclined elliptical galactic plane
+
+      // Broad ambient violet-indigo outer disc
+      const outerHalo = nctx.createRadialGradient(0, 0, 10, 0, 0, maxDim * 0.56);
+      outerHalo.addColorStop(0, "rgba(139, 92, 246, 0.22)");
+      outerHalo.addColorStop(0.28, "rgba(56, 189, 248, 0.16)");
+      outerHalo.addColorStop(0.6, "rgba(30, 58, 138, 0.08)");
+      outerHalo.addColorStop(1, "rgba(2, 3, 9, 0)");
+      nctx.fillStyle = outerHalo;
       nctx.beginPath();
-      nctx.arc(0, 0, Math.max(width, height) * 0.45, 0, Math.PI * 2);
+      nctx.arc(0, 0, maxDim * 0.56, 0, Math.PI * 2);
       nctx.fill();
-      nctx.restore();
 
-      // Warm golden galactic bulge
-      nctx.save();
-      nctx.scale(1.4, 0.45);
-      const core = nctx.createRadialGradient(0, 0, 0, 0, 0, Math.max(width, height) * 0.24);
-      core.addColorStop(0, "rgba(254, 243, 199, 0.22)");
-      core.addColorStop(0.3, "rgba(251, 191, 36, 0.13)");
-      core.addColorStop(0.65, "rgba(217, 119, 6, 0.05)");
-      core.addColorStop(1, "rgba(2, 5, 16, 0)");
-      nctx.fillStyle = core;
-      nctx.beginPath();
-      nctx.arc(0, 0, Math.max(width, height) * 0.24, 0, Math.PI * 2);
-      nctx.fill();
-      nctx.restore();
+      // Two sweeping logarithmic spiral arms made of soft overlapping radial nebula wisps
+      for (let arm = 0; arm < 2; arm++) {
+        const armOffset = arm * Math.PI;
+        for (let step = 0; step < 34; step++) {
+          const t = step / 34;
+          const r = 18 + t * maxDim * 0.44;
+          const theta = armOffset + t * Math.PI * 1.95;
+          const cx = Math.cos(theta) * r;
+          const cy = Math.sin(theta) * r;
+          const puffR = 38 + t * 95;
 
-      // Soft cosmic cloud puffs along galactic arm (smooth Gaussian-like radial clouds, not hard specks)
-      for (let i = 0; i < 42; i++) {
-        const t = (i / 42) * 2 - 1; // -1 .. 1 along band
-        const cx = t * width * 0.52 + (Math.sin(i * 3.7) * 65);
-        const cy = Math.sin(t * 2.2) * 42 + Math.cos(i * 5.1) * 48;
-        const r = 70 + (i % 5) * 32;
-        const cloud = nctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        const isWarm = Math.abs(t) < 0.28;
-        cloud.addColorStop(
-          0,
-          isWarm ? "rgba(251, 191, 36, 0.045)" : i % 2 === 0 ? "rgba(56, 189, 248, 0.05)" : "rgba(129, 140, 248, 0.045)"
-        );
-        cloud.addColorStop(1, "rgba(2, 5, 16, 0)");
-        nctx.fillStyle = cloud;
-        nctx.beginPath();
-        nctx.arc(cx, cy, r, 0, Math.PI * 2);
-        nctx.fill();
+          const grad = nctx.createRadialGradient(cx, cy, 0, cx, cy, puffR);
+          const alpha = (1 - t * 0.68) * 0.11;
+          if (t < 0.25) {
+            grad.addColorStop(0, `rgba(253, 224, 71, ${(alpha * 1.1).toFixed(3)})`);
+          } else if (step % 2 === 0) {
+            grad.addColorStop(0, `rgba(56, 189, 248, ${alpha.toFixed(3)})`);
+          } else {
+            grad.addColorStop(0, `rgba(167, 139, 250, ${alpha.toFixed(3)})`);
+          }
+          grad.addColorStop(1, "rgba(2, 3, 9, 0)");
+          nctx.fillStyle = grad;
+          nctx.beginPath();
+          nctx.arc(cx, cy, puffR, 0, Math.PI * 2);
+          nctx.fill();
+        }
       }
 
-      // Fine dusty star clusters concentrated along the spiral band
-      for (let i = 0; i < 480; i++) {
-        const spreadX = (Math.random() + Math.random() - 1) * width * 0.65;
-        const spreadY = (Math.random() + Math.random() - 1) * height * 0.22;
-        const distNorm = Math.min(1, Math.hypot(spreadX / (width * 0.5), spreadY / (height * 0.25)));
-        const a = (1 - distNorm * 0.7) * (0.08 + Math.random() * 0.28);
-        const radius = Math.random() < 0.15 ? 1.15 : 0.6;
-        const col = distNorm < 0.3 ? "253, 230, 138" : Math.random() > 0.45 ? "186, 230, 253" : "248, 250, 252";
+      // Luminous golden galactic bulge core
+      const bulge = nctx.createRadialGradient(0, 0, 0, 0, 0, maxDim * 0.19);
+      bulge.addColorStop(0, "rgba(254, 249, 195, 0.34)");
+      bulge.addColorStop(0.24, "rgba(251, 191, 36, 0.20)");
+      bulge.addColorStop(0.55, "rgba(192, 132, 252, 0.08)");
+      bulge.addColorStop(1, "rgba(2, 3, 9, 0)");
+      nctx.fillStyle = bulge;
+      nctx.beginPath();
+      nctx.arc(0, 0, maxDim * 0.19, 0, Math.PI * 2);
+      nctx.fill();
+
+      // Fine spiral stardust knots along the spiral arms
+      for (let i = 0; i < 620; i++) {
+        const arm = i % 2;
+        const t = Math.pow(Math.random(), 0.78);
+        const r = 10 + t * maxDim * 0.48;
+        const jitterTheta = (Math.random() - 0.5) * (0.55 + t * 0.45);
+        const theta = arm * Math.PI + t * Math.PI * 2.0 + jitterTheta;
+        const sx = Math.cos(theta) * r;
+        const sy = Math.sin(theta) * r;
+        const a = (1 - t * 0.72) * (0.12 + Math.random() * 0.45);
+        const radius = Math.random() < 0.14 ? 1.25 : 0.65;
+        const col =
+          t < 0.22
+            ? "254, 240, 138"
+            : Math.random() > 0.45
+              ? "186, 230, 253"
+              : "221, 214, 254";
         nctx.fillStyle = `rgba(${col}, ${a.toFixed(3)})`;
         nctx.beginPath();
-        nctx.arc(spreadX, spreadY, radius, 0, Math.PI * 2);
+        nctx.arc(sx, sy, radius, 0, Math.PI * 2);
         nctx.fill();
       }
 
       nctx.restore();
 
-      // Secondary deep indigo nebula pocket bottom-left
-      const cornerGlow = nctx.createRadialGradient(width * 0.14, height * 0.85, 0, width * 0.14, height * 0.85, Math.max(width, height) * 0.4);
-      cornerGlow.addColorStop(0, "rgba(37, 99, 235, 0.09)");
-      cornerGlow.addColorStop(1, "rgba(2, 5, 16, 0)");
-      nctx.fillStyle = cornerGlow;
+      // Counterbalancing distant deep indigo pocket bottom-left
+      const swGlow = nctx.createRadialGradient(
+        width * 0.12,
+        height * 0.88,
+        0,
+        width * 0.12,
+        height * 0.88,
+        maxDim * 0.42
+      );
+      swGlow.addColorStop(0, "rgba(56, 189, 248, 0.08)");
+      swGlow.addColorStop(0.5, "rgba(99, 102, 241, 0.04)");
+      swGlow.addColorStop(1, "rgba(2, 3, 9, 0)");
+      nctx.fillStyle = swGlow;
       nctx.fillRect(0, 0, width, height);
     };
 
     const buildStars = () => {
       stars.length = 0;
-      const count = Math.min(220, Math.max(100, Math.floor((width * height) / 8500)));
+      const count = Math.min(240, Math.max(110, Math.floor((width * height) / 7600)));
       for (let i = 0; i < count; i++) {
         const z = 0.25 + Math.random() * 0.75;
-        const isBrightAnchor = i < 12;
+        const isBrightAnchor = i < 14;
         stars.push({
           x: Math.random() * width,
           y: Math.random() * height,
           z,
-          size: isBrightAnchor ? 1.75 : z > 0.75 ? 1.15 : 0.7,
-          alpha: isBrightAnchor ? 0.85 : 0.25 + z * 0.5,
+          size: isBrightAnchor ? 1.8 : z > 0.75 ? 1.2 : 0.7,
+          alpha: isBrightAnchor ? 0.9 : 0.28 + z * 0.55,
           phase: Math.random() * Math.PI * 2,
-          twinkleSpeed: 0.0007 + Math.random() * 0.0014,
+          twinkleSpeed: 0.0008 + Math.random() * 0.0014,
           color: starPalette[Math.floor(Math.random() * starPalette.length)],
           hasFlare: isBrightAnchor,
         });
@@ -185,8 +210,8 @@ export function SpaceBackground() {
 
     const onMouseMove = (e: MouseEvent) => {
       if (prefersReduced) return;
-      mouse.tx = (e.clientX / width - 0.5) * 20;
-      mouse.ty = (e.clientY / height - 0.5) * 14;
+      mouse.tx = (e.clientX / width - 0.5) * 22;
+      mouse.ty = (e.clientY / height - 0.5) * 15;
     };
 
     const onScroll = () => {
@@ -208,23 +233,25 @@ export function SpaceBackground() {
         scrollCurrent += (scrollTarget - scrollCurrent) * 0.06;
       }
 
-      // Draw cached volumetric Galaxy backdrop with subtle depth shift
+      // Draw cached spiral galaxy backdrop with subtle parallax shift
       ctx.drawImage(
         nebulaCanvas,
-        -mouse.cx * 0.25,
-        -mouse.cy * 0.25 - (scrollCurrent * 0.012),
-        width + 10,
+        -mouse.cx * 0.24,
+        -mouse.cy * 0.24 - scrollCurrent * 0.012,
+        width + 12,
         height + 60
       );
 
-      // Foreground twinkling stars + crisp astronomical 4-point flares + scroll parallax
+      // Foreground twinkling stars + gentle slow cosmic drift + 4-point flares
+      const drift = prefersReduced ? 0 : now * 0.0035;
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
-        const sx = ((s.x - mouse.cx * s.z) % width + width) % width;
-        const sy = ((s.y - mouse.cy * s.z - scrollCurrent * s.z * 0.065) % height + height) % height;
+        const sx = ((s.x - mouse.cx * s.z - drift * s.z) % width + width) % width;
+        const sy =
+          ((s.y - mouse.cy * s.z - scrollCurrent * s.z * 0.065) % height + height) % height;
         const twinkle = prefersReduced
           ? 1
-          : 0.68 + 0.32 * Math.sin(now * s.twinkleSpeed + s.phase);
+          : 0.65 + 0.35 * Math.sin(now * s.twinkleSpeed + s.phase);
         const alpha = s.alpha * twinkle;
 
         ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
@@ -233,7 +260,7 @@ export function SpaceBackground() {
         ctx.fill();
 
         if (s.hasFlare) {
-          const flareLen = 7 + twinkle * 3;
+          const flareLen = 7.5 + twinkle * 3.5;
           ctx.strokeStyle = `rgba(${s.color}, ${(alpha * 0.45).toFixed(3)})`;
           ctx.lineWidth = 0.75;
           ctx.beginPath();
@@ -245,19 +272,19 @@ export function SpaceBackground() {
         }
       }
 
-      // Subtle occasional shooting star
+      // Subtle shooting star
       if (!prefersReduced) {
         if (!meteor && now > nextMeteorAt) {
           meteor = {
-            x: width * (0.15 + Math.random() * 0.55),
+            x: width * (0.18 + Math.random() * 0.55),
             y: height * (0.06 + Math.random() * 0.22),
-            vx: 10 + Math.random() * 4,
-            vy: 4.2 + Math.random() * 2,
-            length: 100 + Math.random() * 45,
+            vx: 11 + Math.random() * 4,
+            vy: 4.5 + Math.random() * 2,
+            length: 110 + Math.random() * 45,
             life: 0,
-            maxLife: 42,
+            maxLife: 40,
           };
-          nextMeteorAt = now + 6000 + Math.random() * 5000;
+          nextMeteorAt = now + 5500 + Math.random() * 5000;
         }
 
         if (meteor) {
@@ -272,8 +299,8 @@ export function SpaceBackground() {
           const ty = meteor.y - (meteor.vy / mag) * meteor.length;
 
           const grad = ctx.createLinearGradient(meteor.x, meteor.y, tx, ty);
-          grad.addColorStop(0, `rgba(248, 250, 252, ${(0.85 * fade).toFixed(3)})`);
-          grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(0.9 * fade).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(186, 230, 253, 0)");
 
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.5;
