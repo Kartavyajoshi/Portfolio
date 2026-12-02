@@ -108,11 +108,11 @@ export function SpaceBackground() {
         galaxyParticles.push({
           angle,
           radius,
-          armOffset: (Math.random() - 0.5) * 28 * t,
+          armOffset: (Math.random() - 0.5) * 32 * t,
           spreadY: (Math.random() - 0.5) * 18,
-          size: t < 0.2 ? 1.8 : 0.8 + Math.random() * 1.4,
+          size: t < 0.2 ? 1.4 : 0.7 + Math.random() * 1.1,
           color,
-          alpha: (1 - t * 0.72) * (0.28 + Math.random() * 0.45),
+          alpha: (1 - t * 0.75) * (0.16 + Math.random() * 0.28),
         });
       }
     };
@@ -151,14 +151,14 @@ export function SpaceBackground() {
         mouse.cy += (mouse.ty - mouse.cy) * 0.035;
       }
 
-      const gx = width * 0.62 - mouse.cx * 0.6;
-      const gy = height * 0.42 - mouse.cy * 0.6;
+      const gx = width * 0.74 - mouse.cx * 0.5;
+      const gy = height * 0.28 - mouse.cy * 0.5;
 
       // Soft galactic nebula cloud behind spiral arms
       const outerNebula = ctx.createRadialGradient(gx, gy, 10, gx, gy, Math.max(width, height) * 0.55);
-      outerNebula.addColorStop(0, "rgba(251, 191, 36, 0.11)");
-      outerNebula.addColorStop(0.22, "rgba(56, 189, 248, 0.09)");
-      outerNebula.addColorStop(0.55, "rgba(79, 70, 229, 0.06)");
+      outerNebula.addColorStop(0, "rgba(251, 191, 36, 0.08)");
+      outerNebula.addColorStop(0.24, "rgba(56, 189, 248, 0.07)");
+      outerNebula.addColorStop(0.55, "rgba(79, 70, 229, 0.05)");
       outerNebula.addColorStop(1, "rgba(3, 6, 18, 0)");
       ctx.fillStyle = outerNebula;
       ctx.fillRect(0, 0, width, height);
@@ -200,10 +200,10 @@ export function SpaceBackground() {
         ctx.fill();
       }
 
-      // Bright galactic core bloom
+      // Subtle galactic core bloom
       const core = ctx.createRadialGradient(gx, gy, 0, gx, gy, 95);
-      core.addColorStop(0, "rgba(255, 247, 224, 0.35)");
-      core.addColorStop(0.35, "rgba(251, 191, 36, 0.14)");
+      core.addColorStop(0, "rgba(255, 247, 224, 0.2)");
+      core.addColorStop(0.35, "rgba(251, 191, 36, 0.08)");
       core.addColorStop(1, "rgba(3, 6, 18, 0)");
       ctx.fillStyle = core;
       ctx.beginPath();

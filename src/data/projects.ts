@@ -72,6 +72,24 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
+        url: "/assets/projects/winsecure/03_platform_landing.png",
+        caption: "WinSecure — Bayesian Attack Graph & Live Telemetry",
+        description: "Attack path synthesis and live 36-subsystem local collector telemetry on Windows 11 Enterprise.",
+        category: "Telemetry"
+      },
+      {
+        url: "/assets/projects/winsecure/04_modules_catalog.png",
+        caption: "36 Security Domain Modules Catalog",
+        description: "Catalog of audited subsystems including credential safety, virtualization security, network protocol exposures, and audit policies.",
+        category: "Audit Modules"
+      },
+      {
+        url: "/assets/projects/winsecure/05_desktop_gui_cockpit.png",
+        caption: "Native Desktop GUI Cockpit",
+        description: "Operational desktop application allowing security engineers to launch audits, inspect telemetry, and export reports.",
+        category: "GUI"
+      },
+      {
         url: "/assets/projects/winsecure/01_assessment_dashboard.png",
         caption: "WinSecure Executive Assessment Dashboard",
         description: "Overall security posture score, domain breakdown, risk severity distribution, and critical misconfiguration alerts.",
@@ -82,24 +100,6 @@ export const projects: Project[] = [
         caption: "Findings Matrix & PowerShell Remediation",
         description: "Detailed finding inspection with CIS/NIST mapping, risk rationale, and one-click copyable PowerShell remediation commands.",
         category: "Remediation"
-      },
-      {
-        url: "/assets/projects/winsecure/05_desktop_gui_cockpit.png",
-        caption: "Native Desktop GUI Cockpit",
-        description: "Operational desktop application allowing security engineers to launch audits, inspect telemetry, and export reports.",
-        category: "GUI"
-      },
-      {
-        url: "/assets/projects/winsecure/04_modules_catalog.png",
-        caption: "36 Security Domain Modules Catalog",
-        description: "Catalog of audited subsystems including credential safety, virtualization security, network protocol exposures, and audit policies.",
-        category: "Audit Modules"
-      },
-      {
-        url: "/assets/projects/winsecure/03_platform_landing.png",
-        caption: "Documentation & Threat Matrix Portal",
-        description: "Public documentation portal and interactive threat matrix hosted on GitHub Pages.",
-        category: "Documentation"
       }
     ]
   },

@@ -172,17 +172,13 @@ export default function HomePage() {
                               <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                             </h3>
                           </Link>
-                          <p className="text-sm text-slate-200 mt-1.5 leading-relaxed">
+                          <p className="text-sm text-slate-200 mt-1.5 leading-relaxed line-clamp-3">
                             {p.generalSummary}
                           </p>
                         </div>
 
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {p.technologies.core.slice(0, 3).map((tech) => (
-                            <span key={tech} className="badge-neutral text-[11px]">
-                              {tech}
-                            </span>
-                          ))}
+                        <div className="pt-1 font-mono text-[11px] text-slate-400">
+                          {p.technologies.core.slice(0, 3).join(" · ")}
                         </div>
                       </div>
                     </div>

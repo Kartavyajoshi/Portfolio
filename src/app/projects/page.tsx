@@ -138,19 +138,15 @@ export default function ProjectsPage() {
                       </span>
                     </div>
 
-                    <p className="text-sm font-medium text-slate-100 leading-relaxed">
+                    <p className="text-sm font-medium text-slate-100 leading-relaxed line-clamp-3">
                       {p.generalSummary}
                     </p>
                     <p className="text-xs text-slate-400 leading-relaxed line-clamp-3">
                       {p.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {p.technologies.core.slice(0, 3).map((tech) => (
-                        <span key={tech} className="badge-neutral text-[11px]">
-                          {tech}
-                        </span>
-                      ))}
+                    <div className="pt-1 font-mono text-[11px] text-slate-400">
+                      {p.technologies.core.slice(0, 3).join(" · ")}
                     </div>
                   </div>
                 </div>
