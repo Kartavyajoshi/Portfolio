@@ -12,244 +12,280 @@ import {
   Terminal,
 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
-import { projects } from "@/data/projects";
 import { experiences, education } from "@/data/experience";
 import { achievements } from "@/data/achievements";
 import { HeroScreenshotCarousel } from "@/components/project/HeroScreenshotCarousel";
-import { InteractiveProjectCard } from "@/components/project/InteractiveProjectCard";
+import { ProjectsBentoShowcase } from "@/components/project/ProjectsBentoShowcase";
 import { SecurityWorkbench } from "@/components/cyber/SecurityWorkbench";
-import { Reveal, SpotlightCard } from "@/components/ui/MotionPrimitives";
+import {
+  AnimatedCounter,
+  Reveal,
+  ScrollProgress,
+  SpotlightCard,
+} from "@/components/ui/MotionPrimitives";
 
 export default function HomePage() {
   const abbRole = experiences.find((e) => e.company === "ABB");
   const hallOfFame = achievements.find((a) => a.id === "odoo-hall-of-fame");
   const ieeePaper = achievements.find((a) => a.id === "ieee-dras-2026");
   const isc2Cert = achievements.find((a) => a.id === "isc2-cc");
-  const thmRanking = achievements.find((a) => a.id === "tryhackme-top-1-percent");
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 lg:pt-14 pb-24 space-y-24">
-      {/* ═══════════════════════════════════════════════════
-          1. CENTERED PRECISION HERO + APPLICATION DOCK
-          Above the fold at opacity: 1 (zero Reveal wrapper)
-         ═══════════════════════════════════════════════════ */}
-      <section className="space-y-10">
-        <div className="max-w-3xl mx-auto text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/[0.1] bg-white/[0.04] backdrop-blur-md text-[11px] font-mono tracking-wide text-slate-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            <span>ABB Cybersecurity Intern · M.Tech Cyber Security, NFSU</span>
-          </div>
+    <>
+      <ScrollProgress />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 lg:pt-8 pb-24 space-y-24">
+        {/* ═══════════════════════════════════════════════════
+            1. CENTERED PRECISION HERO + APPLICATION DOCK
+            Above the fold at opacity: 1 (zero Reveal wrapper)
+           ═══════════════════════════════════════════════════ */}
+        <section className="space-y-6">
+          <div className="max-w-4xl mx-auto text-center space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
+              ABB OT &amp; IT ASSESSMENT · NFSU M.TECH CYBER SECURITY
+            </p>
 
-          <h1 className="linear-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight leading-[1.06]">
-            Security Engineering &amp; Offensive Assessment.
-          </h1>
+            <h1 className="linear-heading text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold tracking-tight leading-[1.08]">
+              Security Engineering &amp; Offensive Assessment.
+            </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            Conducting OT and IT vulnerability assessment and threat modeling at{" "}
-            <strong className="text-white font-medium">ABB</strong> while completing an M.Tech in
-            Cyber Security at NFSU. I built six original security tools spanning Windows auditing,
-            authorized VAPT harnesses, OSINT, malware triage, log analysis, and encrypted vaults.
-          </p>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-xl mx-auto">
+              Assessing OT/IT infrastructure and threat models at{" "}
+              <strong className="text-white font-medium">ABB</strong> while completing an M.Tech at
+              NFSU, alongside six original security tools.
+            </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <Link
-              href="/projects"
-              className="btn-solid px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
-            >
-              <span>Explore Projects</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/resume"
-              className="btn-secondary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
-            >
-              <FileText className="w-4 h-4 text-slate-300" />
-              <span>Resume</span>
-            </Link>
-            <a
-              href={siteConfig.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-secondary px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
-            >
-              <FolderGit2 className="w-4 h-4 text-slate-300" />
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
-            </a>
-            <a
-              href={`mailto:${siteConfig.primaryEmail}`}
-              className="px-3 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
-            >
-              <Mail className="w-4 h-4 text-slate-400" />
-              <span>{siteConfig.primaryEmail}</span>
-            </a>
-          </div>
-        </div>
-
-        <HeroScreenshotCarousel />
-      </section>
-
-      {/* ═══════════════════════════════════════════════════
-          SECTION 01: EXECUTIVE BENTO BAR
-         ═══════════════════════════════════════════════════ */}
-      <section className="space-y-6">
-        <Reveal>
-          <div className="flex items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
-            <div className="space-y-1">
-              <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
-                01 / Verified Credentials &amp; Practice
-              </div>
-              <h2 className="linear-heading text-xl sm:text-2xl font-semibold tracking-tight">
-                Executive Snapshot
-              </h2>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
+              <Link
+                href="/projects"
+                className="btn-solid px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <span>Explore Projects</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/resume"
+                className="btn-secondary px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <FileText className="w-4 h-4 text-slate-300" />
+                <span>Resume</span>
+              </Link>
+              <a
+                href={siteConfig.github}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
+              >
+                <FolderGit2 className="w-4 h-4 text-slate-300" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+              </a>
+              <a
+                href={`mailto:${siteConfig.primaryEmail}`}
+                className="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Mail className="w-4 h-4 text-slate-400" />
+                <span>{siteConfig.primaryEmail}</span>
+              </a>
             </div>
-            <Link
-              href="/achievements"
-              className="text-xs font-medium text-slate-300 hover:text-white inline-flex items-center gap-1 shrink-0 transition-colors"
-            >
-              <span>All Credentials</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
-        </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Reveal delay={0} className="h-full">
-            <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    Current Role
-                  </span>
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <HeroScreenshotCarousel />
+        </section>
+
+        {/* ═══════════════════════════════════════════════════
+            SECTION 01: EXECUTIVE BENTO BAR
+           ═══════════════════════════════════════════════════ */}
+        <section className="space-y-6">
+          <Reveal>
+            <div className="flex items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+              <div className="space-y-1">
+                <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                  01 / Verified Credentials &amp; Practice
                 </div>
-                <h3 className="text-sm sm:text-base font-semibold text-white">
-                  ABB OT &amp; IT Assessment
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {abbRole?.role || "Cybersecurity Intern (OT & IT Assessment)"} — ICS threat
-                  modeling, VAPT &amp; Python audit automation.
-                </p>
+                <h2 className="linear-heading text-xl sm:text-2xl font-semibold tracking-tight">
+                  Executive Snapshot
+                </h2>
               </div>
-              <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
-                <span className="text-emerald-300">{abbRole?.period || "Jul 2026 – Present"}</span>
-                <span className="text-slate-500">Industrial OT/IT</span>
-              </div>
-            </SpotlightCard>
-          </Reveal>
-
-          <Reveal delay={50} className="h-full">
-            <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    Vendor Disclosure
-                  </span>
-                  <Award className="w-4 h-4 text-amber-300 shrink-0" />
-                </div>
-                <h3 className="text-sm sm:text-base font-semibold text-white">
-                  {hallOfFame?.title || "Odoo Security Hall of Fame"}
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Acknowledged by the {hallOfFame?.organization || "Odoo Security Team"} for
-                  responsible vulnerability discovery and triage.
-                </p>
-              </div>
-              <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
-                <span className="text-amber-300">
-                  {hallOfFame?.highlightBadge || "Responsible Disclosure"}
-                </span>
-                <span className="text-slate-500">ERP Security</span>
-              </div>
-            </SpotlightCard>
-          </Reveal>
-
-          <Reveal delay={100} className="h-full">
-            <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    Published Research
-                  </span>
-                  <BookOpen className="w-4 h-4 text-sky-300 shrink-0" />
-                </div>
-                <h3 className="text-sm sm:text-base font-semibold text-white">
-                  {ieeePaper?.organization || "IEEE DRAS 2026"} · SAFER
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Evidence-based forensic framework for cyber-physical and industrial control
-                  systems.
-                </p>
-              </div>
-              <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
-                <span className="text-sky-300">{ieeePaper?.date || "Accepted (2026)"}</span>
-                <span className="text-slate-500">CPS Forensics</span>
-              </div>
-            </SpotlightCard>
-          </Reveal>
-
-          <Reveal delay={150} className="h-full">
-            <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    Labs &amp; Credentials
-                  </span>
-                  <Terminal className="w-4 h-4 text-slate-200 shrink-0" />
-                </div>
-                <h3 className="text-sm sm:text-base font-semibold text-white">
-                  TryHackMe Top 1% &amp; ISC2 CC
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {thmRanking?.highlightBadge || "Top 1% Worldwide"} offensive labs alongside{" "}
-                  {isc2Cert?.title || "ISC2 CC"} and Google Cybersecurity Certificate.
-                </p>
-              </div>
-              <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
-                <span className="text-slate-200">{isc2Cert?.date || "Aug 2024 – Aug 2027"}</span>
-                <span className="text-slate-500">Verified</span>
-              </div>
-            </SpotlightCard>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════
-          SECTION 02: SIX ORIGINAL SECURITY APPLICATIONS
-         ═══════════════════════════════════════════════════ */}
-      <section className="space-y-8">
-        <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
-            <div className="space-y-1.5">
-              <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
-                02 / Original Security Engineering
-              </div>
-              <h2 className="linear-heading text-2xl sm:text-3xl font-semibold tracking-tight">
-                Six Original Security Applications
-              </h2>
-              <p className="text-sm text-slate-400 max-w-2xl">
-                Flip through real captures inside each card, inspect plain-English summaries, or
-                open the full architecture breakdown and GitHub repository.
-              </p>
+              <Link
+                href="/achievements"
+                className="text-xs font-medium text-slate-300 hover:text-white inline-flex items-center gap-1 shrink-0 transition-colors"
+              >
+                <span>All Credentials</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
-            <Link
-              href="/projects"
-              className="text-xs sm:text-sm font-medium text-white hover:text-sky-300 inline-flex items-center gap-1.5 shrink-0 transition-colors"
-            >
-              <span>Filter All Repositories</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((p, idx) => (
-            <Reveal key={p.slug} delay={(idx % 2) * 70}>
-              <InteractiveProjectCard project={p} index={idx} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Reveal delay={0} className="h-full">
+              <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      Current Role
+                    </span>
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  </div>
+                  <h3 className="text-sm sm:text-base font-semibold text-white">
+                    ABB OT &amp; IT Assessment
+                  </h3>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    {abbRole?.role || "Cybersecurity Intern (OT & IT Assessment)"} — ICS threat
+                    modeling, VAPT &amp; Python audit automation.
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-emerald-300">{abbRole?.period || "Jul 2026 – Present"}</span>
+                  <span className="text-slate-500">Industrial OT/IT</span>
+                </div>
+              </SpotlightCard>
             </Reveal>
-          ))}
-        </div>
-      </section>
+
+            <Reveal delay={50} className="h-full">
+              <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      Vendor Disclosure
+                    </span>
+                    <Award className="w-4 h-4 text-amber-300 shrink-0" />
+                  </div>
+                  <h3 className="text-sm sm:text-base font-semibold text-white">
+                    {hallOfFame?.title || "Odoo Security Hall of Fame"}
+                  </h3>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Acknowledged by the {hallOfFame?.organization || "Odoo Security Team"} for
+                    responsible vulnerability discovery and triage.
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-amber-300">
+                    {hallOfFame?.highlightBadge || "Responsible Disclosure"}
+                  </span>
+                  <span className="text-slate-500">ERP Security</span>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+
+            <Reveal delay={100} className="h-full">
+              <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      Published Research
+                    </span>
+                    <BookOpen className="w-4 h-4 text-sky-300 shrink-0" />
+                  </div>
+                  <h3 className="text-sm sm:text-base font-semibold text-white">
+                    {ieeePaper?.organization || "IEEE DRAS 2026"} · SAFER
+                  </h3>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Evidence-based forensic framework for cyber-physical and industrial control
+                    systems.
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-sky-300">{ieeePaper?.date || "Accepted (2026)"}</span>
+                  <span className="text-slate-500">CPS Forensics</span>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+
+            <Reveal delay={150} className="h-full">
+              <SpotlightCard className="rounded-xl p-5 clean-card-lift h-full">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      Labs &amp; Credentials
+                    </span>
+                    <Terminal className="w-4 h-4 text-slate-200 shrink-0" />
+                  </div>
+                  <h3 className="text-sm sm:text-base font-semibold text-white">
+                    TryHackMe Top <AnimatedCounter target={1} suffix="%" /> &amp; ISC2 CC
+                  </h3>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Top <AnimatedCounter target={1} suffix="%" /> Worldwide offensive labs alongside{" "}
+                    {isc2Cert?.title || "ISC2 CC"} and Google Cybersecurity Certificate.
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-slate-200">{isc2Cert?.date || "Aug 2024 – Aug 2027"}</span>
+                  <span className="text-slate-500">Verified</span>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+          </div>
+
+          <Reveal delay={180}>
+            <SpotlightCard className="rounded-xl overflow-hidden">
+              <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07]">
+                <div className="px-5 py-4 space-y-0.5">
+                  <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                    <AnimatedCounter target={36} suffix="+" />
+                  </div>
+                  <div className="font-mono text-[11px] text-slate-400">
+                    WinSecure OS Subsystems
+                  </div>
+                </div>
+                <div className="px-5 py-4 space-y-0.5">
+                  <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                    <AnimatedCounter target={62} suffix="+" />
+                  </div>
+                  <div className="font-mono text-[11px] text-slate-400">
+                    CIS &amp; NIST Assertions
+                  </div>
+                </div>
+                <div className="px-5 py-4 space-y-0.5">
+                  <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                    Top <AnimatedCounter target={1} suffix="%" />
+                  </div>
+                  <div className="font-mono text-[11px] text-slate-400">
+                    TryHackMe Global Labs
+                  </div>
+                </div>
+                <div className="px-5 py-4 space-y-0.5">
+                  <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                    <AnimatedCounter target={8.95} decimals={2} />
+                  </div>
+                  <div className="font-mono text-[11px] text-slate-400">
+                    NFSU M.Tech CPI / 10.0
+                  </div>
+                </div>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        </section>
+
+        {/* ═══════════════════════════════════════════════════
+            SECTION 02: SIX ORIGINAL SECURITY APPLICATIONS
+           ═══════════════════════════════════════════════════ */}
+        <section className="space-y-6">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+              <div className="space-y-1.5">
+                <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                  02 / Original Security Engineering
+                </div>
+                <h2 className="linear-heading text-2xl sm:text-3xl font-semibold tracking-tight">
+                  Six Original Security Applications
+                </h2>
+                <p className="text-sm text-slate-400 max-w-2xl">
+                  Filter by security domain, flip through real captures inside each card, or open
+                  the full architecture breakdown and GitHub repository.
+                </p>
+              </div>
+              <Link
+                href="/projects"
+                className="text-xs sm:text-sm font-medium text-white hover:text-sky-300 inline-flex items-center gap-1.5 shrink-0 transition-colors"
+              >
+                <span>Open Full Archive</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <ProjectsBentoShowcase />
+        </section>
 
       {/* ═══════════════════════════════════════════════════
           SECTION 03: OT PURDUE MODEL & MITRE ATT&CK WORKBENCH
@@ -449,6 +485,7 @@ export default function HomePage() {
           </SpotlightCard>
         </Reveal>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

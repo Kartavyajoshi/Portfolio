@@ -173,3 +173,73 @@ export function AnimatedCounter({
     </span>
   );
 }
+
+export function ScrollProgress() {
+  const barRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0;
+    let target = 0;
+    let rafId = 0;
+
+    const getProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return 0;
+      return Math.min(1, Math.max(0, window.scrollY / scrollable));
+    };
+
+    const tick = () => {
+      rafId = 0;
+      if (prefersReduced) {
+        current = target;
+      } else {
+        current += (target - current) * 0.18;
+      }
+
+      if (Math.abs(target - current) < 0.0005) {
+        current = target;
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+
+      bar.style.transform = `scaleX(${current.toFixed(4)})`;
+    };
+
+    const onUpdate = () => {
+      target = getProgress();
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    target = getProgress();
+    current = target;
+    bar.style.transform = `scaleX(${current.toFixed(4)})`;
+
+    window.addEventListener("scroll", onUpdate, { passive: true });
+    window.addEventListener("resize", onUpdate, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onUpdate);
+      window.removeEventListener("resize", onUpdate);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 h-[1.5px] z-50 pointer-events-none"
+    >
+      <div
+        ref={barRef}
+        className="h-full w-full origin-left bg-gradient-to-r from-indigo-400/40 via-sky-300/80 to-white/90 will-change-transform"
+        style={{ transform: "scaleX(0)" }}
+      />
+    </div>
+  );
+}

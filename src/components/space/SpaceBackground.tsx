@@ -49,20 +49,20 @@ export function SpaceBackground() {
     const stars: Star3D[] = [];
 
     const createStar = (randomZ: boolean): Star3D => {
-      const z = randomZ ? 0.08 + Math.random() * 0.92 : 0.95 + Math.random() * 0.05;
+      const z = randomZ ? 0.10 + Math.random() * 0.90 : 0.94 + Math.random() * 0.06;
       return {
-        x: (Math.random() - 0.5) * 2.4,
-        y: (Math.random() - 0.5) * 2.4,
+        x: (Math.random() - 0.5) * 1.8,
+        y: (Math.random() - 0.5) * 1.25,
         z,
         pz: z,
-        size: 0.7 + Math.random() * 1.15,
+        size: 0.75 + Math.random() * 1.2,
         tint: starTints[Math.floor(Math.random() * starTints.length)],
       };
     };
 
     const initStars = () => {
       stars.length = 0;
-      const count = Math.min(260, Math.max(120, Math.floor((width * height) / 7200)));
+      const count = Math.min(420, Math.max(180, Math.floor((width * height) / 3600)));
       for (let i = 0; i < count; i++) {
         stars.push(createStar(true));
       }
@@ -113,18 +113,18 @@ export function SpaceBackground() {
 
     let rafId = 0;
     const render = () => {
-      // Pure obsidian cosmic backdrop with subtle radial horizon depth
+      // Deep-cosmos radial backdrop (#0c1733 top-center glow -> #050a18 -> #020308 edges)
       const bg = ctx.createRadialGradient(
         width * 0.5 + pointer.offsetX * 0.4,
-        height * 0.35 + pointer.offsetY * 0.4,
+        height * 0.22 + pointer.offsetY * 0.3,
         0,
         width * 0.5,
-        height * 0.5,
-        Math.max(width, height) * 0.8
+        height * 0.48,
+        Math.max(width, height) * 0.85
       );
-      bg.addColorStop(0, "#080d1a");
-      bg.addColorStop(0.5, "#040710");
-      bg.addColorStop(1, "#020307");
+      bg.addColorStop(0, "#0c1733");
+      bg.addColorStop(0.48, "#050a18");
+      bg.addColorStop(1, "#020308");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, width, height);
 
@@ -139,7 +139,13 @@ export function SpaceBackground() {
       const focal = Math.max(width, height) * 0.62;
       const baseSpeed = prefersReduced ? 0 : 0.00075 + scrollBoost;
 
-      const projectedNearPointer: Array<{ sx: number; sy: number; dist: number }> = [];
+      const foregroundStars: Array<{
+        sx: number;
+        sy: number;
+        radius: number;
+        alpha: number;
+        tint: string;
+      }> = [];
 
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
@@ -163,7 +169,7 @@ export function SpaceBackground() {
 
         const depthRatio = 1 - s.z;
         const radius = Math.max(0.45, s.size * (0.45 + depthRatio * 1.25));
-        const alpha = Math.min(0.92, 0.14 + depthRatio * 0.78);
+        const alpha = Math.min(0.94, 0.16 + depthRatio * 0.78);
 
         // Crisp subtle warp trail only while actively scrolling
         if (scrollBoost > 0.0012 && !prefersReduced) {
@@ -182,38 +188,94 @@ export function SpaceBackground() {
         ctx.arc(sx, sy, radius, 0, Math.PI * 2);
         ctx.fill();
 
-        if (pointer.active && depthRatio > 0.25) {
-          const dist = Math.hypot(sx - pointer.x, sy - pointer.y);
-          if (dist < 175) {
-            projectedNearPointer.push({ sx, sy, dist });
-          }
+        if (depthRatio > 0.30) {
+          foregroundStars.push({ sx, sy, radius, alpha, tint: s.tint });
         }
       }
 
-      // Precision astronomical constellation lines near pointer
-      if (pointer.active && projectedNearPointer.length > 1) {
-        ctx.lineWidth = 0.65;
-        for (let i = 0; i < projectedNearPointer.length; i++) {
-          const a = projectedNearPointer[i];
-          const pAlpha = (1 - a.dist / 175) * 0.16;
-          if (pAlpha > 0.02) {
-            ctx.strokeStyle = `rgba(125, 211, 252, ${pAlpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.sx, a.sy);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.stroke();
+      // Subtle 3px-5px radial light halos on the top ~18 largest foreground anchor stars
+      if (foregroundStars.length > 0) {
+        const anchorStars = [...foregroundStars]
+          .sort((a, b) => b.radius - a.radius)
+          .slice(0, 18);
+
+        for (let i = 0; i < anchorStars.length; i++) {
+          const star = anchorStars[i];
+          const haloRadius = Math.min(6.8, Math.max(3.6, star.radius * 2.6));
+          const halo = ctx.createRadialGradient(
+            star.sx,
+            star.sy,
+            0,
+            star.sx,
+            star.sy,
+            haloRadius
+          );
+          halo.addColorStop(0, `rgba(${star.tint}, ${(star.alpha * 0.46).toFixed(3)})`);
+          halo.addColorStop(0.45, `rgba(186, 230, 253, ${(star.alpha * 0.16).toFixed(3)})`);
+          halo.addColorStop(1, `rgba(${star.tint}, 0)`);
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(star.sx, star.sy, haloRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Crisp gleaming core
+          ctx.fillStyle = `rgba(248, 250, 252, ${Math.min(0.98, star.alpha + 0.08).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(star.sx, star.sy, Math.max(0.9, star.radius * 0.72), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Ambient constellation mesh (idle ~0.07 sky-slate, brightening to ~0.28 sky-blue near cursor)
+      if (foregroundStars.length > 1) {
+        for (let i = 0; i < foregroundStars.length; i++) {
+          const a = foregroundStars[i];
+
+          if (pointer.active) {
+            const pDist = Math.hypot(a.sx - pointer.x, a.sy - pointer.y);
+            if (pDist < 180) {
+              const pFactor = Math.pow(1 - pDist / 180, 1.35);
+              const pAlpha = pFactor * 0.18;
+              if (pAlpha > 0.015) {
+                ctx.lineWidth = 0.6;
+                ctx.strokeStyle = `rgba(125, 211, 252, ${pAlpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(a.sx, a.sy);
+                ctx.lineTo(pointer.x, pointer.y);
+                ctx.stroke();
+              }
+            }
           }
 
-          for (let j = i + 1; j < projectedNearPointer.length; j++) {
-            const b = projectedNearPointer[j];
+          for (let j = i + 1; j < foregroundStars.length; j++) {
+            const b = foregroundStars[j];
             const pairDist = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-            if (pairDist < 105) {
-              const pairAlpha = (1 - pairDist / 105) * 0.18;
-              ctx.strokeStyle = `rgba(148, 163, 184, ${pairAlpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(a.sx, a.sy);
-              ctx.lineTo(b.sx, b.sy);
-              ctx.stroke();
+            if (pairDist < 130) {
+              const edgeFade = Math.min(1, (130 - pairDist) / 36);
+              let cursorFactor = 0;
+
+              if (pointer.active) {
+                const mx = (a.sx + b.sx) * 0.5;
+                const my = (a.sy + b.sy) * 0.5;
+                const cursorDist = Math.hypot(mx - pointer.x, my - pointer.y);
+                if (cursorDist < 180) {
+                  cursorFactor = Math.pow(1 - cursorDist / 180, 1.25);
+                }
+              }
+
+              const r = Math.round(148 + (125 - 148) * cursorFactor);
+              const g = Math.round(163 + (211 - 163) * cursorFactor);
+              const bCol = Math.round(184 + (252 - 184) * cursorFactor);
+              const lineAlpha = (0.07 + (0.28 - 0.07) * cursorFactor) * edgeFade;
+
+              if (lineAlpha > 0.01) {
+                ctx.lineWidth = 0.65 + cursorFactor * 0.35;
+                ctx.strokeStyle = `rgba(${r}, ${g}, ${bCol}, ${lineAlpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(a.sx, a.sy);
+                ctx.lineTo(b.sx, b.sy);
+                ctx.stroke();
+              }
             }
           }
         }
