@@ -14,7 +14,7 @@ import {
 import { siteConfig } from "@/data/siteConfig";
 import { experiences, education } from "@/data/experience";
 import { achievements } from "@/data/achievements";
-import { OrbitalSystemHero } from "@/components/project/OrbitalSystemHero";
+import { HeroScreenshotCarousel } from "@/components/project/HeroScreenshotCarousel";
 import { ProjectsBentoShowcase } from "@/components/project/ProjectsBentoShowcase";
 import { SecurityWorkbench } from "@/components/cyber/SecurityWorkbench";
 import {
@@ -33,68 +33,63 @@ export default function HomePage() {
   return (
     <>
       <ScrollProgress />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 lg:pt-7 pb-24 space-y-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 lg:pt-8 pb-24 space-y-24">
         {/* ═══════════════════════════════════════════════════
-            1. ASYMMETRIC OBSERVATORY HERO + ORBITAL SYSTEM
+            1. CENTERED PRECISION HERO + APPLICATION DOCK
             Above the fold at opacity: 1 (zero Reveal wrapper)
            ═══════════════════════════════════════════════════ */}
         <section className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-7 space-y-2">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
-                ABB OT &amp; IT ASSESSMENT · NFSU M.TECH CYBER SECURITY
-              </p>
+          <div className="max-w-4xl mx-auto text-center space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
+              ABB OT &amp; IT ASSESSMENT · NFSU M.TECH CYBER SECURITY
+            </p>
 
-              <h1 className="linear-heading text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold tracking-tight leading-[1.08]">
-                Security Engineering &amp; Offensive Assessment.
-              </h1>
-            </div>
+            <h1 className="linear-heading text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold tracking-tight leading-[1.08]">
+              Security Engineering &amp; Offensive Assessment.
+            </h1>
 
-            <div className="lg:col-span-5 space-y-3">
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Assessing OT/IT infrastructure and threat models at{" "}
-                <strong className="text-white font-medium">ABB</strong> while completing an M.Tech
-                at NFSU. Inspect six original security tools built for endpoint hardening, VAPT,
-                OSINT, and malware triage.
-              </p>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-xl mx-auto">
+              Assessing OT/IT infrastructure and threat models at{" "}
+              <strong className="text-white font-medium">ABB</strong> while completing an M.Tech at
+              NFSU, alongside six original security tools.
+            </p>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  href="/projects"
-                  className="btn-solid px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
-                >
-                  <span>Explore Projects</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  href="/resume"
-                  className="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
-                >
-                  <FileText className="w-3.5 h-3.5 text-slate-300" />
-                  <span>Resume</span>
-                </Link>
-                <a
-                  href={siteConfig.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5"
-                >
-                  <FolderGit2 className="w-3.5 h-3.5 text-slate-300" />
-                  <span>GitHub</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-400" />
-                </a>
-                <a
-                  href={`mailto:${siteConfig.primaryEmail}`}
-                  className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
-                  <span>{siteConfig.primaryEmail}</span>
-                </a>
-              </div>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
+              <Link
+                href="/projects"
+                className="btn-solid px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <span>Explore Projects</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/resume"
+                className="btn-secondary px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <FileText className="w-4 h-4 text-slate-300" />
+                <span>Resume</span>
+              </Link>
+              <a
+                href={siteConfig.github}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
+              >
+                <FolderGit2 className="w-4 h-4 text-slate-300" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+              </a>
+              <a
+                href={`mailto:${siteConfig.primaryEmail}`}
+                className="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Mail className="w-4 h-4 text-slate-400" />
+                <span>{siteConfig.primaryEmail}</span>
+              </a>
             </div>
           </div>
 
-          <OrbitalSystemHero />
+          <HeroScreenshotCarousel />
         </section>
 
         {/* ═══════════════════════════════════════════════════
@@ -102,19 +97,7 @@ export default function HomePage() {
            ═══════════════════════════════════════════════════ */}
         <section className="space-y-6">
           <Reveal>
-            <div className="relative flex items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute -bottom-[6px] left-0 font-mono text-[10px] leading-none text-white/25"
-              >
-                +
-              </span>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute -bottom-[6px] right-0 font-mono text-[10px] leading-none text-white/25"
-              >
-                +
-              </span>
+            <div className="flex items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
               <div className="space-y-1">
                 <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
                   01 / Verified Credentials &amp; Practice
@@ -278,19 +261,7 @@ export default function HomePage() {
            ═══════════════════════════════════════════════════ */}
         <section className="space-y-6">
           <Reveal>
-            <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute -bottom-[6px] left-0 font-mono text-[10px] leading-none text-white/25"
-              >
-                +
-              </span>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute -bottom-[6px] right-0 font-mono text-[10px] leading-none text-white/25"
-              >
-                +
-              </span>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
               <div className="space-y-1.5">
                 <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
                   02 / Original Security Engineering
@@ -321,19 +292,7 @@ export default function HomePage() {
          ═══════════════════════════════════════════════════ */}
       <section className="space-y-6">
         <Reveal>
-          <div className="relative border-b border-white/[0.08] pb-5 space-y-1.5">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -bottom-[6px] left-0 font-mono text-[10px] leading-none text-white/25"
-            >
-              +
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -bottom-[6px] right-0 font-mono text-[10px] leading-none text-white/25"
-            >
-              +
-            </span>
+          <div className="border-b border-white/[0.08] pb-5 space-y-1.5">
             <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
               03 / Assessment Methodology
             </div>
@@ -352,19 +311,7 @@ export default function HomePage() {
          ═══════════════════════════════════════════════════ */}
       <section className="space-y-8">
         <Reveal>
-          <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -bottom-[6px] left-0 font-mono text-[10px] leading-none text-white/25"
-            >
-              +
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -bottom-[6px] right-0 font-mono text-[10px] leading-none text-white/25"
-            >
-              +
-            </span>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div className="space-y-1.5">
               <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
                 04 / Practice &amp; Recognition
