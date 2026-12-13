@@ -24,6 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kartavyajoshi.github.io/Portfolio"),
   title: siteConfig.title,
   description: siteConfig.summary,
   keywords: [
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://kartavyajoshi.github.io",
+    url: "https://kartavyajoshi.github.io/Portfolio",
     title: siteConfig.title,
     description: siteConfig.summary,
     siteName: siteConfig.name,

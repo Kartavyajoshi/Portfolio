@@ -13,10 +13,11 @@ export function Reveal({
   children,
   delay = 0,
   className = "",
-  yOffset = 18,
+  yOffset = 24,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -24,7 +25,10 @@ export function Reveal({
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      const raf = requestAnimationFrame(() => setVisible(true));
+      const raf = requestAnimationFrame(() => {
+        setReducedMotion(true);
+        setVisible(true);
+      });
       return () => cancelAnimationFrame(raf);
     }
 
@@ -35,22 +39,101 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  const cinemaEase = "750ms cubic-bezier(0.16, 1, 0.3, 1)";
+
   return (
     <div
       ref={ref}
       className={className}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0px)" : `translateY(${yOffset}px)`,
-        transition: `opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
-      }}
+      style={
+        reducedMotion
+          ? {
+              opacity: 1,
+              filter: "blur(0px)",
+              transform: "translateY(0px) scale(1)",
+            }
+          : {
+              opacity: visible ? 1 : 0,
+              filter: visible ? "blur(0px)" : "blur(6px)",
+              transform: visible
+                ? "translateY(0px) scale(1)"
+                : `translateY(${yOffset}px) scale(0.975)`,
+              transition: `opacity ${cinemaEase} ${delay}ms, transform ${cinemaEase} ${delay}ms, filter ${cinemaEase} ${delay}ms`,
+              willChange: visible ? "auto" : "opacity, transform, filter",
+            }
+      }
+    >
+      {children}
+    </div>
+  );
+}
+
+interface ParallaxStageProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function ParallaxStage({ children, className = "" }: ParallaxStageProps) {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      el.style.transform = "none";
+      return;
+    }
+
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const effectiveHeight = Math.min(rect.height, vh * 0.85);
+      const centerY = rect.top + effectiveHeight * 0.5;
+      const startY = vh * 1.15;
+      const endY = vh * 0.54;
+      const raw = Math.min(1, Math.max(0, (startY - centerY) / (startY - endY)));
+      const eased = 1 - Math.pow(1 - raw, 3);
+
+      const scale = 0.96 + 0.04 * eased;
+      const translateY = 14 * (1 - eased);
+
+      el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={stageRef}
+      className={`will-change-transform ${className}`}
+      style={{ transform: "translate3d(0, 0px, 0) scale(1)" }}
     >
       {children}
     </div>
@@ -127,7 +210,7 @@ export function AnimatedCounter({
   target,
   decimals = 0,
   suffix = "",
-  duration = 1100,
+  duration = 650,
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const [display, setDisplay] = useState(target.toFixed(decimals));
@@ -147,13 +230,13 @@ export function AnimatedCounter({
           const start = performance.now();
           const step = (now: number) => {
             const elapsed = Math.min((now - start) / duration, 1);
+            if (elapsed >= 0.96) {
+              setDisplay(target.toFixed(decimals));
+              return;
+            }
             const eased = 1 - Math.pow(1 - elapsed, 3);
             setDisplay((target * eased).toFixed(decimals));
-            if (elapsed < 1) {
-              requestAnimationFrame(step);
-            } else {
-              setDisplay(target.toFixed(decimals));
-            }
+            requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
           observer.disconnect();
